@@ -25,6 +25,22 @@
 }
 /* hidden until GSAP puts it on, so nobody stays masked without JS or with reduced motion */
 .mask { width: 88%; z-index: 1; visibility: hidden; }
+/* tabs in the photo's corner, so cards keep the same height however many there are */
+.links { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; gap: 1.5px; margin: 0; padding: 0; list-style: none; }
+.links a {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 11cqi, 46px);
+  aspect-ratio: 1;
+  background: var(--haldi);
+  color: var(--ink);
+  font-size: clamp(17px, 5.2cqi, 22px);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.links a:hover { background: var(--ink); color: var(--haldi); }
+/* the photo clips anything outside it */
+.links a:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+.links a:hover:focus-visible { outline-color: var(--haldi); }
 
 /* type follows the card: big for the chiefs, smaller in the team rows */
 .cap { display: grid; gap: 7px; padding: clamp(10px, 6cqi, 18px) clamp(10px, 6cqi, 16px) clamp(12px, 7cqi, 20px); }

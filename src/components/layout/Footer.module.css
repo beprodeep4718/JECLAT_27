@@ -32,6 +32,11 @@
 .cols ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .cols a { text-decoration: none; }
 .cols a:hover { color: var(--haldi); }
+.follow li { position: relative; display: flex; align-items: flex-start; gap: 10px; }
+.follow .icon { flex: none; display: grid; place-items: center; width: 26px; height: 26px; background: var(--haldi); color: var(--ink); font-size: 15px; }
+/* the icon is part of the link's target */
+.follow a::after { content: ""; position: absolute; inset: 0; }
+.follow li:has(a:hover) .icon { background: var(--ink); color: var(--haldi); }
 
 .word {
   display: flex;

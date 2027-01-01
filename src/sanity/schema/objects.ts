@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType, type StringRule } from "sanity";
+import { PROFILE_SITES, PROFILES, profileUrl } from "../../lib/profiles";
 
 /** A photo whose crop and focus point are set in the admin */
 export const photo = (name: string, title: string, description?: string) =>
@@ -75,11 +76,21 @@ export const person = defineType({
   name: "person",
   title: "Person",
   type: "object",
+  fieldsets: [{ name: "profiles", title: "Social profiles", description: "All optional. Only the ones you fill in show on the card. Type the handle or paste the link." }],
   fields: [
     defineField({ name: "name", title: "Name", type: "string", ...required }),
     // not shown any more; kept so people imported with one don't get an "unknown field" warning
     defineField({ name: "dept", title: "Department", type: "string", hidden: true }),
     photo("photo", "Photo", "Portrait works best. Until there is one, the card shows the first letter of the name."),
+    ...PROFILE_SITES.map((site) =>
+      defineField({
+        name: site,
+        title: PROFILES[site].name,
+        type: "string",
+        fieldset: "profiles",
+        validation: (rule) => rule.custom((typed) => !typed?.trim() || Boolean(profileUrl(site, typed)) || `Type only the handle, or paste the full ${PROFILES[site].name} link.`),
+      }),
+    ),
   ],
   preview: { select: { title: "name", media: "photo" } },
 });

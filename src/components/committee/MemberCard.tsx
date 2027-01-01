@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { Person } from "@/data/types";
 import { ShardMask } from "@/components/ui/ShardMask";
+import { SiteIcon } from "@/components/ui/SiteIcon";
+import { PROFILE_SITES, PROFILES, profileUrl } from "@/lib/profiles";
 import styles from "./MemberCard.module.css";
 
 type Props = {
@@ -12,9 +14,13 @@ type Props = {
   role?: string;
 };
 
-/** One committee member: photo (or initial until there is one) behind the mask, then the name. */
+/** One committee member: photo (or initial until there is one) behind the mask, their profiles in its corner, then the name. */
 export function MemberCard({ person, index, sizes, role }: Props) {
   const Name = role ? "h3" : "h4";
+  const links = PROFILE_SITES.flatMap((site) => {
+    const href = profileUrl(site, person[site]);
+    return href ? [{ site, href }] : [];
+  });
   return (
     <li className={styles.card} data-member={index}>
       <div className={styles.face}>
@@ -26,6 +32,17 @@ export function MemberCard({ person, index, sizes, role }: Props) {
           </span>
         )}
         <ShardMask className={styles.mask} />
+        {links.length > 0 && (
+          <ul className={styles.links}>
+            {links.map(({ site, href }) => (
+              <li key={site}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on ${PROFILES[site].name} (opens in a new tab)`}>
+                  <SiteIcon site={site} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className={styles.cap}>
         {role && <p className={styles.role}>{role}</p>}

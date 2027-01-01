@@ -113,6 +113,10 @@ export type Person = {
   name: string;
   /** Path in /public, e.g. "/committee/name.jpg". Portrait crops (4:5) fit best. */
   photo?: string;
+  /** Handles or full links, see lib/profiles.ts. Only the ones that are set show on the card. */
+  instagram?: string;
+  linkedin?: string;
+  facebook?: string;
 };
 
 export type Post = {

@@ -20,7 +20,7 @@ There is no test suite.
 
 ## What this is
 
-A four-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Mosphit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/(site)/page.tsx` composes every home section in order; `socials/page.tsx`, `gallery/page.tsx` and `committee/page.tsx` beside it are the past Social Night artists, the photos from past fests and the committee. Pages wrap in `SiteShell`; inner ones open with `PageHead`, then `Ticker`. Content comes from Sanity, edited at `/studio`, or from `src/data/` when no project is connected.
+A four-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Moshpit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/(site)/page.tsx` composes every home section in order; `socials/page.tsx`, `gallery/page.tsx` and `committee/page.tsx` beside it are the past Social Night artists, the photos from past fests and the committee. Pages wrap in `SiteShell`; inner ones open with `PageHead`, then `Ticker`. Content comes from Sanity, edited at `/studio`, or from `src/data/` when no project is connected.
 
 ## Architecture
 
@@ -42,6 +42,7 @@ To add an editable field, change all of these together: the type in `types.ts`, 
 - `/socials` lists everyone who played Social Night in earlier years, as the committee confirmed it, so don't add acts from elsewhere. `components/socials/layout.ts` works out each year's colours and columns from its acts and photo sizes, so a new year needs no design work.
 - Photos sit in `public/photos/<year>/` and are listed in `gallery.ts`, newest year first. The 2025 ones carry the photographers' marks: never crop or paint those out, and keep the `credit`. There are no 2023 photos yet.
 - The passes section is off for now: `Passes.tsx` and `passes.ts` are kept but not rendered, and `BeatPad` has its place. To bring it back, render `<Passes />` in `(site)/page.tsx`, add a "Passes" nav link, the pass FAQ and the offers in `JsonLd.tsx`.
+- Committee profiles (`instagram`, `linkedin`, `facebook` on a person) hold a handle or a pasted link; `lib/profiles.ts` turns either into a URL and drops anything else. The theme is spelled "Moshpit".
 - Optional URLs switch placeholders to real links, e.g. `registerUrl` on an event. Without one, the button carries `data-toast="..."`, which `ToastProvider` handles through a document-level click listener, so server components can use it too.
 
 ### One animation clock

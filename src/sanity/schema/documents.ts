@@ -110,9 +110,9 @@ export const fest = defineType({
           name: "social",
           title: "Account",
           fields: [
-            defineField({ name: "label", title: "Site", description: "e.g. Instagram", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "label", title: "Site", description: "e.g. Instagram. Instagram, LinkedIn, Facebook and YouTube get their own icon.", type: "string", validation: (rule) => rule.required() }),
             defineField({ name: "handle", title: "Name or handle", type: "string", validation: (rule) => rule.required() }),
-            defineField({ name: "href", title: "Link", type: "url" }),
+            defineField({ name: "href", title: "Link", description: "The whole address. Without it the footer shows the name but nobody can click it.", type: "url" }),
           ],
           preview: { select: { title: "label", subtitle: "handle" } },
         }),
@@ -379,7 +379,7 @@ export const committee = defineType({
   name: "committee",
   title: "Committee",
   type: "document",
-  description: "Everything here is public, so leave out roll numbers and phone numbers.",
+  description: "Everything here is public, so leave out roll numbers and phone numbers, and only add profiles people are happy to share.",
   fields: [
     defineField({ name: "chiefs", title: "Chief coordinators", type: "post", options: { collapsible: true } }),
     defineField({ name: "secretaries", title: "Social secretaries", type: "post", options: { collapsible: true } }),

@@ -32,7 +32,7 @@ export const fest: Fest = {
     "North Bengal's biggest socio-cultural fest. Seven days of live bands, CS GO, wall painting and a treasure hunt, then two artists and a DJ on Social Night.",
 
   theme: {
-    title: "Mosphit",
+    title: "Moshpit",
     subtitle: "The Final Verse",
     inspirationBn: "মুখোশ",
     inspirationEn: "Mukhosh",
@@ -53,9 +53,9 @@ export const fest: Fest = {
   statsNote: "The visitor number is a placeholder until we have the official one.",
 
   socials: [
-    { label: "Instagram", handle: "@jeclat.jgec" },
+    { label: "Instagram", handle: "@jeclat.jgec", href: "https://www.instagram.com/jeclat.jgec/" },
     { label: "YouTube", handle: "JECLAT Official" },
-    { label: "Facebook", handle: "JECLAT JGEC" },
+    { label: "Facebook", handle: "JECLAT JGEC", href: "https://www.facebook.com/ItIsOnn/" },
   ],
 
   /** Earlier fests, linked from the footer */

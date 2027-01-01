@@ -1,6 +1,7 @@
 import Image from "next/image";
 import logo from "@/assets/jeclat-mask.webp";
 import type { Fest } from "@/data/types";
+import { SiteIcon } from "@/components/ui/SiteIcon";
 import { NAV_LINKS } from "./nav-links";
 import { SiteLink } from "./SiteLink";
 import styles from "./Footer.module.css";
@@ -25,15 +26,21 @@ export function Footer({ fest, isDemo }: { fest: Fest; isDemo: boolean }) {
           </div>
           <div>
             <h4>Follow</h4>
-            <ul>
+            <ul className={styles.follow}>
               {fest.socials.map((s) => (
-                <li key={s.label}>
+                <li key={`${s.label}-${s.handle}`}>
+                  <span className={styles.icon}>
+                    <SiteIcon site={s.label} />
+                  </span>
                   {s.href ? (
                     <a href={s.href} target="_blank" rel="noopener noreferrer">
                       {s.label} · {s.handle}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
-                    `${s.label} · ${s.handle}`
+                    <span>
+                      {s.label} · {s.handle}
+                    </span>
                   )}
                 </li>
               ))}

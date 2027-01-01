@@ -1,7 +1,7 @@
 # JECLAT 2027
 
 Website for JECLAT 2027, North Bengal's biggest socio-cultural fest at Jalpaiguri Government Engineering College.
-Theme: **Mosphit: The Final Verse**.
+Theme: **Moshpit: The Final Verse**.
 
 Stack: Next.js 16 (App Router, Turbopack, Cache Components), React 19, GSAP + ScrollTrigger, Lenis, Three.js, Motion (Framer Motion), Sanity.
 
@@ -50,7 +50,7 @@ For the live site:
 | `schedule.ts` | The week in three verses, and what is fixed in each. "TBA" rows wait for the real slots. |
 | `socials.ts` | The `/socials` page: everyone who has played Social Night, by year. An act without a `photo` gets a yellow name poster. |
 | `lineup.ts` | The three Social Night acts for 2027, not shown for now. An act without a `name` stays masked. To bring the section back, render `<Lineup {...c.socialNight} />` in `src/app/(site)/page.tsx`. |
-| `committee.ts` | The committee on `/committee`, in the official order. |
+| `committee.ts` | The committee on `/committee`, in the official order. Each person can have a `photo` and `instagram`, `linkedin` and `facebook` profiles (a handle or a link); the card shows an icon for each one that is set. |
 | `events.ts` | The official event list: `preEvents` and `onDateEvents`. |
 | `rewind.ts` | Last year's photos on the home page. |
 | `gallery.ts` | The `/gallery` page: past fests by year, with captions and alt text. |
