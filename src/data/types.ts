@@ -53,11 +53,24 @@ export type SectionText = {
 export type PageText = {
   eyebrow: string;
   lines: [string, string];
-  /** Bangla scrawl beside the title */
+  /** Bangla scrawl beside the title; empty leaves it out */
   tag: string;
   /** May hold {tokens} */
   intro: string;
 };
+
+/** Someone who played Social Night in an earlier year */
+export type PastAct = {
+  name: string;
+  /** Small line under the name, e.g. what it stands for */
+  full?: string;
+  /** On the strip of tape, e.g. "Bangla rock" */
+  genre?: string;
+  /** `w` and `h` are the file's own pixels: a year's posters are laid out from them. `focus` is the point to keep in view, 0 to 1. */
+  photo?: { src: string; alt: string; w: number; h: number; focus?: [number, number] };
+};
+
+export type SocialYear = { year: number; acts: PastAct[] };
 
 export type FestEvent = {
   slug: string;
@@ -175,6 +188,12 @@ export type SiteContent = {
     /** What the taped-over name says when someone tries to peel it */
     teases: string[];
     acts: Act[];
+  };
+  socials: {
+    page: PageText;
+    years: SocialYear[];
+    /** Closes the page with this year's fest. No title, no block. */
+    next: { title?: string; text?: string };
   };
   events: { text: SectionText; pre: FestEvent[]; onDate: FestEvent[] };
   beatPad: { text: SectionText };

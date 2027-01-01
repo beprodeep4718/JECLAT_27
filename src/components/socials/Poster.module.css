@@ -1,0 +1,96 @@
+/* --h, the row height, comes from the year; --col, --row, --ar and --fs from the poster */
+.poster {
+  container-type: inline-size;
+  position: relative;
+  grid-column: var(--col, auto);
+  grid-row: var(--row, auto);
+  min-width: 0;
+  min-height: var(--h);
+  overflow: clip;
+  background: var(--blood-deep);
+  border: 1.5px solid var(--haldi);
+  box-shadow: 8px 8px 0 var(--shade, var(--ink));
+}
+.photo { object-fit: cover; }
+
+.cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 110px 20px 18px;
+  background: linear-gradient(to top, rgba(19, 7, 11, 0.94), rgba(19, 7, 11, 0.62) 45%, rgba(19, 7, 11, 0));
+}
+.name {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: max(30px, var(--fs));
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--haldi);
+  text-shadow: 0.04em 0.04em 0 var(--ink);
+}
+.full {
+  margin-top: 10px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.tape {
+  display: block;
+  width: fit-content;
+  margin: 0 0 12px -2px;
+  padding: 7px 12px;
+  background: var(--haldi);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.tape.tilt { transform: rotate(3deg); }
+
+/* hidden until GSAP puts it on, so nobody stays masked without JS or with reduced motion */
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  background: radial-gradient(color-mix(in srgb, var(--haldi) 40%, transparent) 1.1px, transparent 1.7px) 0 0 / 9px 9px, var(--blood-deep);
+}
+.cover .mask { position: absolute; top: 8%; height: 84%; }
+
+/* ---------- no photo yet ---------- */
+.bill { background: repeating-linear-gradient(-45deg, transparent 0 16px, rgba(27, 10, 15, 0.07) 16px 32px), var(--haldi); }
+.disc {
+  position: absolute;
+  top: -15%;
+  right: -7%;
+  height: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 20%, rgba(238, 228, 222, 0.05) 20.4% 21%, transparent 21.4%),
+    repeating-radial-gradient(circle, var(--vinyl) 0 3px, var(--vinyl-2) 3px 4px);
+  transform: rotate(8deg);
+}
+.disc.middle { top: -12%; right: 50%; height: 74%; transform: translateX(50%) rotate(-7deg); }
+.disc .broken { position: absolute; top: 17%; left: 50%; height: 66%; transform: translateX(-50%); --crack: 0.45; }
+.middle .broken { --crack: 0.75; }
+.bill .tape { position: absolute; top: 18px; left: -10px; margin: 0; padding: 8px 16px 8px 24px; background: var(--ink); color: var(--haldi); }
+.print { position: absolute; inset: auto 22px 20px; }
+.bill .name { line-height: 0.82; color: var(--ink); text-shadow: none; }
+.bill .full { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .poster { grid-column: auto; grid-row: auto; min-height: 0; aspect-ratio: var(--ar); }
+  .cap { padding-top: 56px; }
+}

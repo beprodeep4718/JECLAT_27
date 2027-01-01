@@ -5,7 +5,7 @@ import type { Post, SectionText } from "@/data/types";
 import { fill } from "@/lib/format";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { MemberCard } from "./MemberCard";
-import { useMaskFall } from "./useMaskFall";
+import { useMaskFall } from "@/components/ui/useMaskFall";
 import styles from "./Teams.module.css";
 
 /** Cards across on a wide screen */

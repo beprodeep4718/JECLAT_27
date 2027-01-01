@@ -20,7 +20,7 @@ There is no test suite.
 
 ## What this is
 
-A three-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Mosphit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/(site)/page.tsx` composes every home section in order; `committee/page.tsx` and `gallery/page.tsx` beside it are the committee and the photos from past fests. Pages wrap in `SiteShell`; inner ones open with `PageHead`, then `Ticker`. Content comes from Sanity, edited at `/studio`, or from `src/data/` when no project is connected.
+A four-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Mosphit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/(site)/page.tsx` composes every home section in order; `socials/page.tsx`, `gallery/page.tsx` and `committee/page.tsx` beside it are the past Social Night artists, the photos from past fests and the committee. Pages wrap in `SiteShell`; inner ones open with `PageHead`, then `Ticker`. Content comes from Sanity, edited at `/studio`, or from `src/data/` when no project is connected.
 
 ## Architecture
 
@@ -38,7 +38,8 @@ To add an editable field, change all of these together: the type in `types.ts`, 
 
 - `isDemo` (`IS_DEMO` in `fest.ts`) controls the "Demo" badges and also keeps placeholder performers out of the JSON-LD. Keep new placeholder content behind it.
 - `events.ts` is the committee's official list, so keep its names and spelling. Event counts on the page come from it. Events have no confirmed day, time or venue yet; don't invent them. There is no prize money, so don't add prize figures.
-- The fest runs 12–18 April 2027. All the artists (two, plus a DJ) play on Social Night, 18 April, and are unannounced: each poster stays masked until that act gets a `name`.
+- The fest runs 12–18 April 2027. All the artists (two, plus a DJ) play on Social Night, 18 April, and are unannounced: each poster stays masked until that act gets a `name`. That section (`Lineup.tsx`, `socialNight`) is off for now: to bring it back, render `<Lineup {...c.socialNight} />` in `(site)/page.tsx` after `<Verses />` and add a `/#lineup` nav link.
+- `/socials` lists everyone who played Social Night in earlier years, as the committee confirmed it, so don't add acts from elsewhere. `components/socials/layout.ts` works out each year's colours and columns from its acts and photo sizes, so a new year needs no design work.
 - Photos sit in `public/photos/<year>/` and are listed in `gallery.ts`, newest year first. The 2025 ones carry the photographers' marks: never crop or paint those out, and keep the `credit`. There are no 2023 photos yet.
 - The passes section is off for now: `Passes.tsx` and `passes.ts` are kept but not rendered, and `BeatPad` has its place. To bring it back, render `<Passes />` in `(site)/page.tsx`, add a "Passes" nav link, the pass FAQ and the offers in `JsonLd.tsx`.
 - Optional URLs switch placeholders to real links, e.g. `registerUrl` on an event. Without one, the button carries `data-toast="..."`, which `ToastProvider` handles through a document-level click listener, so server components can use it too.
@@ -51,7 +52,7 @@ Everything per-frame runs on `gsap.ticker`: Lenis (`autoRaf: false`), the beat l
 - `useSmoothScroll()` provides `velocity`, `scrollTo` and `lock`. Use it rather than `window.scrollTo`, and for scroll locking, since Lenis owns scrolling.
 - `useBeat().level` is a ref (0..1) updated every frame. Read it inside a tick; it does not trigger renders. `BeatEngine` plays `SONG` (`src/data/pads.ts`, a file in `public/audio/`) and reads the hits from its bass; with `SONG` set to `null`, or if the file fails, it plays a synthesised loop. The pads are always synthesised. `strike(pad)` plays one sound with or without the loop.
 - `ScrollEffects` must stay last in each page: it sorts and refreshes ScrollTrigger after the pinned Events section exists. It also animates any element with `data-lean`, and re-lands on `#hash` after a page change.
-- Don't use `once: true` ScrollTriggers on timelines: during client-side navigation they fire at the old scroll position, kill themselves mid-refresh and crash the page. Use an IntersectionObserver, as `Members.tsx` does.
+- Don't use `once: true` ScrollTriggers on timelines: during client-side navigation they fire at the old scroll position, kill themselves mid-refresh and crash the page. Use an IntersectionObserver, as `useMaskFall.ts` does.
 - With Cache Components, Next keeps the previous page hidden in the DOM, so ids must be unique across pages.
 
 ### Links

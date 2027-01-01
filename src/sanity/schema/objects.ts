@@ -40,7 +40,8 @@ export const pageText = defineType({
     defineField({ name: "eyebrow", title: "Small label above", type: "string", ...required }),
     defineField({ name: "line1", title: "Heading, first line", type: "string", ...required }),
     defineField({ name: "line2", title: "Heading, second line", type: "string", ...required }),
-    defineField({ name: "tag", title: "Bangla scrawl", type: "string" }),
+    // the Socials page has a record in that spot
+    defineField({ name: "tag", title: "Bangla scrawl", type: "string", hidden: ({ document }) => document?._type === "socials" }),
     defineField({ name: "intro", title: "Intro", type: "text", rows: 3 }),
   ],
 });
@@ -95,6 +96,40 @@ export const post = defineType({
   preview: {
     select: { title: "title", people: "people" },
     prepare: ({ title, people }) => ({ title, subtitle: `${Object.keys(people ?? {}).length} people` }),
+  },
+});
+
+export const pastAct = defineType({
+  name: "pastAct",
+  title: "Artist or band",
+  type: "object",
+  fields: [
+    defineField({ name: "name", title: "Name", type: "string", ...required }),
+    defineField({ name: "genre", title: "Label on the tape", description: "e.g. Singer, Bangla rock, EDM", type: "string" }),
+    defineField({ name: "full", title: "Small line under the name", description: "Optional, e.g. The Radical Array Project", type: "string" }),
+    defineField({
+      name: "photo",
+      title: "Photo",
+      description: "Landscape works best. Without one, the name gets a yellow poster with the mask on a record.",
+      type: "image",
+      options: { hotspot: true },
+      fields: [alt],
+    }),
+  ],
+  preview: { select: { title: "name", subtitle: "genre", media: "photo" } },
+});
+
+export const socialYear = defineType({
+  name: "socialYear",
+  title: "Year",
+  type: "object",
+  fields: [
+    defineField({ name: "year", title: "Year", type: "number", validation: (rule) => rule.required().integer().min(2000) }),
+    defineField({ name: "acts", title: "Artists", description: "Drag to reorder.", type: "array", of: [defineArrayMember({ type: "pastAct" })], validation: (rule) => rule.required().min(1) }),
+  ],
+  preview: {
+    select: { year: "year", a: "acts.0.name", b: "acts.1.name", c: "acts.2.name", media: "acts.0.photo" },
+    prepare: ({ year, a, b, c, media }) => ({ title: String(year ?? "New year"), subtitle: [a, b, c].filter(Boolean).join(", "), media }),
   },
 });
 

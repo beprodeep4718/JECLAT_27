@@ -48,7 +48,8 @@ For the live site:
 | --- | --- |
 | `fest.ts` | Name, dates, countdown target, venue, theme copy, stats, socials, past sites. **`IS_DEMO`** shows the "Demo" badges. |
 | `schedule.ts` | The week in three verses, and what is fixed in each. "TBA" rows wait for the real slots. |
-| `lineup.ts` | The three Social Night acts. An act without a `name` stays masked. |
+| `socials.ts` | The `/socials` page: everyone who has played Social Night, by year. An act without a `photo` gets a yellow name poster. |
+| `lineup.ts` | The three Social Night acts for 2027, not shown for now. An act without a `name` stays masked. To bring the section back, render `<Lineup {...c.socialNight} />` in `src/app/(site)/page.tsx`. |
 | `committee.ts` | The committee on `/committee`, in the official order. |
 | `events.ts` | The official event list: `preEvents` and `onDateEvents`. |
 | `rewind.ts` | Last year's photos on the home page. |
@@ -63,13 +64,14 @@ For the live site:
 
 ```
 src/app/                 root layout (fonts, metadata), icons, OG image
-src/app/(site)/          the public pages (/, /committee, /gallery) and the global styles
+src/app/(site)/          the public pages (/, /socials, /gallery, /committee) and the global styles
 src/app/studio/          /studio, the admin
 src/sanity/              what the admin can edit (schema/), and the mapping to and from the site's content
 src/lib/content.ts       getContent(): Sanity if connected, src/data otherwise
 src/components/hero/     Hero, Countdown, MaskCanvas (Three.js layer, loaded client-side only)
+src/components/socials/  Socials (one band per year), Poster, Record, layout.ts (columns and colours per year)
 src/components/gallery/  Gallery (year filter, rows of photos), Lightbox
-src/components/sections/ Ticker, Theme, Verses, Lineup, Events, BeatPad, Rewind (and Passes, not rendered for now), Visit
+src/components/sections/ Ticker, Theme, Verses, Events, BeatPad, Rewind, Visit (and Lineup and Passes, not rendered for now)
 src/components/committee/ Members (the two top posts), Teams (everyone else), MemberCard
 src/components/layout/   Nav (+ mobile menu, beat button), Footer
 src/components/providers Lenis smooth scroll, beat engine, toasts

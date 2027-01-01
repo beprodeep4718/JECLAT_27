@@ -7,6 +7,7 @@ import { socialNight } from "./lineup";
 import { padsText } from "./pads";
 import { rewind } from "./rewind";
 import { scheduleText, verses } from "./schedule";
+import { socials } from "./socials";
 import type { SiteContent } from "./types";
 
 /**
@@ -19,6 +20,7 @@ export const defaultContent: SiteContent = {
   fest,
   schedule: { text: scheduleText, verses },
   socialNight,
+  socials,
   events: { text: eventsText, pre: preEvents, onDate: onDateEvents },
   beatPad: { text: padsText },
   rewind,

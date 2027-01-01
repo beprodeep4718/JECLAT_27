@@ -23,6 +23,14 @@ export function wholeImage(image: SanityImage | undefined) {
   return { ...out, src: builder.image(image).width(out.w).height(out.h).url() };
 }
 
+/** The focus point the editor picked, as a fraction of what's left after their crop. */
+export function focusPoint(image: SanityImage | undefined): [number, number] | undefined {
+  if (!image?.hotspot) return undefined;
+  const { hotspot, crop } = image;
+  const within = (at: number, before = 0, after = 0) => Math.min(1, Math.max(0, (at - before) / (1 - before - after)));
+  return [within(hotspot.x, crop?.left, crop?.right), within(hotspot.y, crop?.top, crop?.bottom)];
+}
+
 /** Cut to a shape around the focus point the editor picked. */
 export function croppedImage(image: SanityImage | undefined, w: number, h: number) {
   return image?.asset ? builder.image(image).width(w).height(h).fit("crop").url() : undefined;

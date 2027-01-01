@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import type { Post } from "@/data/types";
 import { MemberCard } from "./MemberCard";
-import { useMaskFall } from "./useMaskFall";
+import { useMaskFall } from "@/components/ui/useMaskFall";
 import styles from "./Members.module.css";
 
 type Props = {

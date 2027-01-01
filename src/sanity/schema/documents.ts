@@ -200,10 +200,45 @@ export const schedule = defineType({
   preview: named("Schedule"),
 });
 
+export const socials = defineType({
+  name: "socials",
+  title: "Socials page (past artists)",
+  type: "document",
+  description: "Everyone who has played Social Night in earlier years.",
+  fields: [
+    defineField({
+      name: "years",
+      title: "Years",
+      description: "The newest year always goes first on the page, whatever the order here.",
+      type: "array",
+      of: [defineArrayMember({ type: "socialYear" })],
+      validation: (rule) =>
+        rule.custom((years) => {
+          const all = ((years ?? []) as { year?: number }[]).map((y) => y.year);
+          return new Set(all).size === all.length || "Two entries have the same year. Put all of its artists in one.";
+        }),
+    }),
+    defineField({ name: "page", title: "Page heading", description: "In the intro, {acts} turns into the number of artists and {since} into the first year.", type: "pageText" }),
+    defineField({
+      name: "next",
+      title: "This year, at the end of the page",
+      description: "Everything here is public, so no names before you announce them.",
+      type: "object",
+      options: { collapsible: true },
+      fields: [
+        defineField({ name: "title", title: "Heading", description: "Shows under the year. Leave it empty to hide this part.", type: "string" }),
+        defineField({ name: "text", title: "Text", type: "text", rows: 3 }),
+      ],
+    }),
+  ],
+  preview: named("Socials page"),
+});
+
 export const socialNight = defineType({
   name: "socialNight",
-  title: "Social Night (artists)",
+  title: "Social Night 2027",
   type: "document",
+  description: "The home page doesn't show this section for now.",
   fields: [
     defineField({
       name: "acts",

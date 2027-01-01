@@ -2,7 +2,7 @@
 export const NAV_LINKS = [
   { href: "/#theme", label: "Theme" },
   { href: "/#verses", label: "Schedule" },
-  { href: "/#lineup", label: "Social Night" },
+  { href: "/socials", label: "Socials" },
   { href: "/#events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/#visit", label: "Visit" },

@@ -57,6 +57,22 @@ export function fromContent(c: SiteContent, upload: Upload): Build[] {
       text: heading(c.socialNight.text),
       acts: await list(c.socialNight.acts, "act", async ({ id, photo, ...a }) => ({ ...a, _key: id, photo: await image(photo) })),
     })),
+    one("socials", async () => ({
+      page: page(c.socials.page),
+      years: await list(c.socials.years, "socialYear", async ({ year, acts }) => ({
+        _key: `y${year}`,
+        year,
+        acts: await list(acts, "pastAct", async ({ photo, ...a }) => ({
+          ...a,
+          photo: photo && {
+            ...(await image(photo.src)),
+            alt: photo.alt,
+            hotspot: photo.focus && { _type: "sanity.imageHotspot", x: photo.focus[0], y: photo.focus[1], width: 0.4, height: 0.4 },
+          },
+        })),
+      })),
+      next: c.socials.next,
+    })),
     one("events", async () => ({ text: heading(c.events.text), pre: await events(c.events.pre), onDate: await events(c.events.onDate) })),
     one("beatPad", async () => ({ text: heading(c.beatPad.text) })),
     one("rewind", async () => ({

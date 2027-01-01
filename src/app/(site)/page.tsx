@@ -2,7 +2,6 @@ import { Hero } from "@/components/hero/Hero";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { BeatPad } from "@/components/sections/BeatPad";
 import { Events } from "@/components/sections/Events";
-import { Lineup } from "@/components/sections/Lineup";
 import { Rewind } from "@/components/sections/Rewind";
 import { Theme } from "@/components/sections/Theme";
 import { Ticker } from "@/components/sections/Ticker";
@@ -21,7 +20,6 @@ export default async function Home() {
       <Ticker fest={c.fest} />
       <Theme fest={c.fest} />
       <Verses {...c.schedule} />
-      <Lineup {...c.socialNight} />
       <Events {...c.events} dateRange={c.fest.dateRange} />
       <BeatPad {...c.beatPad} quote={c.fest.theme.quote} />
       <Rewind {...c.rewind} photoCount={countPhotos(...c.gallery.years)} />

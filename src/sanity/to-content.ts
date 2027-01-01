@@ -1,7 +1,7 @@
 import { defaultContent as d } from "@/data";
-import type { Fest, FestEvent, GalleryYear, PageText, Photo, Post, SectionText, SiteContent, Stat, Verse } from "@/data/types";
+import type { Fest, FestEvent, GalleryYear, PageText, PastAct, Photo, Post, SectionText, SiteContent, Stat, Verse } from "@/data/types";
 import type { SingletonType } from "./env";
-import { croppedImage, plainImage, wholeImage, type SanityImage } from "./image";
+import { croppedImage, focusPoint, plainImage, wholeImage, type SanityImage } from "./image";
 
 /*
   Turns Sanity documents into the SiteContent the components use. Editors can leave any field empty,
@@ -15,6 +15,7 @@ type RawPhoto = SanityImage & { _key: string; caption?: string | null; alt?: str
 type RawPage = Maybe<{ eyebrow: string; line1: string; line2: string; tag: string; intro: string }>;
 type RawPost = Maybe<{ title: string; role: string; people: Keyed<{ name: string; photo: SanityImage }>[] }>;
 type RawEvent = Keyed<{ name: string; when: string; registerUrl: string; night: boolean; photo: SanityImage }>;
+type RawPastAct = Keyed<{ name: string; full: string; genre: string; photo: SanityImage & { alt?: string | null } }>;
 type RawStat = Keyed<Stat & { countFrom: "events" | "preEvents" }>;
 
 type RawDocs = {
@@ -27,6 +28,7 @@ type RawDocs = {
     teases: string[];
     acts: Keyed<{ slot: string; name: string; photo: SanityImage }>[];
   }>;
+  socials: Maybe<{ page: RawPage; years: Keyed<{ year: number; acts: RawPastAct[] }>[]; next: Maybe<{ title: string; text: string }> }>;
   events: Maybe<{ text: Maybe<SectionText>; pre: RawEvent[]; onDate: RawEvent[] }>;
   beatPad: Maybe<{ text: Maybe<SectionText> }>;
   rewind: Maybe<{
@@ -75,6 +77,17 @@ const event = (raw: RawEvent): FestEvent => ({
   photo: wholeImage(raw.photo ?? undefined)?.src,
 });
 
+const pastAct = (raw: RawPastAct): PastAct => {
+  const image = wholeImage(raw.photo ?? undefined);
+  const name = raw.name ?? "";
+  return {
+    name,
+    full: raw.full || undefined,
+    genre: raw.genre || undefined,
+    photo: image && { ...image, alt: raw.photo?.alt || name, focus: focusPoint(raw.photo ?? undefined) },
+  };
+};
+
 /** Skips photos whose upload never finished */
 const photos = (raw: RawPhoto[] | null | undefined): Photo[] =>
   (raw ?? []).flatMap((p) => {
@@ -100,7 +113,7 @@ function galleryYear(raw: RawYear): GalleryYear {
 
 export function toContent({ docs, years }: RawContent): SiteContent {
   const raw = Object.fromEntries(docs.map((doc) => [doc._type, doc])) as Partial<RawDocs>;
-  const { fest: f, schedule, socialNight, events: e, rewind, visit, committee } = raw;
+  const { fest: f, schedule, socialNight, socials, events: e, rewind, visit, committee } = raw;
 
   const events = e ? { text: text(e.text, d.events.text), pre: (e.pre ?? []).map(event), onDate: (e.onDate ?? []).map(event) } : d.events;
   const counts = { events: events.onDate.length, preEvents: events.pre.length };
@@ -182,6 +195,16 @@ export function toContent({ docs, years }: RawContent): SiteContent {
           })),
         }
       : d.socialNight,
+    socials: socials
+      ? {
+          page: page(socials.page, d.socials.page),
+          years: (socials.years ?? [])
+            .map((y) => ({ year: y.year ?? 0, acts: (y.acts ?? []).map(pastAct).filter((a) => a.name) }))
+            .filter((y) => y.year && y.acts.length)
+            .sort((a, b) => b.year - a.year),
+          next: { title: socials.next?.title || undefined, text: socials.next?.text || undefined },
+        }
+      : d.socials,
     events,
     beatPad: { text: text(raw.beatPad?.text, d.beatPad.text) },
     rewind: rewind

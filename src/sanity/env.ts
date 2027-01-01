@@ -7,7 +7,8 @@ export const apiVersion = "2026-12-01";
 export const SINGLETONS = [
   { type: "fest", title: "Fest details & theme" },
   { type: "schedule", title: "Schedule" },
-  { type: "socialNight", title: "Social Night (artists)" },
+  { type: "socials", title: "Socials page (past artists)" },
+  { type: "socialNight", title: "Social Night 2027 (hidden for now)" },
   { type: "events", title: "Events" },
   { type: "beatPad", title: "Beat pad text" },
   { type: "rewind", title: "Last year & partners" },

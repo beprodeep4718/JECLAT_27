@@ -6,9 +6,9 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./Ticker.module.css";
 
-/** Lyric-sheet style marquee ("/" between bars). Speed and skew follow scroll velocity; scrolling up reverses it. */
-export function Ticker({ fest }: { fest: Fest }) {
-  const items = [`${fest.theme.title}: ${fest.theme.subtitle}`, fest.dateRange, "bn", `${fest.collegeShort} Jalpaiguri`, fest.tagline];
+/** Lyric-sheet style marquee ("/" between bars) of the fest's own lines, or of `names`. Speed and skew follow scroll velocity; scrolling up reverses it. */
+export function Ticker({ fest, names }: { fest: Fest; names?: string[] }) {
+  const items = names?.length ? names : [`${fest.theme.title}: ${fest.theme.subtitle}`, fest.dateRange, "bn", `${fest.collegeShort} Jalpaiguri`, fest.tagline];
   const trackRef = useRef<HTMLDivElement>(null);
   const { velocity } = useSmoothScroll();
 
