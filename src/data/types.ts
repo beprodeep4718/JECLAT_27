@@ -98,7 +98,6 @@ export type Social = { label: string; handle: string; href?: string };
 
 export type Person = {
   name: string;
-  dept: string;
   /** Path in /public, e.g. "/committee/name.jpg". Portrait crops (4:5) fit best. */
   photo?: string;
 };

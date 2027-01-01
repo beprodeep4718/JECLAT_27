@@ -76,10 +76,11 @@ export const person = defineType({
   type: "object",
   fields: [
     defineField({ name: "name", title: "Name", type: "string", ...required }),
-    defineField({ name: "dept", title: "Department", description: "e.g. ECE", type: "string" }),
+    // not shown any more; kept so people imported with one don't get an "unknown field" warning
+    defineField({ name: "dept", title: "Department", type: "string", hidden: true }),
     photo("photo", "Photo", "Portrait works best. Until there is one, the card shows the first letter of the name."),
   ],
-  preview: { select: { title: "name", subtitle: "dept", media: "photo" } },
+  preview: { select: { title: "name", media: "photo" } },
 });
 
 export const post = defineType({

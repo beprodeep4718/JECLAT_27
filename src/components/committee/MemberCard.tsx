@@ -12,7 +12,7 @@ type Props = {
   role?: string;
 };
 
-/** One committee member: photo (or initial until there is one) behind the mask, name and department. */
+/** One committee member: photo (or initial until there is one) behind the mask, then the name. */
 export function MemberCard({ person, index, sizes, role }: Props) {
   const Name = role ? "h3" : "h4";
   return (
@@ -30,7 +30,6 @@ export function MemberCard({ person, index, sizes, role }: Props) {
       <div className={styles.cap}>
         {role && <p className={styles.role}>{role}</p>}
         <Name className={styles.name}>{person.name}</Name>
-        <p className={styles.dept}>{person.dept}</p>
       </div>
     </li>
   );

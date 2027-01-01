@@ -13,7 +13,7 @@ type Maybe<T> = { [K in keyof T]?: T[K] | null };
 type Keyed<T> = Maybe<T> & { _key: string };
 type RawPhoto = SanityImage & { _key: string; caption?: string | null; alt?: string | null; cover?: boolean | null };
 type RawPage = Maybe<{ eyebrow: string; line1: string; line2: string; tag: string; intro: string }>;
-type RawPost = Maybe<{ title: string; role: string; people: Keyed<{ name: string; dept: string; photo: SanityImage }>[] }>;
+type RawPost = Maybe<{ title: string; role: string; people: Keyed<{ name: string; photo: SanityImage }>[] }>;
 type RawEvent = Keyed<{ name: string; when: string; registerUrl: string; night: boolean; photo: SanityImage }>;
 type RawStat = Keyed<Stat & { countFrom: "events" | "preEvents" }>;
 
@@ -63,7 +63,7 @@ const page = (raw: RawPage | null | undefined, fallback: PageText): PageText =>
 const post = (raw: RawPost): Post => ({
   title: raw.title ?? "",
   role: raw.role || undefined,
-  people: (raw.people ?? []).map((p) => ({ name: p.name ?? "", dept: p.dept ?? "", photo: croppedImage(p.photo ?? undefined, 800, 1000) })),
+  people: (raw.people ?? []).map((p) => ({ name: p.name ?? "", photo: croppedImage(p.photo ?? undefined, 800, 1000) })),
 });
 
 const event = (raw: RawEvent): FestEvent => ({
