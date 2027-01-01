@@ -23,7 +23,8 @@ export async function getContent(): Promise<SiteContent> {
     cacheLife("max");
     return defaultContent;
   }
-  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 60 * 24 * 30 });
+  // a stale time under 5 minutes would leave the content out of prefetches, and page changes would wait for it
+  cacheLife({ stale: 300, revalidate: 60, expire: 60 * 60 * 24 * 30 });
   const client = createClient({ projectId, dataset, apiVersion, useCdn: true, perspective: "published" });
   return toContent(await client.fetch<RawContent>(QUERY, { ids: SINGLETONS.map((s) => s.type) }));
 }
