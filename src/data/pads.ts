@@ -1,6 +1,9 @@
 import type { PadId } from "@/lib/beat-engine";
 import type { SectionText } from "./types";
 
+/** What "Drop the beat" plays, on a loop. A file in public/, or null for the built-in boom-bap loop. */
+export const SONG: string | null = "/audio/fest-song.m4a";
+
 /** {hits} turns into HITS_TO_BREAK */
 export const padsText: SectionText = {
   eyebrow: "Beat pad",

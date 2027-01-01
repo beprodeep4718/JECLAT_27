@@ -1,8 +1,9 @@
 /**
  * A tiny Web Audio boom-bap loop (88 BPM, swung 16ths) with a tanpura-style drone
- * and a sparse Bhairav-flavoured pluck. Everything is synthesised; no audio files.
+ * and a sparse Bhairav-flavoured pluck, all synthesised. Given a `song`, it plays that
+ * file instead and keeps the loop as the fallback. The pads are always synthesised.
  * `drain()` returns the strongest hit that has played since the last call, so the
- * visuals can pulse in time with the kick and snare.
+ * visuals can pulse in time with the kick and snare, or with the song's bass.
  */
 type Hit = [time: number, level: number];
 
@@ -34,11 +35,55 @@ export class BeatEngine {
   private queue: Hit[] = [];
   private sleep: ReturnType<typeof setTimeout> | undefined;
   private note = 0;
+  private audio: HTMLAudioElement | null = null;
+  private songGain!: GainNode;
+  private analyser!: AnalyserNode;
+  private wave!: Float32Array<ArrayBuffer>;
+  private bassAvg = 0;
+  private bassPeak = 0;
+  private pause: ReturnType<typeof setTimeout> | undefined;
   on = false;
+
+  constructor(private song: string | null = null) {}
 
   start() {
     const ctx = this.wake();
     if (!ctx) return false;
+    this.on = true;
+    if (this.song) this.startSong(ctx);
+    else this.startLoop(ctx);
+    return true;
+  }
+
+  private startSong(ctx: AudioContext) {
+    if (!this.audio) {
+      this.audio = new Audio(this.song!);
+      this.audio.loop = true;
+      const source = ctx.createMediaElementSource(this.audio);
+      // straight to the speakers: the pads' compressor would squash a finished track
+      this.songGain = ctx.createGain();
+      source.connect(this.songGain).connect(ctx.destination);
+      // and a bass-only copy to read the hits from
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 150;
+      this.analyser = ctx.createAnalyser();
+      this.wave = new Float32Array(this.analyser.fftSize);
+      source.connect(lp).connect(this.analyser);
+    }
+    clearTimeout(this.pause);
+    this.bassAvg = this.bassPeak = 0;
+    this.songGain.gain.cancelScheduledValues(ctx.currentTime);
+    this.songGain.gain.setValueAtTime(0.8, ctx.currentTime);
+    this.audio.currentTime = 0;
+    this.audio.play().catch((error: DOMException) => {
+      if (error.name === "AbortError") return; // stopped again before it began
+      this.song = null; // missing or unplayable file
+      if (this.on) this.startLoop(ctx);
+    });
+  }
+
+  private startLoop(ctx: AudioContext) {
     const now = ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(0.75, now);
@@ -50,8 +95,6 @@ export class BeatEngine {
     this.queue.length = 0;
     this.timer = setInterval(() => this.schedule(), 25);
     this.schedule();
-    this.on = true;
-    return true;
   }
 
   stop() {
@@ -62,6 +105,11 @@ export class BeatEngine {
     const ctx = this.ctx;
     if (!ctx) return;
     this.master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+    if (this.audio) {
+      this.songGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+      clearTimeout(this.pause);
+      this.pause = setTimeout(() => this.audio?.pause(), 400);
+    }
     this.rest();
   }
 
@@ -111,6 +159,7 @@ export class BeatEngine {
   drain() {
     const ctx = this.ctx;
     if (!this.on || !ctx) return 0;
+    if (this.song) return this.songHit();
     let level = 0;
     while (this.queue.length && this.queue[0][0] <= ctx.currentTime) {
       level = Math.max(level, this.queue.shift()![1]);
@@ -118,9 +167,22 @@ export class BeatEngine {
     return level;
   }
 
+  /** How hard the song's bass hits right now: 0 unless it just jumped above its recent average */
+  private songHit() {
+    this.analyser.getFloatTimeDomainData(this.wave);
+    const bass = Math.sqrt(this.wave.reduce((sum, v) => sum + v * v, 0) / this.wave.length);
+    const jump = bass - this.bassAvg;
+    this.bassPeak = Math.max(bass, this.bassPeak * 0.998, 0.02);
+    this.bassAvg += jump * 0.15;
+    return jump > this.bassPeak * 0.18 ? Math.min(1, bass / this.bassPeak) : 0;
+  }
+
   dispose() {
     this.stop();
     clearTimeout(this.sleep);
+    clearTimeout(this.pause);
+    this.audio?.pause();
+    this.audio = null;
     void this.ctx?.close();
     this.ctx = null;
   }

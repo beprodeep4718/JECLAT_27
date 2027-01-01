@@ -49,7 +49,7 @@ Everything per-frame runs on `gsap.ticker`: Lenis (`autoRaf: false`), the beat l
 
 - Import `gsap`, `ScrollTrigger` and `useGSAP` from `@/lib/gsap`, which registers the plugins.
 - `useSmoothScroll()` provides `velocity`, `scrollTo` and `lock`. Use it rather than `window.scrollTo`, and for scroll locking, since Lenis owns scrolling.
-- `useBeat().level` is a ref (0..1) updated every frame. Read it inside a tick; it does not trigger renders. `BeatEngine` synthesises all audio with Web Audio, so there are no sound files. `strike(pad)` plays one sound with or without the loop.
+- `useBeat().level` is a ref (0..1) updated every frame. Read it inside a tick; it does not trigger renders. `BeatEngine` plays `SONG` (`src/data/pads.ts`, a file in `public/audio/`) and reads the hits from its bass; with `SONG` set to `null`, or if the file fails, it plays a synthesised loop. The pads are always synthesised. `strike(pad)` plays one sound with or without the loop.
 - `ScrollEffects` must stay last in each page: it sorts and refreshes ScrollTrigger after the pinned Events section exists. It also animates any element with `data-lean`, and re-lands on `#hash` after a page change.
 - Don't use `once: true` ScrollTriggers on timelines: during client-side navigation they fire at the old scroll position, kill themselves mid-refresh and crash the page. Use an IntersectionObserver, as `Members.tsx` does.
 - With Cache Components, Next keeps the previous page hidden in the DOM, so ids must be unique across pages.

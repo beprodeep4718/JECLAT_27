@@ -54,7 +54,7 @@ For the live site:
 | `rewind.ts` | Last year's photos on the home page. |
 | `gallery.ts` | The `/gallery` page: past fests by year, with captions and alt text. |
 | `info.ts` | Getting here, FAQ and partners. |
-| `pads.ts` | The beat pad: sounds, labels, keys, and how many hits break the mask. Only its heading is in Sanity. |
+| `pads.ts` | The beat pad: sounds, labels, keys, and how many hits break the mask. Only its heading is in Sanity. **`SONG`** is what "Drop the beat" plays: a file in `public/`, or `null` for the built-in beat. |
 | `passes.ts` | Pass tiers, not shown for now and not in Sanity. To bring them back, render `<Passes />` in `src/app/(site)/page.tsx` and link to `/#passes`. |
 
 `index.ts` puts them together and `types.ts` has the types.
