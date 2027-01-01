@@ -6,6 +6,11 @@
  */
 type Hit = [time: number, level: number];
 
+/** One-shot sounds for the beat pad */
+export type PadId = "kick" | "snare" | "hat" | "clap" | "bass" | "dha" | "tin" | "tumbi";
+
+const PAD_LEVEL: Record<PadId, number> = { kick: 1, snare: 0.7, hat: 0.35, clap: 0.7, bass: 1, dha: 0.8, tin: 0.45, tumbi: 0.5 };
+
 const BPM = 88;
 const SWING = 0.14;
 const STEPS = 32; // two bars of 16ths
@@ -13,25 +18,27 @@ const KICKS = [0, 7, 10, 16, 22, 26];
 const SNARES = [4, 12, 20, 28];
 const OPEN_HATS = [14, 30];
 const SUB: Record<number, number> = { 0: 41.2, 10: 49.0, 16: 36.7, 26: 41.2 };
+const TUMBI = [659.3, 698.5, 830.6, 659.3, 987.8, 830.6, 698.5, 659.3];
 const PLUCK: Record<number, number> = { 2: 329.6, 3: 349.2, 6: 415.3, 8: 329.6, 18: 493.9, 19: 440.0, 22: 415.3, 24: 349.2 };
 
 export class BeatEngine {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
+  /** pads skip `master`, so they play with the loop off too */
+  private pads!: GainNode;
   private droneGain!: GainNode;
   private noise!: AudioBuffer;
   private timer: ReturnType<typeof setInterval> | null = null;
   private step = 0;
   private next = 0;
   private queue: Hit[] = [];
+  private sleep: ReturnType<typeof setTimeout> | undefined;
+  private note = 0;
   on = false;
 
   start() {
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AC) return false;
-    if (!this.ctx) this.setup(new AC());
-    const ctx = this.ctx!;
-    void ctx.resume();
+    const ctx = this.wake();
+    if (!ctx) return false;
     const now = ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(0.75, now);
@@ -55,9 +62,44 @@ export class BeatEngine {
     const ctx = this.ctx;
     if (!ctx) return;
     this.master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
-    setTimeout(() => {
-      if (!this.on) void ctx.suspend();
-    }, 500);
+    this.rest();
+  }
+
+  /** Create or resume the audio context. Browsers only allow it from a click, key press or finished tap. */
+  wake() {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return null;
+    if (!this.ctx) this.setup(new AC());
+    void this.ctx!.resume();
+    return this.ctx;
+  }
+
+  /** Play one pad now, over the loop or on its own. Returns how hard it hits (0..1). */
+  strike(pad: PadId) {
+    const ctx = this.wake();
+    if (!ctx) return 0;
+    const t = ctx.currentTime + 0.005;
+    const out = this.pads;
+    if (pad === "kick") this.kick(t, out);
+    else if (pad === "snare") this.snare(t, 0.6, out);
+    else if (pad === "hat") this.hat(t, false, out, 0.28);
+    else if (pad === "clap") this.clap(t, out);
+    else if (pad === "bass") this.sub(t, 49, out, 0.9);
+    else if (pad === "dha") {
+      this.bayan(t, out);
+      this.tin(t, out, 0.3);
+    } else if (pad === "tin") this.tin(t, out, 0.5);
+    else this.pluck(t, TUMBI[this.note++ % TUMBI.length], out, 0.32);
+    this.rest();
+    return PAD_LEVEL[pad];
+  }
+
+  /** Suspend the context once nothing has played for a while. */
+  private rest() {
+    clearTimeout(this.sleep);
+    this.sleep = setTimeout(() => {
+      if (!this.on) void this.ctx?.suspend();
+    }, 2000);
   }
 
   toggle() {
@@ -78,6 +120,7 @@ export class BeatEngine {
 
   dispose() {
     this.stop();
+    clearTimeout(this.sleep);
     void this.ctx?.close();
     this.ctx = null;
   }
@@ -89,6 +132,9 @@ export class BeatEngine {
     this.master.gain.value = 0.75;
     this.master.connect(comp);
     comp.connect(ctx.destination);
+    this.pads = ctx.createGain();
+    this.pads.gain.value = 0.8;
+    this.pads.connect(comp);
 
     this.noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
     const d = this.noise.getChannelData(0);
@@ -125,7 +171,7 @@ export class BeatEngine {
     g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
   }
 
-  private kick(t: number) {
+  private kick(t: number, out: AudioNode = this.master) {
     const ctx = this.ctx!;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
@@ -133,12 +179,12 @@ export class BeatEngine {
     o.frequency.setValueAtTime(150, t);
     o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
     this.env(g, t, 0.003, 1, 0.42);
-    o.connect(g).connect(this.master);
+    o.connect(g).connect(out);
     o.start(t);
     o.stop(t + 0.5);
   }
 
-  private snare(t: number, level: number) {
+  private snare(t: number, level: number, out: AudioNode = this.master) {
     const ctx = this.ctx!;
     const n = ctx.createBufferSource();
     const hp = ctx.createBiquadFilter();
@@ -147,7 +193,7 @@ export class BeatEngine {
     hp.type = "highpass";
     hp.frequency.value = 1400;
     this.env(g, t, 0.002, level, 0.17);
-    n.connect(hp).connect(g).connect(this.master);
+    n.connect(hp).connect(g).connect(out);
     n.start(t);
     n.stop(t + 0.25);
     const o = ctx.createOscillator();
@@ -156,12 +202,12 @@ export class BeatEngine {
     o.frequency.setValueAtTime(210, t);
     o.frequency.exponentialRampToValueAtTime(150, t + 0.08);
     this.env(og, t, 0.002, level * 0.6, 0.09);
-    o.connect(og).connect(this.master);
+    o.connect(og).connect(out);
     o.start(t);
     o.stop(t + 0.15);
   }
 
-  private hat(t: number, open: boolean) {
+  private hat(t: number, open: boolean, out: AudioNode = this.master, level = open ? 0.15 : 0.1) {
     const ctx = this.ctx!;
     const n = ctx.createBufferSource();
     const hp = ctx.createBiquadFilter();
@@ -169,25 +215,25 @@ export class BeatEngine {
     n.buffer = this.noise;
     hp.type = "highpass";
     hp.frequency.value = 7500;
-    this.env(g, t, 0.001, open ? 0.15 : 0.1, open ? 0.22 : 0.04);
-    n.connect(hp).connect(g).connect(this.master);
+    this.env(g, t, 0.001, level, open ? 0.22 : 0.04);
+    n.connect(hp).connect(g).connect(out);
     n.start(t);
     n.stop(t + (open ? 0.3 : 0.08));
   }
 
-  private sub(t: number, freq: number) {
+  private sub(t: number, freq: number, out: AudioNode = this.master, level = 0.5) {
     const ctx = this.ctx!;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.type = "sine";
     o.frequency.setValueAtTime(freq, t);
-    this.env(g, t, 0.01, 0.5, 0.9);
-    o.connect(g).connect(this.master);
+    this.env(g, t, 0.01, level, 0.9);
+    o.connect(g).connect(out);
     o.start(t);
     o.stop(t + 1);
   }
 
-  private pluck(t: number, freq: number) {
+  private pluck(t: number, freq: number, out: AudioNode = this.master, level = 0.08) {
     const ctx = this.ctx!;
     const o = ctx.createOscillator();
     const lp = ctx.createBiquadFilter();
@@ -199,10 +245,61 @@ export class BeatEngine {
     lp.Q.value = 6;
     lp.frequency.setValueAtTime(3200, t);
     lp.frequency.exponentialRampToValueAtTime(500, t + 0.4);
-    this.env(g, t, 0.003, 0.08, 0.5);
-    o.connect(lp).connect(g).connect(this.master);
+    this.env(g, t, 0.003, level, 0.5);
+    o.connect(lp).connect(g).connect(out);
     o.start(t);
     o.stop(t + 0.6);
+  }
+
+  /** Three quick bursts of noise, then a short tail */
+  private clap(t: number, out: AudioNode) {
+    const ctx = this.ctx!;
+    const n = ctx.createBufferSource();
+    const bp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    n.buffer = this.noise;
+    bp.type = "bandpass";
+    bp.frequency.value = 1500;
+    bp.Q.value = 1.2;
+    for (const at of [0, 0.012, 0.024]) {
+      g.gain.setValueAtTime(0.9, t + at);
+      g.gain.exponentialRampToValueAtTime(0.12, t + at + 0.011);
+    }
+    g.gain.setValueAtTime(0.8, t + 0.036);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    n.connect(bp).connect(g).connect(out);
+    n.start(t);
+    n.stop(t + 0.25);
+  }
+
+  /** The tabla's bass drum: the pitch bends up as the heel of the hand presses in */
+  private bayan(t: number, out: AudioNode) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(78, t);
+    o.frequency.exponentialRampToValueAtTime(128, t + 0.18);
+    o.frequency.exponentialRampToValueAtTime(96, t + 0.5);
+    this.env(g, t, 0.004, 0.9, 0.55);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + 0.65);
+  }
+
+  /** The tabla's treble drum: a tuned skin, so its overtones are near-harmonic */
+  private tin(t: number, out: AudioNode, level: number) {
+    const ctx = this.ctx!;
+    [1, 2.01, 3.02].forEach((ratio, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = 329.6 * ratio;
+      this.env(g, t, 0.002, level / (i + 1), 0.34 / (i + 1));
+      o.connect(g).connect(out);
+      o.start(t);
+      o.stop(t + 0.45);
+    });
   }
 
   private schedule() {

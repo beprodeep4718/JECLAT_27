@@ -1,0 +1,44 @@
+.head {
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(48px, 9vh, 110px));
+  padding-bottom: clamp(90px, 10vw, 150px);
+  background:
+    radial-gradient(60% 70% at 78% 40%, color-mix(in srgb, var(--blood) 42%, transparent), transparent 72%),
+    var(--night);
+}
+.head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--blood-deep) 1.1px, transparent 1.7px) 0 0 / 10px 10px;
+  -webkit-mask-image: radial-gradient(70% 80% at 76% 40%, black 15%, transparent 75%);
+  mask-image: radial-gradient(70% 80% at 76% 40%, black 15%, transparent 75%);
+}
+.head > * { position: relative; }
+.title {
+  position: relative;
+  margin: clamp(24px, 4vw, 48px) 0 clamp(28px, 4vw, 52px);
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(4.6rem, 18vw, 17rem);
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+.title > span { display: block; }
+.title > span:first-child { color: var(--haldi); text-shadow: 0.03em 0.03em 0 var(--blood); }
+.title .tag {
+  position: absolute;
+  right: 0;
+  top: 0.12em;
+  font-family: var(--f-bangla);
+  font-weight: 400;
+  font-size: 0.3em;
+  line-height: 1;
+  text-transform: none;
+  color: var(--blood);
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .title { margin-bottom: 64px; }
+  .title .tag { top: auto; bottom: -1.15em; right: 6%; }
+}

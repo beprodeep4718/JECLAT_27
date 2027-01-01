@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
-import { IS_DEMO } from "@/data/fest";
 
 type Props = {
   eyebrow: string;
   title: ReactNode;
   sub?: ReactNode;
-  /** Shown as a dashed badge while IS_DEMO is true */
-  demoNote?: string;
+  /** Dashed badge beside the title */
+  note?: string;
   id?: string;
 };
 
-/** Eyebrow + big condensed title (+ optional demo badge and lede). `data-lean` opts the title into the scroll lean-in. */
-export function SectionHead({ eyebrow, title, sub, demoNote, id }: Props) {
+/** Eyebrow + big condensed title (+ optional badge and lede). `data-lean` opts the title into the scroll lean-in. */
+export function SectionHead({ eyebrow, title, sub, note, id }: Props) {
   const heading = (
     <h2 className="sec-title" id={id} data-lean>
       {title}
@@ -20,10 +19,10 @@ export function SectionHead({ eyebrow, title, sub, demoNote, id }: Props) {
   return (
     <div className="sec-head">
       <p className="eyebrow">{eyebrow}</p>
-      {demoNote && IS_DEMO ? (
+      {note ? (
         <div className="sec-head-row">
           {heading}
-          <span className="demo-note">{demoNote}</span>
+          <span className="demo-note">{note}</span>
         </div>
       ) : (
         heading

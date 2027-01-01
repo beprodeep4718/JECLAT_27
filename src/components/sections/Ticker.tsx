@@ -1,21 +1,14 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { fest } from "@/data/fest";
+import type { Fest } from "@/data/types";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./Ticker.module.css";
 
-const ITEMS = [
-  `${fest.theme.title}: ${fest.theme.subtitle}`,
-  fest.dateRange,
-  "bn",
-  `${fest.collegeShort} Jalpaiguri`,
-  fest.tagline,
-];
-
 /** Lyric-sheet style marquee ("/" between bars). Speed and skew follow scroll velocity; scrolling up reverses it. */
-export function Ticker() {
+export function Ticker({ fest }: { fest: Fest }) {
+  const items = [`${fest.theme.title}: ${fest.theme.subtitle}`, fest.dateRange, "bn", `${fest.collegeShort} Jalpaiguri`, fest.tagline];
   const trackRef = useRef<HTMLDivElement>(null);
   const { velocity } = useSmoothScroll();
 
@@ -42,7 +35,7 @@ export function Ticker() {
 
   const run = (
     <span>
-      {ITEMS.map((item, i) => (
+      {items.map((item, i) => (
         <Fragment key={i}>
           {item === "bn" ? <span className="bn">{fest.theme.inspirationBn}</span> : item}
           <i className={styles.sl}>/</i>

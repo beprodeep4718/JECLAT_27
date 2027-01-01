@@ -1,19 +1,21 @@
-import type { Act } from "./types";
+import type { SiteContent } from "./types";
 
-/** Demo lineup. These artist names are fictional placeholders. */
-export const lineup: Act[] = [
-  {
-    name: "Kaalo Megh",
-    initials: "KM",
-    genre: "Desi hip-hop, live band",
-    slot: "Sun 11 Apr · 21:30 · Pro Night II, closing set",
-    tier: 1,
-    masked: { label: "Headliner unmasks 01 Mar", hint: "Tap to peek", revealNote: "Headliner · revealed 01 Mar" },
+/**
+ * Social Night: every artist plays on this one night. Order of play isn't fixed.
+ * An act without a `name` stays behind the mask; add one, e.g. name: "Artist name", and its poster unmasks.
+ */
+export const socialNight: SiteContent["socialNight"] = {
+  text: {
+    eyebrow: "Lineup",
+    title: "Social Night",
+    sub: "Two artists and a DJ play on Sunday 18 April. We can't say who yet, but the names go up here once they're confirmed.",
   },
-  { name: "DJ Teesta", initials: "DT", genre: "Bass, Desi trap", slot: "Sat 10 Apr · 21:00", tier: 2 },
-  { name: "Boombap Baul", initials: "BB", genre: "Baul folk over boom bap", slot: "Sun 11 Apr · 20:00", tier: 2 },
-  { name: "Dooars Drift", initials: "DD", genre: "Indie rap collective", slot: "Sat 10 Apr · 20:00", tier: 3 },
-  { name: "Rhyme Rickshaw", initials: "RR", genre: "Bangla rap", slot: "Fri 9 Apr · 20:30", tier: 3 },
-  { name: "Naya Nukkad", initials: "NN", genre: "Street-theatre hip-hop", slot: "Fri 9 Apr · 19:30", tier: 3 },
-  { name: "Mahananda MCs", initials: "MM", genre: "Cypher crew", slot: "Sat 10 Apr · 19:00", tier: 3 },
-];
+  subAnnounced: "Two artists and a DJ play on Sunday 18 April. We're adding the names here as they're confirmed.",
+  dateLabel: "Sun 18 Apr",
+  teases: ["Not yet", "Nice try", "Keep guessing", "Ask the mask"],
+  acts: [
+    { id: "artist-1", slot: "Artist one" },
+    { id: "artist-2", slot: "Artist two" },
+    { id: "dj", slot: "The DJ" },
+  ],
+};

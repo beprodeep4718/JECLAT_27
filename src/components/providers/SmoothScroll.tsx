@@ -7,7 +7,8 @@ import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 type ScrollApi = {
   /** Smoothed scroll velocity (px per frame), 0 when Lenis is off */
   velocity: () => number;
-  scrollTo: (target: string | HTMLElement | number) => void;
+  /** `immediate` jumps instead of gliding */
+  scrollTo: (target: string | HTMLElement | number, immediate?: boolean) => void;
   lock: (locked: boolean) => void;
 };
 
@@ -19,7 +20,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, autoRaf: false, anchors: { offset: -8, duration: 1.4 } });
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, autoRaf: false, anchors: { offset: -8, duration: 1.4 }, stopInertiaOnNavigate: true });
     lenisRef.current = lenis;
     const off = lenis.on("scroll", (l) => {
       velocityRef.current = l.velocity;
@@ -51,15 +52,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const api = useMemo<ScrollApi>(
     () => ({
       velocity: () => velocityRef.current,
-      scrollTo: (target) => {
+      scrollTo: (target, immediate = false) => {
         const lenis = lenisRef.current;
         if (lenis) {
-          lenis.scrollTo(target, { offset: target === "#top" ? 0 : -8, duration: 1.4 });
+          lenis.resize(); // after a page change the old page's height would cap the scroll
+          lenis.scrollTo(target, { offset: target === "#top" ? 0 : -8, duration: 1.4, immediate });
           return;
         }
         const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
         if (typeof el === "number") window.scrollTo({ top: el });
-        else el?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        else el?.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
       },
       lock: (locked) => {
         const lenis = lenisRef.current;

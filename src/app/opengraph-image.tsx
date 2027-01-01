@@ -2,12 +2,14 @@ import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fest } from "@/data/fest";
-import { seo, SITE_URL } from "@/lib/site";
+import { fest as defaults } from "@/data/fest";
+import { getContent } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
 // The link-preview card shown by WhatsApp, Instagram, X, Slack, Google Discover.
-// Built at deploy time from src/data/fest.ts, so new dates show up automatically.
-export const alt = seo.ogAlt;
+// Built from the same content as the pages, so new dates show up automatically.
+// The alt text has to be fixed at build time, so it leaves the dates out.
+export const alt = `${defaults.name}, ${defaults.tagline} at ${defaults.college}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,7 +38,7 @@ async function loadAssets() {
 }
 
 export default async function Image() {
-  const a = await loadAssets();
+  const [a, { fest }] = await Promise.all([loadAssets(), getContent()]);
   const [display, mono, body] = [a.display, a.mono, a.body].map((b64) => Buffer.from(b64, "base64"));
   const maskSrc = `data:image/png;base64,${a.mask}`;
   const domain = new URL(SITE_URL).host.replace(/^www\./, "");

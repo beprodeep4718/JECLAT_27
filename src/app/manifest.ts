@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { fest } from "@/data/fest";
-import { seo } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { getSeo } from "@/lib/site";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { fest } = await getContent();
+  const seo = getSeo(fest);
   return {
     name: seo.socialTitle,
     short_name: fest.name,

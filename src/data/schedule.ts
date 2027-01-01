@@ -1,54 +1,57 @@
-import type { Verse } from "./types";
+import type { SectionText, Verse } from "./types";
 
-/** Demo schedule. Each day is a "verse" of the theme: the mask goes on, cracks, falls. */
+export const scheduleText: SectionText = {
+  eyebrow: "Schedule",
+  title: "The Verses",
+  note: "Timings to be announced",
+  sub: "The mask goes on, it cracks, and on the last night it falls. We're still working out which event lands on which day.",
+};
+
+/**
+ * The week in three "verses": the mask goes on, cracks, falls.
+ * Only three things are fixed: the fest opens on 12 April, it runs to the 18th, and Social Night
+ * is on the 18th. Times, venues and the order of everything else aren't, so replace the "TBA" rows
+ * with real slots (see events.ts for the full list) and don't guess them.
+ */
 export const verses: Verse[] = [
   {
     id: "verse-1",
     numeral: "১",
     name: "Verse I",
-    dateLabel: "Fri 9 Apr",
+    dateLabel: "Mon 12 Apr",
     chapter: "The Mask",
     side: "A",
-    blurb: "The mask goes on. Opening ceremony, prelims and the first culture night.",
+    blurb: "The fest opens on Monday with the inauguration. Everyone's mask is still on.",
     tracks: [
-      { time: "10:00", title: "Inauguration", venue: "Main Auditorium", category: "Ceremony" },
-      { time: "11:30", title: "Kobita Slam prelims", venue: "Seminar Hall", category: "Spoken word" },
-      { time: "13:00", title: "Nukkad Natak prelims", venue: "Admin Lawn", category: "Theatre" },
-      { time: "15:00", title: "Graffiti Jam opens", venue: "Canteen Wall", category: "Art" },
-      { time: "16:30", title: "Mukhosh Walk auditions", venue: "Main Stage", category: "Fashion" },
-      { time: "19:30", title: "Culture Night: Naya Nukkad, Rhyme Rickshaw", venue: "Main Stage", category: "Night", highlight: true },
+      { time: "TBA", title: "Inauguration", venue: "Venue to be announced", category: "Ceremony" },
+      { time: "TBA", title: "First events", venue: "Slots to be announced", category: "Events" },
     ],
   },
   {
     id: "verse-2",
     numeral: "২",
     name: "Verse II",
-    dateLabel: "Sat 10 Apr",
+    dateLabel: "13–17 Apr",
     chapter: "The Crack",
     side: "B",
-    blurb: "The mask cracks. Battles from morning to sundown, then Pro Night I.",
+    blurb: "Five days of events, and this is where the masks start to crack. We'll post the running order once it's settled.",
     tracks: [
-      { time: "10:00", title: "Cypher, round one", venue: "Open Air Theatre", category: "Rap" },
-      { time: "12:00", title: "Beatbox Battle", venue: "Open Air Theatre", category: "Rap" },
-      { time: "14:00", title: "Crew Clash", venue: "Main Stage", category: "Dance" },
-      { time: "16:00", title: "Battle of Bands", venue: "Main Stage", category: "Music" },
-      { time: "19:00", title: "Pro Night I: Mahananda MCs, Dooars Drift, DJ Teesta", venue: "Main Stage", category: "Night", highlight: true },
+      { time: "TBA", title: "Day events", venue: "Slots to be announced", category: "Events" },
+      { time: "TBA", title: "Night shows", venue: "Slots to be announced", category: "Night", highlight: true },
     ],
   },
   {
     id: "verse-3",
     numeral: "৩",
     name: "Final Verse",
-    dateLabel: "Sun 11 Apr",
+    dateLabel: "Sun 18 Apr",
     chapter: "The Fall",
     side: "C",
-    blurb: "The mask falls. Finals, prizes and the headline set.",
+    blurb: "Social Night. Two artists and a DJ play, and the masks come off.",
     tracks: [
-      { time: "10:30", title: "Cypher finals", venue: "Open Air Theatre", category: "Rap" },
-      { time: "12:30", title: "Nukkad Natak finals", venue: "Admin Lawn", category: "Theatre" },
-      { time: "14:30", title: "Mukhosh Walk finals", venue: "Main Stage", category: "Fashion" },
-      { time: "17:00", title: "Prize night", venue: "Main Auditorium", category: "Ceremony" },
-      { time: "20:00", title: "Pro Night II: Boombap Baul and the headliner", venue: "Main Stage", category: "Night", highlight: true },
+      { time: "TBA", title: "Artist one", venue: "Name still masked", category: "Social Night", highlight: true },
+      { time: "TBA", title: "Artist two", venue: "Name still masked", category: "Social Night", highlight: true },
+      { time: "TBA", title: "The DJ", venue: "Name still masked", category: "Social Night", highlight: true },
     ],
   },
 ];

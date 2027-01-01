@@ -3,27 +3,72 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(28px, 4vw, 48px);
-  padding-block: clamp(80px, 9vw, 120px);
+  gap: clamp(20px, 3.2vh, 40px);
+  padding-block: clamp(80px, 10.5vh, 120px) clamp(16px, 3vh, 64px);
 }
 .pin :global(.sec-head) { margin-bottom: 0; }
 
 .railWrap { overflow: visible; }
 .rail {
   display: flex;
-  gap: 20px;
+  gap: 40px;
   width: max-content;
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-.card {
-  position: relative;
-  flex: 0 0 clamp(280px, 25vw, 350px);
-  min-height: clamp(400px, 54vh, 480px);
+/* a poster tile with the count, then its events in two rows */
+.group { display: flex; gap: 14px; }
+.tile {
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  flex: 0 0 clamp(190px, 17vw, 240px);
+  padding: 18px 20px;
+  background: var(--haldi);
+  color: var(--ink);
+}
+.count {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(6.5rem, 11vw, 10rem);
+  line-height: 0.8;
+  text-shadow: 4px 4px 0 var(--blood);
+}
+.tile h3 {
+  margin-top: auto;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 2.8vw, 2.7rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+.tile p {
+  margin: 8px 0 0;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, clamp(140px, 22vh, 210px));
+  grid-auto-columns: clamp(210px, 18.5vw, 260px);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* an odd count would leave a hole in the second row */
+.card:last-child:nth-child(odd) { grid-row: span 2; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
   overflow: hidden;
   background: var(--night-2);
   border: 1.5px solid var(--rule);
@@ -32,83 +77,93 @@
 .card::after {
   content: attr(data-glyph);
   position: absolute;
-  right: -0.06em;
-  top: -0.2em;
+  right: -0.04em;
+  top: -0.14em;
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: 11rem;
+  font-size: 7.5rem;
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--rule);
   pointer-events: none;
   transition: -webkit-text-stroke-color 0.25s;
 }
-.card:hover { background: var(--blood); border-color: var(--blood); }
-.card:hover::after { -webkit-text-stroke-color: color-mix(in srgb, var(--haldi) 50%, transparent); }
 .card > * { position: relative; z-index: 1; }
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+.num {
   font-family: var(--f-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
   color: var(--smoke);
 }
-.chip { color: var(--haldi); }
-.card h3 {
-  margin-top: auto;
+.card h4 {
+  margin: auto 0 0;
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: clamp(2.6rem, 3.6vw, 3.5rem);
-  line-height: 0.86;
+  font-size: clamp(1.9rem, 2.5vw, 2.4rem);
+  line-height: 0.9;
   text-transform: uppercase;
   text-wrap: balance;
   color: var(--haldi);
 }
-.card p { margin: 12px 0 20px; font-size: 0.98rem; line-height: 1.5; color: var(--smoke); }
-.card:hover p,
-.card:hover .cardTop,
-.card:hover dt { color: var(--paper); }
-.card dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0 0 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-}
-.card dt {
+.card p { margin: 8px 0 0; font-family: var(--f-mono); font-size: 0.72rem; color: var(--smoke); }
+.card a {
+  align-self: flex-start;
+  margin-top: 8px;
   font-family: var(--f-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  color: var(--smoke);
+  color: var(--paper);
 }
-.card dd {
-  margin: 2px 0 0;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: 1.55rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+.card:hover,
+.night { background: var(--blood); border-color: var(--blood); }
+.night:hover { background: var(--ink); }
+.card:hover::after,
+.night::after { -webkit-text-stroke-color: color-mix(in srgb, var(--haldi) 50%, transparent); }
+.card:hover .num,
+.card:hover p,
+.night .num,
+.night p { color: var(--paper); }
+
+/* last year's photo wears a crimson mask until you look closer */
+.hasPhoto { background: var(--blood); border-color: var(--blood); }
+.card > .photo {
+  z-index: 0;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: luminosity;
+  opacity: 0.85;
+  transition: filter 0.35s, opacity 0.35s, transform 0.6s cubic-bezier(0.2, 0.85, 0.2, 1);
 }
-.card :global(.btn) { align-self: flex-start; box-shadow: 3px 3px 0 var(--ink); }
+.hasPhoto::after {
+  content: "";
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ink) 92%, transparent) 4%, transparent 72%);
+}
+.hasPhoto .num { color: var(--paper); text-shadow: 0 1px 6px var(--ink); }
+.hasPhoto:hover > .photo { filter: none; mix-blend-mode: normal; opacity: 1; transform: scale(1.05); }
+@media (hover: none) {
+  .card > .photo { filter: none; mix-blend-mode: normal; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hasPhoto:hover > .photo { transform: none; }
+}
 
 .progress { height: 2px; background: var(--rule); }
 .progress span { display: block; height: 100%; background: var(--haldi); transform-origin: left; transform: scaleX(0); }
-.hint { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; color: var(--smoke); }
+.hint { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; color: var(--smoke); }
 
+/* no pinning on phones or with reduced motion, so the rail scrolls by itself */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .railWrap { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .tile,
+  .card { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+}
 @media (max-width: 899px) {
-  .railWrap {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
+  .pin { padding-block: clamp(80px, 9vw, 120px); gap: 32px; }
+  .railWrap { scrollbar-width: none; }
   .railWrap::-webkit-scrollbar { display: none; }
-  .card { flex-basis: min(82vw, 340px); scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+  .rail { gap: 28px; }
+  .tile { flex-basis: min(48vw, 190px); }
+  .list { grid-template-rows: repeat(2, 158px); grid-auto-columns: min(56vw, 230px); }
 }

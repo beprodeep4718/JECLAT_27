@@ -1,0 +1,24 @@
+import { partners } from "./info";
+import type { SiteContent } from "./types";
+
+/** The look back at last year on the home page. The full set is in gallery.ts. */
+export const rewind: SiteContent["rewind"] = {
+  text: {
+    eyebrow: "Rewind",
+    title: "JECLAT ’26",
+    sub: "Photos from last year, from the lamp lighting on day one to the confetti on the last night. The aftermovie goes up here when it's ready.",
+  },
+  // add `href` (a YouTube link) when the aftermovie is up
+  film: { caption: "Aftermovie · coming soon", poster: "/photos/2026/stage.jpg" },
+  frames: [
+    { src: "/photos/2026/crowd.jpg", caption: "Day 7 · The last night", alt: "A performer on the ramp, seen from behind, facing a packed crowd at night" },
+    { src: "/photos/2026/confetti.jpg", caption: "Day 7 · Confetti", alt: "Gold confetti bursting over a guitarist and the front rows" },
+  ],
+  strip: [
+    { src: "/photos/2026/dance.jpg", caption: "Day 1 · On stage", alt: "Dancers in yellow and blue costumes in front of a painted backdrop" },
+    { src: "/photos/2026/ground.jpg", caption: "Day 4 · On the ground", alt: "Students mid-game on the campus ground" },
+    { src: "/photos/2026/duet.jpg", caption: "Day 6 · On the mic", alt: "Two singers silhouetted against orange stage lights" },
+    { src: "/photos/2026/cast.jpg", caption: "Day 1 · The cast", alt: "The full cast of the day one show posing together in costume" },
+  ],
+  partners,
+};

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import logo from "@/assets/jeclat-mask.webp";
-import { fest, IS_DEMO } from "@/data/fest";
+import type { Fest } from "@/data/types";
 import { NAV_LINKS } from "./nav-links";
+import { SiteLink } from "./SiteLink";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ fest, isDemo }: { fest: Fest; isDemo: boolean }) {
   return (
     <footer className={`band band-blood ${styles.footer}`}>
       <div className="wrap">
         <p className={styles.line}>
-          See you at <em>the {fest.theme.subtitle}.</em>
+          See you at <em>{fest.theme.subtitle}.</em>
         </p>
         <div className={styles.cols}>
           <div>
@@ -17,7 +18,7 @@ export function Footer() {
             <ul>
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
+                  <SiteLink href={l.href}>{l.label}</SiteLink>
                 </li>
               ))}
             </ul>
@@ -27,7 +28,26 @@ export function Footer() {
             <ul>
               {fest.socials.map((s) => (
                 <li key={s.label}>
-                  {s.label} · {s.handle}
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer">
+                      {s.label} · {s.handle}
+                    </a>
+                  ) : (
+                    `${s.label} · ${s.handle}`
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Past fests</h4>
+            <ul>
+              {fest.pastSites.map((s) => (
+                <li key={s.year}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {fest.name} {s.year} <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -49,7 +69,7 @@ export function Footer() {
           <span>
             © {fest.year} {fest.name} · {fest.college}
           </span>
-          {IS_DEMO && <span>Demo content</span>}
+          {isDemo && <span>Demo content</span>}
         </div>
       </div>
     </footer>

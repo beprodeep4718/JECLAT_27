@@ -11,6 +11,8 @@ npm install
 npm run dev        # http://localhost:3000 (also "jeclat-dev" in .claude/launch.json)
 npm run build      # production build; also the type check
 npm run lint       # ESLint; one file: npx eslint src/path/to/file.tsx
+npm run cms:import # copy src/data into Sanity; skips documents that exist (needs the user's `npx sanity login`)
+npx sanity schemas validate   # check src/sanity/schema without signing in
 npx tsc --noEmit   # types only (run dev or build once first so Next's generated types exist)
 ```
 
@@ -18,17 +20,28 @@ There is no test suite.
 
 ## What this is
 
-A single-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Mosphit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/page.tsx` composes every section in order. There is no backend.
+A three-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, themed "Mosphit: The Final Verse". Next.js 16 App Router with Cache Components, React 19, GSAP + ScrollTrigger, Lenis, Three.js and Motion. `src/app/(site)/page.tsx` composes every home section in order; `committee/page.tsx` and `gallery/page.tsx` beside it are the committee and the photos from past fests. Pages wrap in `SiteShell`; inner ones open with `PageHead`, then `Ticker`. Content comes from Sanity, edited at `/studio`, or from `src/data/` when no project is connected.
 
 ## Architecture
 
-### Content lives in `src/data/`
+### Content
 
-Components read content from `src/data/*.ts` (types in `types.ts`); change copy, dates, prices and links there, not in JSX. `fest.ts` also feeds the SEO metadata (`src/lib/site.ts`), JSON-LD and the share image.
+`getContent()` (`src/lib/content.ts`) returns one `SiteContent` object (`src/data/types.ts`): from Sanity when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, otherwise `defaultContent` from `src/data/index.ts`. It is cached for a minute with `"use cache"`, so pages stay static. Pages call it and pass each section its part as props: **components never import content from `src/data/`** (pad sounds and passes are the exceptions). The same object feeds the SEO metadata (`getSeo` in `src/lib/site.ts`), JSON-LD, the manifest and the share image.
 
-- `IS_DEMO` in `fest.ts` controls the "Demo" badges and also keeps placeholder ticket prices and performers out of the JSON-LD. Keep new placeholder content behind it.
-- Some figures are written by hand and must be kept in sync: the prize pool and "eight competitions" in `fest.stats`, and "Eight competitions" in `Events.tsx`, versus `events.ts`.
-- Optional URLs switch placeholders to real links, e.g. `registerUrl` on a competition. Without one, the button carries `data-toast="..."`, which `ToastProvider` handles through a document-level click listener, so server components can use it too.
+To add an editable field, change all of these together: the type in `types.ts`, the default in `src/data/`, the field in `src/sanity/schema/`, and both mappings, `to-content.ts` (reading) and `from-content.ts` (import).
+
+- In `to-content.ts`, a missing document falls back to the defaults, and so does must-have text. An emptied list stays empty on purpose.
+- Documents the site needs exactly once are listed in `SINGLETONS` (`src/sanity/env.ts`), with the id equal to the type. Gallery years are ordinary documents.
+- Once Sanity is connected, editing `src/data/` no longer changes the site. Tell the user to edit in `/studio` instead.
+- The dataset is public, and section props end up in the page source. Never pass on anything that is meant to be hidden, such as the photo of an act without a name.
+- `globals.css` is imported in `(site)/layout.tsx`, not in the root layout, to keep it out of the admin.
+
+- `isDemo` (`IS_DEMO` in `fest.ts`) controls the "Demo" badges and also keeps placeholder performers out of the JSON-LD. Keep new placeholder content behind it.
+- `events.ts` is the committee's official list, so keep its names and spelling. Event counts on the page come from it. Events have no confirmed day, time or venue yet; don't invent them. There is no prize money, so don't add prize figures.
+- The fest runs 12–18 April 2027. All the artists (two, plus a DJ) play on Social Night, 18 April, and are unannounced: each poster stays masked until that act gets a `name`.
+- Photos sit in `public/photos/<year>/` and are listed in `gallery.ts`, newest year first. The 2025 ones carry the photographers' marks: never crop or paint those out, and keep the `credit`. There are no 2023 photos yet.
+- The passes section is off for now: `Passes.tsx` and `passes.ts` are kept but not rendered, and `BeatPad` has its place. To bring it back, render `<Passes />` in `(site)/page.tsx`, add a "Passes" nav link, the pass FAQ and the offers in `JsonLd.tsx`.
+- Optional URLs switch placeholders to real links, e.g. `registerUrl` on an event. Without one, the button carries `data-toast="..."`, which `ToastProvider` handles through a document-level click listener, so server components can use it too.
 
 ### One animation clock
 
@@ -36,12 +49,18 @@ Everything per-frame runs on `gsap.ticker`: Lenis (`autoRaf: false`), the beat l
 
 - Import `gsap`, `ScrollTrigger` and `useGSAP` from `@/lib/gsap`, which registers the plugins.
 - `useSmoothScroll()` provides `velocity`, `scrollTo` and `lock`. Use it rather than `window.scrollTo`, and for scroll locking, since Lenis owns scrolling.
-- `useBeat().level` is a ref (0..1) updated every frame. Read it inside a tick; it does not trigger renders. `BeatEngine` synthesises all audio with Web Audio, so there are no sound files.
-- `ScrollEffects` must stay last in `page.tsx`: it sorts and refreshes ScrollTrigger after the pinned Events section exists. It also animates any element with `data-lean`.
+- `useBeat().level` is a ref (0..1) updated every frame. Read it inside a tick; it does not trigger renders. `BeatEngine` synthesises all audio with Web Audio, so there are no sound files. `strike(pad)` plays one sound with or without the loop.
+- `ScrollEffects` must stay last in each page: it sorts and refreshes ScrollTrigger after the pinned Events section exists. It also animates any element with `data-lean`, and re-lands on `#hash` after a page change.
+- Don't use `once: true` ScrollTriggers on timelines: during client-side navigation they fire at the old scroll position, kill themselves mid-refresh and crash the page. Use an IntersectionObserver, as `Members.tsx` does.
+- With Cache Components, Next keeps the previous page hidden in the DOM, so ids must be unique across pages.
+
+### Links
+
+Use `SiteLink` with `/#section` or `/page` hrefs for anything in the nav or footer. It becomes a plain anchor on the home page (Lenis scrolls) and a client-side `Link` elsewhere.
 
 ### Hero mask
 
-`Hero` paints a static `<Image>` first. `MaskCanvas` (client-only dynamic import, keeping Three.js in its own chunk) then draws over it on a full-viewport canvas portalled to `<body>`, tracking the hero's slot element; scroll position drives the shatter from 0 to 1. The shader and geometry are in `src/lib/mask-scene.ts`. The static image remains the fallback when WebGL is unavailable or reduced motion is on.
+`Hero` paints a static `<Image>` first. `MaskCanvas` (client-only dynamic import, keeping Three.js in its own chunk) then draws over it on a full-viewport canvas portalled to `<body>`, tracking the hero's slot element; scroll position drives the shatter from 0 to 1. The shader and geometry are in `src/lib/mask-scene.ts`. The static image remains the fallback when WebGL is unavailable or reduced motion is on. Elsewhere, `ShardMask` is the CSS version: eight clipped pieces driven by `--crack` and `--fall`, or by GSAP through `data-shard`.
 
 ### Reduced motion
 
@@ -55,7 +74,18 @@ The page is meant to prerender fully static. Keep time-dependent values out of s
 
 Plain CSS: tokens and shared classes (`.wrap`, `.band-*`, `.btn-*`, `.eyebrow`, `.sec-*`) in `globals.css`, plus a CSS Module per component. The site is deliberately dark-only. Palette hex values are duplicated in `opengraph-image.tsx`, `manifest.ts` and the `layout.tsx` viewport, so update those when changing tokens. The share image also needs the static TTFs in `src/assets/fonts/`, because its renderer can't read variable fonts or WOFF2.
 
+## Website Copy & Tone
+- Write clear, conversational UI copy—avoid SaaS hype ("elevate", "unlock", "seamless", "game-changer", "delve").
+- Keep hero headlines concrete and specific rather than abstract slogans.
+- Vary sentence length in body copy; use contractions naturally.
+- Avoid forced 3-item feature lists and repetitive "Not just X, it's Y" framing.
+- Only edit human-readable strings (headings, paragraphs, button labels, alt text). Never alter JSX/HTML structure, class names, props, variables, or URLs.
+
+Notes: the official theme text in `fest.theme` is fixed, including "This isn't just hip-hop. This is the sound of the masks falling.", so leave it as is. The last rule is for copy edits; layout and feature work can change structure.
+
 ## Environment variables
 
 - `NEXT_PUBLIC_SITE_URL`: overrides `fest.siteUrl` as the canonical origin.
 - `GOOGLE_SITE_VERIFICATION`: Search Console token.
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`: connects Sanity. Without it the site uses `src/data/` and `/studio` shows setup steps.
+- `NEXT_PUBLIC_SANITY_DATASET`: defaults to `production`.

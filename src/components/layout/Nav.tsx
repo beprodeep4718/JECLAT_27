@@ -1,15 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import logo from "@/assets/jeclat-mask.webp";
-import { fest } from "@/data/fest";
+import type { Fest } from "@/data/types";
 import { gsap } from "@/lib/gsap";
 import { useBeat } from "@/components/providers/BeatProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { useToast } from "@/components/providers/ToastProvider";
 import { NAV_LINKS } from "./nav-links";
+import { SiteLink } from "./SiteLink";
 import styles from "./Nav.module.css";
 
 function BeatButton() {
@@ -46,10 +48,11 @@ function BeatButton() {
   );
 }
 
-export function Nav() {
+export function Nav({ fest }: { fest: Pick<Fest, "name" | "year" | "shortYear"> }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const scroll = useSmoothScroll();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -67,34 +70,36 @@ export function Nav() {
   }, [open, scroll]);
 
   const goFromMenu = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
     setOpen(false);
     scroll.lock(false);
-    scroll.scrollTo(href);
+    // other pages: SiteLink navigates, and ScrollEffects lands on the section
+    if (pathname !== "/" || !href.startsWith("/#")) return;
+    e.preventDefault();
+    scroll.scrollTo(href.slice(1));
   };
 
   return (
     <>
       <header className={`${styles.nav} ${scrolled || open ? styles.scrolled : ""}`}>
         <div className={`${styles.inner} wrap`}>
-          <a className={styles.brand} href="#top" aria-label={`${fest.name} ${fest.year}, back to top`}>
+          <SiteLink className={styles.brand} href="/#top" aria-label={`${fest.name} ${fest.year}, back to top`}>
             <Image src={logo} alt="" width={34} loading="eager" />
             <span>
               {fest.name}
               <i>{fest.shortYear}</i>
             </span>
-          </a>
+          </SiteLink>
           <nav className={styles.links} aria-label="Sections">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
+              <SiteLink key={l.href} href={l.href}>
                 {l.label}
-              </a>
+              </SiteLink>
             ))}
           </nav>
           <BeatButton />
-          <a className={`btn btn-haldi ${styles.cta}`} href="#passes">
-            Get passes
-          </a>
+          <SiteLink className={`btn btn-haldi ${styles.cta}`} href="/#pads">
+            Break the mask
+          </SiteLink>
           <button
             type="button"
             className={styles.menuBtn}
@@ -119,21 +124,21 @@ export function Nav() {
           >
             <nav aria-label="Menu">
               {NAV_LINKS.map((l, i) => (
-                <motion.a
+                <motion.span
                   key={l.href}
-                  href={l.href}
-                  onClick={(e) => goFromMenu(e, l.href)}
                   initial={{ y: "60%", opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.18 + i * 0.05, duration: 0.5, ease: [0.2, 0.85, 0.2, 1] }}
                 >
-                  {l.label}
-                </motion.a>
+                  <SiteLink href={l.href} onClick={(e) => goFromMenu(e, l.href)}>
+                    {l.label}
+                  </SiteLink>
+                </motion.span>
               ))}
             </nav>
-            <a className="btn btn-haldi" href="#passes" onClick={(e) => goFromMenu(e, "#passes")}>
-              Get passes <span className="arr">→</span>
-            </a>
+            <SiteLink className="btn btn-haldi" href="/#pads" onClick={(e) => goFromMenu(e, "/#pads")}>
+              Break the mask <span className="arr">→</span>
+            </SiteLink>
           </motion.div>
         )}
       </AnimatePresence>

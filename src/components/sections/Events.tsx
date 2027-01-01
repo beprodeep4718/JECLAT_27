@@ -1,14 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
-import { competitions, totalPrizePool } from "@/data/events";
-import { rupees, pad2 } from "@/lib/format";
+import type { SiteContent } from "@/data/types";
+import { fill, pad2 } from "@/lib/format";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SectionHead } from "@/components/ui/SectionHead";
 import styles from "./Events.module.css";
 
-/** Competitions rail: pinned + scrubbed sideways on wide screens, a swipe carousel on phones. */
-export function Events() {
+type Props = SiteContent["events"] & { dateRange: string };
+
+/** Event rail, two rows deep: pinned + scrubbed sideways on wide screens, a swipe carousel on phones. */
+export function Events({ text, pre, onDate, dateRange }: Props) {
+  const groups = [
+    { title: "Pre events", note: "Before the fest opens", events: pre },
+    { title: "On date", note: dateRange, events: onDate },
+  ].filter((g) => g.events.length);
+  const total = pre.length + onDate.length;
+
   const ref = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
@@ -17,7 +26,7 @@ export function Events() {
 
   const progress = (p: number) => {
     if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-    setCurrent(Math.min(competitions.length, Math.floor(p * (competitions.length - 1) + 1.0001)));
+    setCurrent(Math.min(total, Math.floor(p * (total - 1) + 1.0001)));
   };
 
   useGSAP(
@@ -49,10 +58,8 @@ export function Events() {
       <div className={styles.pin} ref={pinRef}>
         <div className="wrap">
           <SectionHead
-            eyebrow="Competitions"
-            title="Battles"
-            demoNote="Demo prizes"
-            sub={`Eight competitions across three verses with ${rupees(totalPrizePool)} on the table. Register solo or bring your crew.`}
+            {...text}
+            sub={fill(text.sub, { pre: pre.length, events: onDate.length })}
           />
         </div>
 
@@ -65,34 +72,33 @@ export function Events() {
           }}
         >
           <div className={styles.rail} ref={railRef}>
-            {competitions.map((c) => (
-              <article key={c.slug} className={styles.card} data-glyph={c.glyph}>
-                <div className={styles.cardTop}>
-                  <span className={styles.chip}>{c.category}</span>
-                  <span>{c.verses}</span>
+            {groups.map((g) => (
+              <div key={g.title} className={styles.group}>
+                <div className={styles.tile}>
+                  <span className={styles.count} aria-hidden="true">
+                    {g.events.length}
+                  </span>
+                  <h3>{g.title}</h3>
+                  <p>{g.note}</p>
                 </div>
-                <h3>{c.name}</h3>
-                <p>{c.description}</p>
-                <dl>
-                  <div>
-                    <dt>Prize pool</dt>
-                    <dd>{rupees(c.prizePool)}</dd>
-                  </div>
-                  <div>
-                    <dt>{c.team === "Solo" || c.team === "Duo" ? "Entry" : "Team size"}</dt>
-                    <dd>{c.team}</dd>
-                  </div>
-                </dl>
-                {c.registerUrl ? (
-                  <a className="btn btn-haldi" href={c.registerUrl}>
-                    Register <span className="arr">→</span>
-                  </a>
-                ) : (
-                  <button type="button" className="btn btn-haldi" data-toast={`Demo: ${c.name} registration opens at launch.`}>
-                    Register <span className="arr">→</span>
-                  </button>
-                )}
-              </article>
+                <ol className={styles.list}>
+                  {g.events.map((e, i) => (
+                    <li key={e.slug} className={`${styles.card} ${e.night ? styles.night : ""} ${e.photo ? styles.hasPhoto : ""}`} data-glyph={e.name[0]}>
+                      {e.photo && <Image className={styles.photo} src={e.photo} alt="" fill sizes="(max-width: 899px) 230px, 260px" />}
+                      <span className={styles.num} aria-hidden="true">
+                        {pad2(i + 1)}
+                      </span>
+                      <h4>{e.name}</h4>
+                      {e.when && <p>{e.when}</p>}
+                      {e.registerUrl && (
+                        <a href={e.registerUrl} aria-label={`Register for ${e.name}`}>
+                          Register <span className="arr">→</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
           </div>
         </div>
@@ -104,7 +110,7 @@ export function Events() {
           <div className={styles.hint}>
             <span className="mono">Keep scrolling</span>
             <span className="mono">
-              {pad2(current)} / {pad2(competitions.length)}
+              {pad2(current)} / {pad2(total)}
             </span>
           </div>
         </div>

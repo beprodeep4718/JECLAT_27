@@ -1,13 +1,13 @@
-import type { ReachItem, Social, Stat } from "./types";
+import { onDateEvents, preEvents } from "./events";
+import type { Fest } from "./types";
 
 /**
- * While true, every section shows a small "Demo" badge so nobody mistakes
- * placeholder content for the real announcement. Flip to false once the
- * official data is in.
+ * While true, the site says "Demo" in the FAQ and the footer, and announced artists stay out of the
+ * search-engine data. Flip to false once the official data is in.
  */
 export const IS_DEMO = true;
 
-export const fest = {
+export const fest: Fest = {
   name: "JECLAT",
   year: 2027,
   shortYear: "’27",
@@ -20,16 +20,16 @@ export const fest = {
    */
   siteUrl: "https://www.jeclat.in",
   /** Countdown target (IST) */
-  startsAt: "2027-04-09T10:00:00+05:30",
+  startsAt: "2027-04-12T10:00:00+05:30",
   /** Used for search-engine event data */
-  endsAt: "2027-04-11T23:00:00+05:30",
-  dateLabel: "9 · 10 · 11 Apr 2027",
-  dateRange: "9–11 Apr 2027",
+  endsAt: "2027-04-18T23:00:00+05:30",
+  dateLabel: "12 – 18 Apr 2027",
+  dateRange: "12–18 Apr 2027",
   venue: "JGEC campus, Jalpaiguri",
   address: ["Jalpaiguri Government Engineering College", "Jalpaiguri, West Bengal 735102"],
   postal: { locality: "Jalpaiguri", region: "West Bengal", postalCode: "735102", country: "IN" },
   heroLede:
-    "North Bengal's biggest socio-cultural fest. Three nights of Desi hip-hop, street theatre, cyphers and crew battles.",
+    "North Bengal's biggest socio-cultural fest. Seven days of live bands, CS GO, wall painting and a treasure hunt, then two artists and a DJ on Social Night.",
 
   theme: {
     title: "Mosphit",
@@ -45,39 +45,26 @@ export const fest = {
   },
 
   stats: [
-    { value: 3, label: "Nights, from Verse I to the Final Verse" },
-    { value: 25, suffix: "+", label: "Events across music, dance, theatre and art" },
-    { value: 3.2, decimals: 1, prefix: "₹", suffix: "L", label: "Prize pool across eight competitions" },
-    { value: 20, suffix: "K+", label: "Expected footfall over three days" },
-  ] satisfies readonly Stat[],
-
-  reach: [
-    { label: "New Jalpaiguri (NJP) railway station", value: "~40 km" },
-    { label: "Bagdogra Airport (IXB)", value: "~50 km" },
-    { label: "Fest shuttle", value: "Town station ↔ JGEC" },
-    { label: "Gates open", value: "09:30 daily" },
-  ] satisfies readonly ReachItem[],
+    { value: 7, label: "Days, from the inauguration to Social Night" },
+    { value: onDateEvents.length, countFrom: "events", label: "Events during the week" },
+    { value: preEvents.length, countFrom: "preEvents", label: "Pre events in the run-up" },
+    { value: 20, suffix: "K+", label: "Visitors expected over the week" },
+  ],
+  statsNote: "The visitor number is a placeholder until we have the official one.",
 
   socials: [
     { label: "Instagram", handle: "@jeclat.jgec" },
     { label: "YouTube", handle: "JECLAT Official" },
     { label: "Facebook", handle: "JECLAT JGEC" },
-  ] satisfies readonly Social[],
+  ],
+
+  /** Earlier fests, linked from the footer */
+  pastSites: [
+    { year: 2026, href: "https://www.jeclat2k26.in/" },
+    { year: 2025, href: "https://www.jeclat2k25.in/" },
+    { year: 2024, href: "https://jeclat2k24.vercel.app/" },
+    { year: 2023, href: "https://jeclat2k23.vercel.app/" },
+  ],
 
   contacts: ["Contacts to be added", "Sponsorship enquiries to be added"],
-
-  rewind: {
-    title: "JECLAT ’26",
-    sub: "Last year's aftermovie and photo galleries go here once the media team sends them over.",
-    film: { caption: "Aftermovie · JECLAT ’26 · 02:48", href: undefined as string | undefined },
-    frames: ["Photo slot · Pro Night ’26", "Photo slot · Crew Clash ’26"],
-  },
-
-  notes: {
-    stats: "Figures are placeholders until official numbers are in.",
-    passes: "JGEC students enter free with college ID. Pro Night pit access needs a Deluxe Pass.",
-    faq: "Final rules come from the organising committee.",
-  },
-} as const;
-
-export type Fest = typeof fest;
+};

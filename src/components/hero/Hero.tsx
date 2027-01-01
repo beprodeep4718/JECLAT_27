@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import logo from "@/assets/jeclat-mask.webp";
-import { fest } from "@/data/fest";
+import type { Fest } from "@/data/types";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Countdown } from "./Countdown";
 import styles from "./Hero.module.css";
@@ -13,7 +13,7 @@ import styles from "./Hero.module.css";
 // first paint and the fallback when WebGL or motion is unavailable.
 const MaskCanvas = dynamic(() => import("./MaskCanvas"), { ssr: false });
 
-export function Hero() {
+export function Hero({ fest }: { fest: Fest }) {
   const heroRef = useRef<HTMLElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   const [glReady, setGlReady] = useState(false);
@@ -77,8 +77,8 @@ export function Hero() {
         <div className={styles.right}>
           <p className={styles.lede}>{fest.heroLede}</p>
           <div className={styles.ctas}>
-            <a className="btn btn-haldi" href="#passes">
-              Get passes <span className="arr">→</span>
+            <a className="btn btn-haldi" href="#events">
+              See events <span className="arr">→</span>
             </a>
             <a className="btn btn-ghost" href="#verses">
               See schedule

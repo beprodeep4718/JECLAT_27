@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { verses } from "@/data/schedule";
+import type { SiteContent } from "@/data/types";
 import { SectionHead } from "@/components/ui/SectionHead";
 import styles from "./Verses.module.css";
 
@@ -12,7 +12,7 @@ const rowVariants = {
   exit: { opacity: 0, y: -6, transition: { duration: 0.15 } },
 };
 
-export function Verses() {
+export function Verses({ text, verses }: SiteContent["schedule"]) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const verse = verses[active];
@@ -27,12 +27,7 @@ export function Verses() {
   return (
     <section className="band band-paper" id="verses">
       <div className="wrap">
-        <SectionHead
-          eyebrow="Schedule"
-          title="The Verses"
-          demoNote="Demo schedule"
-          sub="Three nights, one story. The mask goes on, it cracks, and on the last night it falls."
-        />
+        <SectionHead {...text} />
 
         <div className={styles.tabs} role="tablist" aria-label="Festival days">
           {verses.map((v, i) => (
@@ -56,7 +51,7 @@ export function Verses() {
               </span>
               <span className={styles.tabName}>{v.name}</span>
               <span className={styles.tabSub}>
-                {v.dateLabel} · {v.chapter}
+                {[v.dateLabel, v.chapter].filter(Boolean).join(" · ")}
               </span>
             </button>
           ))}
@@ -74,7 +69,7 @@ export function Verses() {
             <motion.div key={verse.id}>
               {verse.tracks.map((t, i) => (
                 <motion.div
-                  key={t.time + t.title}
+                  key={i}
                   className={`${styles.track} ${t.highlight ? styles.night : ""}`}
                   custom={i}
                   variants={rowVariants}

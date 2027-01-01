@@ -1,12 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { BeatEngine } from "@/lib/beat-engine";
+import { BeatEngine, type PadId } from "@/lib/beat-engine";
 import { gsap } from "@/lib/gsap";
 
 type BeatApi = {
   isOn: boolean;
   toggle: () => boolean;
+  /** Play one beat-pad sound; it pushes `level` like a beat does */
+  strike: (pad: PadId) => void;
+  /** Unlock audio from a click or finished tap */
+  wake: () => void;
   /** 0..1, updated every frame: punchy on kicks while playing, a slow breath otherwise */
   level: RefObject<number>;
 };
@@ -44,7 +48,14 @@ export function BeatProvider({ children }: { children: ReactNode }) {
     return on;
   }, []);
 
-  const api = useMemo(() => ({ isOn, toggle, level }), [isOn, toggle]);
+  const strike = useCallback((pad: PadId) => {
+    engineRef.current ??= new BeatEngine();
+    hitRef.current = Math.max(hitRef.current, engineRef.current.strike(pad));
+  }, []);
+
+  const wake = useCallback(() => void engineRef.current?.wake(), []);
+
+  const api = useMemo(() => ({ isOn, toggle, strike, wake, level }), [isOn, toggle, strike, wake]);
   return <BeatContext.Provider value={api}>{children}</BeatContext.Provider>;
 }
 

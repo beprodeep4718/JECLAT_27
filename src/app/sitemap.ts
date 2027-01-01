@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-// One page for now. Add an entry here for every new route (e.g. /events/cypher).
+// Add an entry here for every new route (e.g. /events/treasure-hunt).
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 }];
+  return [
+    { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/gallery`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/committee`, changeFrequency: "weekly", priority: 0.6 },
+  ];
 }

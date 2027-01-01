@@ -1,8 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import logo from "@/assets/jeclat-mask.webp";
-import { fest, IS_DEMO } from "@/data/fest";
-import { passes } from "@/data/passes";
+import { IS_DEMO } from "@/data/fest";
+import { passes, passesNote } from "@/data/passes";
 import { rupees } from "@/lib/format";
 import { SectionHead } from "@/components/ui/SectionHead";
 import styles from "./Passes.module.css";
@@ -21,7 +21,7 @@ export function Passes() {
         <SectionHead
           eyebrow="Passes"
           title="Pick your pressing"
-          demoNote="Demo prices"
+          note={IS_DEMO ? "Demo prices" : undefined}
           sub="Every pass is a record. The bigger the pressing, the more of the fest you get."
         />
         <div className={styles.sleeves}>
@@ -59,7 +59,7 @@ export function Passes() {
                     {p.cta}
                   </a>
                 ) : (
-                  <button type="button" className={`btn ${btnTone[p.id]}`} data-toast={`Demo: ${p.title} checkout opens at launch.`}>
+                  <button type="button" className={`btn ${btnTone[p.id]}`} data-toast={`The ${p.title} isn't on sale yet.`}>
                     {p.cta}
                   </button>
                 )}
@@ -68,7 +68,7 @@ export function Passes() {
           ))}
         </div>
         <p className={`mono ${styles.note}`}>
-          {fest.notes.passes}
+          {passesNote}
           {IS_DEMO && " (Demo rules)"}
         </p>
       </div>

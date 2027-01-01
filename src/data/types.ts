@@ -4,14 +4,16 @@ export type Stat = {
   decimals?: number;
   prefix?: string;
   suffix?: string;
+  /** Keeps `value` in step with the event list */
+  countFrom?: "events" | "preEvents";
 };
 
 export type Track = {
-  time: string; // 24h, IST
+  time: string; // 24h, IST, or "TBA"
   title: string;
   venue: string;
   category: string;
-  /** Culture / Pro Night rows get the crimson treatment */
+  /** Night rows get the crimson treatment */
   highlight?: boolean;
 };
 
@@ -29,29 +31,47 @@ export type Verse = {
 };
 
 export type Act = {
-  name: string;
-  initials: string;
-  genre: string;
+  id: string;
+  /** Shown until the act is announced */
   slot: string;
-  tier: 1 | 2 | 3;
+  name?: string;
+  /** Poster picture, only used once there's a name. Portrait, 4:5. */
   photo?: string;
-  /** Headliner teaser: name hidden behind a peel-off strip until revealed */
-  masked?: { label: string; hint: string; revealNote: string };
 };
 
-export type Competition = {
+/** The heading block every section opens with */
+export type SectionText = {
+  eyebrow: string;
+  title: string;
+  /** May hold {tokens}, see `fill` in lib/format.ts */
+  sub?: string;
+  /** Dashed badge beside the title */
+  note?: string;
+};
+
+/** The opening of an inner page (see PageHead) */
+export type PageText = {
+  eyebrow: string;
+  lines: [string, string];
+  /** Bangla scrawl beside the title */
+  tag: string;
+  /** May hold {tokens} */
+  intro: string;
+};
+
+export type FestEvent = {
   slug: string;
   name: string;
-  category: string;
-  verses: string;
-  /** Big outlined letter in the card corner */
-  glyph: string;
-  description: string;
-  /** In rupees */
-  prizePool: number;
-  team: string;
+  /** Evening shows get the crimson card */
+  night?: boolean;
+  /** e.g. "Tue 13 Apr · 14:00". Leave out until it's fixed. */
+  when?: string;
   registerUrl?: string;
+  /** Path in /public. Shown behind the name, tinted until hover. */
+  photo?: string;
 };
+
+export type Photo = { src: string; alt: string; caption: string };
 
 export type Pass = {
   id: "single" | "ep" | "lp";
@@ -75,3 +95,99 @@ export type Partner = { tier: string; name?: string; logo?: string; href?: strin
 export type ReachItem = { label: string; value: string };
 
 export type Social = { label: string; handle: string; href?: string };
+
+export type Person = {
+  name: string;
+  dept: string;
+  /** Path in /public, e.g. "/committee/name.jpg". Portrait crops (4:5) fit best. */
+  photo?: string;
+};
+
+export type Post = {
+  /** Section or row heading */
+  title: string;
+  /** One person's label, where it differs from the heading */
+  role?: string;
+  people: Person[];
+};
+
+/** `w` and `h` are the file's own pixels; the gallery lays rows out from them. */
+export type GalleryPhoto = Photo & { w: number; h: number };
+
+export type GalleryYear = {
+  year: number;
+  label: string;
+  /** Wide opening photo; must be one of this year's photos */
+  feature?: string;
+  /** Who took them, when the photos need a credit */
+  credit?: string;
+  groups: {
+    day?: number;
+    label?: string;
+    photos: GalleryPhoto[];
+  }[];
+};
+
+export type Fest = {
+  name: string;
+  year: number;
+  /** ’27 */
+  shortYear: string;
+  tagline: string;
+  college: string;
+  collegeShort: string;
+  siteUrl: string;
+  startsAt: string;
+  endsAt: string;
+  dateLabel: string;
+  dateRange: string;
+  venue: string;
+  address: string[];
+  postal: { locality: string; region: string; postalCode: string; country: string };
+  heroLede: string;
+  /** What Google shows under the link; built from the other fields when empty */
+  seoDescription?: string;
+  theme: {
+    title: string;
+    subtitle: string;
+    inspirationBn: string;
+    inspirationEn: string;
+    inspirationNote: string;
+    paragraphs: string[];
+    quote: string;
+  };
+  stats: Stat[];
+  statsNote?: string;
+  socials: Social[];
+  pastSites: { year: number; href: string }[];
+  contacts: string[];
+};
+
+/** Everything the site shows. Defaults live in data/, Sanity replaces them section by section (see lib/content.ts). */
+export type SiteContent = {
+  isDemo: boolean;
+  fest: Fest;
+  schedule: { text: SectionText; verses: Verse[] };
+  socialNight: {
+    text: SectionText;
+    dateLabel: string;
+    /** Replaces text.sub once the first name is up */
+    subAnnounced: string;
+    /** What the taped-over name says when someone tries to peel it */
+    teases: string[];
+    acts: Act[];
+  };
+  events: { text: SectionText; pre: FestEvent[]; onDate: FestEvent[] };
+  beatPad: { text: SectionText };
+  rewind: {
+    text: SectionText;
+    film: { caption: string; href?: string; poster: string };
+    /** Two beside the film, then the strip below it */
+    frames: Photo[];
+    strip: Photo[];
+    partners: Partner[];
+  };
+  visit: { text: SectionText; reach: ReachItem[]; faqs: Faq[]; note?: string };
+  committee: { page: PageText; chiefs: Post; secretaries: Post; teamsText: SectionText; teams: Post[] };
+  gallery: { page: PageText; years: GalleryYear[] };
+};

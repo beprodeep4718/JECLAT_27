@@ -1,15 +1,45 @@
-import type { Competition } from "./types";
+import type { FestEvent, SectionText } from "./types";
 
-/** Demo competitions. Prize pools are placeholders, in rupees. */
-export const competitions: Competition[] = [
-  { slug: "cypher", name: "Cypher", category: "Rap", verses: "Verse II–III", glyph: "C", description: "Rap battle. One beat, sixty seconds a round, and the crowd breaks the tie.", prizePool: 50000, team: "Solo" },
-  { slug: "beatbox", name: "Beatbox Battle", category: "Rap", verses: "Verse II", glyph: "B", description: "Mouth, mic and nothing else. A knockout bracket of sixteen.", prizePool: 20000, team: "Solo" },
-  { slug: "crew-clash", name: "Crew Clash", category: "Dance", verses: "Verse II", glyph: "X", description: "Street dance crews face off in hip-hop, krump, popping and house.", prizePool: 60000, team: "6–12" },
-  { slug: "battle-of-bands", name: "Battle of Bands", category: "Music", verses: "Verse II", glyph: "B", description: "Twenty-five minute live sets. Original songs earn bonus points.", prizePool: 75000, team: "3–8" },
-  { slug: "mukhosh-walk", name: "Mukhosh Walk", category: "Fashion", verses: "Verse I–III", glyph: "M", description: "The theme fashion show. Build a look around the mask you wear.", prizePool: 40000, team: "8–14" },
-  { slug: "nukkad-natak", name: "Nukkad Natak", category: "Theatre", verses: "Verse I–III", glyph: "N", description: "Street play with no stage and no mics. Fifteen minutes to hold the crowd.", prizePool: 35000, team: "10–20" },
-  { slug: "kobita-slam", name: "Kobita Slam", category: "Spoken word", verses: "Verse I–III", glyph: "K", description: "Poetry in Bangla, Hindi or English. Three minutes, no props.", prizePool: 15000, team: "Solo" },
-  { slug: "graffiti-jam", name: "Graffiti Jam", category: "Art", verses: "Verse I–II", glyph: "G", description: "One wall, one theme, forty-eight hours. Spray, stencil or brush.", prizePool: 25000, team: "Duo" },
+/** {pre} and {events} turn into the counts */
+export const eventsText: SectionText = {
+  eyebrow: "Events",
+  title: "The Setlist",
+  note: "Timings to be announced",
+  sub: "There are {pre} pre events, then {events} more between 12 and 18 April. We'll add days, times and registration links as we fix them.",
+};
+
+/**
+ * The official event list, in the committee's order and spelling.
+ * Days, times and registration aren't fixed yet: add `when` and `registerUrl` as they are.
+ * Photos are from JECLAT 2026.
+ */
+export const preEvents: FestEvent[] = [
+  { slug: "flash-mob", name: "Flash Mob" },
+  { slug: "selfie-contest", name: "Selfie Contest" },
+  { slug: "memesis", name: "Memesis" },
 ];
 
-export const totalPrizePool = competitions.reduce((sum, c) => sum + c.prizePool, 0);
+export const onDateEvents: FestEvent[] = [
+  { slug: "inauguration", name: "Inauguration", when: "Mon 12 Apr", photo: "/photos/2026/inauguration.jpg" },
+  { slug: "rang-utshab", name: "Rang Utshab" },
+  { slug: "roadies", name: "Roadies", photo: "/photos/2026/roadies.jpg" },
+  { slug: "tshirt-painting", name: "Tshirt Painting", photo: "/photos/2026/tshirt-painting.jpg" },
+  { slug: "mock-auction", name: "Mock Auction" },
+  { slug: "malle", name: "Malle" },
+  { slug: "treasure-hunt", name: "Treasure Hunt" },
+  { slug: "made-for-each-other", name: "Made for Each Other" },
+  { slug: "cs-go", name: "CS GO" },
+  { slug: "wall-painting", name: "Wall Painting" },
+  { slug: "aantakshari", name: "Aantakshari" },
+  { slug: "pen-your-love", name: "Pen Your Love" },
+  { slug: "precognition", name: "Precognition" },
+  { slug: "fashion-show", name: "Fashion Show", photo: "/photos/2026/fashion-show.jpg" },
+  { slug: "band-blast", name: "Band Blast", photo: "/photos/2026/band-blast.jpg" },
+  { slug: "j-factor", name: "J Factor" },
+  { slug: "prom-night", name: "Prom Night", night: true, photo: "/photos/2026/prom-night.jpg" },
+  { slug: "ajantrik-night", name: "Ajantrik Night", night: true },
+  { slug: "wavezz-night", name: "Wavezz Night", night: true },
+  { slug: "reunion", name: "Reunion", photo: "/photos/2026/reunion.jpg" },
+  { slug: "calliphony-night", name: "Calliphony Night", night: true },
+  { slug: "social-night", name: "Social Night", night: true, when: "Sun 18 Apr" },
+];

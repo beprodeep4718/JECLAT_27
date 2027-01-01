@@ -1,23 +1,25 @@
-import { fest, IS_DEMO } from "@/data/fest";
-import { faqs } from "@/data/info";
+import type { SiteContent } from "@/data/types";
 import styles from "./Visit.module.css";
 
-export function Visit() {
+type Props = SiteContent["visit"] & { address: string[]; isDemo: boolean };
+
+export function Visit({ text, reach, faqs, note, address, isDemo }: Props) {
   return (
     <section className="band band-paper" id="visit">
       <div className={`wrap ${styles.grid}`}>
         <div>
-          <p className="eyebrow">Plan your visit</p>
+          <p className="eyebrow">{text.eyebrow}</p>
           <h2 className={`sec-title ${styles.title}`} data-lean>
-            Find the cypher
+            {text.title}
           </h2>
+          {text.sub && <p className="sec-sub">{text.sub}</p>}
           <address className={styles.address}>
-            {fest.address.map((line) => (
+            {address.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </address>
           <dl className={styles.reach}>
-            {fest.reach.map((r) => (
+            {reach.map((r) => (
               <div key={r.label}>
                 <dt>{r.label}</dt>
                 <dd>{r.value}</dd>
@@ -35,8 +37,8 @@ export function Visit() {
             ))}
           </div>
           <p className={`mono ${styles.note}`}>
-            {IS_DEMO && "Demo answers. "}
-            {fest.notes.faq}
+            {isDemo && "Demo answers. "}
+            {note}
           </p>
         </div>
       </div>

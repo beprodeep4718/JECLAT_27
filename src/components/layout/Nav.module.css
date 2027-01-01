@@ -38,6 +38,7 @@
 .links { display: flex; gap: 2px; margin-left: auto; }
 .links a {
   padding: 8px 12px;
+  white-space: nowrap;
   color: var(--paper);
   text-decoration: none;
   font-size: 0.92rem;
@@ -48,7 +49,8 @@
   background-position: 12px calc(100% - 4px);
   transition: background-size 0.25s, color 0.2s;
 }
-.links a:hover { color: var(--haldi); background-size: calc(100% - 24px) 2px; }
+.links a:hover,
+.links a[aria-current] { color: var(--haldi); background-size: calc(100% - 24px) 2px; }
 
 .beat {
   --beat: 0;
@@ -82,7 +84,7 @@
 .eq i:nth-child(3) { transform: scaleY(calc(0.18 + var(--beat) * 0.9)); }
 .eq i:nth-child(4) { transform: scaleY(calc(0.3 + var(--beat) * 0.4)); }
 
-.cta { padding: 11px 16px; box-shadow: 3px 3px 0 var(--blood); }
+.cta { padding: 11px 16px; white-space: nowrap; box-shadow: 3px 3px 0 var(--blood); }
 
 .menuBtn {
   display: none;
@@ -123,14 +125,15 @@
   color: var(--haldi);
   text-decoration: none;
 }
-.menu nav a:nth-child(even) { color: var(--paper); }
+.menu nav > :nth-child(even) a { color: var(--paper); }
 .menu > a { align-self: flex-start; }
 
-@media (max-width: 960px) {
+/* seven links, the beat and the button need about 1100px */
+@media (max-width: 1100px) {
   .links, .cta { display: none; }
   .beat { margin-left: auto; }
   .menuBtn { display: inline-flex; }
 }
-@media (max-width: 420px), (min-width: 961px) and (max-width: 1120px) {
+@media (max-width: 420px), (min-width: 1101px) and (max-width: 1260px) {
   .beatLabel { display: none; }
 }

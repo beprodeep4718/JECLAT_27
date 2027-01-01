@@ -1,0 +1,47 @@
+.card { container-type: inline-size; min-width: 0; background: var(--night-2); color: var(--paper); border: 1.5px solid var(--rule); }
+:global(.band-paper) .card { background: var(--ink); border-color: var(--ink); box-shadow: 8px 8px 0 var(--blood); }
+
+.face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 35% 30%, var(--blood) 0, transparent 60%),
+    radial-gradient(color-mix(in srgb, var(--haldi) 70%, transparent) 1.1px, transparent 1.7px) 0 0 / 8px 8px,
+    var(--blood-deep);
+}
+.face > * { grid-area: 1 / 1; }
+.photo { object-fit: cover; }
+.glyph {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 72cqi;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--haldi);
+  text-shadow: 0.03em 0.03em 0 var(--ink);
+}
+/* hidden until GSAP puts it on, so nobody stays masked without JS or with reduced motion */
+.mask { width: 88%; z-index: 1; visibility: hidden; }
+
+/* type follows the card: big for the chiefs, smaller in the team rows */
+.cap { display: grid; gap: 7px; padding: clamp(10px, 6cqi, 18px) clamp(10px, 6cqi, 16px) clamp(12px, 7cqi, 20px); }
+.name {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(1.2rem, 11cqi, 2.2rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.role {
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--haldi);
+}
+.dept { font-family: var(--f-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; color: var(--smoke); }

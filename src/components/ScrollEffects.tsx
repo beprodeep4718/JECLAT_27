@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 
 /**
  * Page-wide scroll touches that server components opt into with data attributes,
@@ -8,6 +10,8 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * Mount it last so the pinned Events section already exists when positions are measured.
  */
 export function ScrollEffects() {
+  const { scrollTo } = useSmoothScroll();
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -23,6 +27,18 @@ export function ScrollEffects() {
     window.addEventListener("load", refresh);
     return () => window.removeEventListener("load", refresh);
   });
+
+  // Arriving from another page on "/#section": the pinned Events section adds scroll length
+  // after the browser has already jumped, so land on the section again once it's measured.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (hash.length < 2 || hash === "#top" || !document.getElementById(hash.slice(1))) return;
+    let live = true;
+    document.fonts.ready.then(() => requestAnimationFrame(() => live && scrollTo(hash, true)));
+    return () => {
+      live = false;
+    };
+  }, [scrollTo]);
 
   return null;
 }

@@ -1,0 +1,137 @@
+.gallery { padding-top: clamp(84px, 9vw, 130px); }
+
+/* ---------- year filter, stuck under the nav ---------- */
+.bar {
+  position: sticky;
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  margin-bottom: clamp(24px, 3vw, 44px);
+  background: var(--night);
+  border-block: 1px solid var(--rule);
+}
+.filters { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filters button {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.filters button:hover { border-color: var(--haldi); }
+.filters button[aria-pressed="true"] { background: var(--haldi); border-color: var(--haldi); color: var(--ink); }
+.filters button span { margin-left: 4px; opacity: 0.65; }
+
+/* ---------- the latest fest opens with one wide photo ---------- */
+.feature { position: relative; margin-bottom: clamp(8px, 1vw, 14px); overflow: hidden; border: 1.5px solid var(--haldi); background: var(--night-2); }
+.feature button { position: relative; display: block; width: 100%; aspect-ratio: 21 / 9; padding: 0; border: 0; border-radius: 0; background: none; cursor: zoom-in; }
+.feature button:focus-visible { outline-offset: -6px; }
+.feature img { object-fit: cover; }
+.feature button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--night) 92%, transparent), transparent 62%); }
+.feature h2 {
+  position: absolute;
+  left: clamp(14px, 2vw, 32px);
+  bottom: clamp(12px, 1.6vw, 24px);
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 13vw, 13rem);
+  line-height: 0.78;
+  text-transform: uppercase;
+  color: var(--haldi);
+  text-shadow: 0.03em 0.03em 0 var(--blood);
+  pointer-events: none;
+}
+.feature h2 span { color: var(--paper); }
+.feature p {
+  position: absolute;
+  right: clamp(14px, 2vw, 32px);
+  top: clamp(12px, 1.6vw, 24px);
+  padding: 7px 10px;
+  background: var(--haldi);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.credit { margin-top: 14px; color: var(--smoke); }
+
+/* ---------- rows: each item grows in proportion to its shape, so a row ends up one height ---------- */
+.years { display: grid; gap: clamp(56px, 7vw, 110px); }
+.year { --h: clamp(130px, 15vw, 230px); min-width: 0; }
+.year[data-latest="true"] { --h: clamp(150px, 19vw, 290px); }
+.rows { display: flex; flex-wrap: wrap; gap: clamp(8px, 1vw, 14px); margin: 0; padding: 0; list-style: none; }
+.rows > li { flex: var(--r) 1 calc(var(--r) * var(--h)); aspect-ratio: var(--r); min-width: 0; }
+.rows::after { content: ""; flex: 12 1 0; }
+
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: clamp(10px, 1.1vw, 18px); overflow: hidden; background: var(--haldi); color: var(--ink); }
+.tile h2,
+.tile h3 { display: grid; gap: 8px; font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; }
+.tile b {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(4.4rem, 9.5vw, 9.6rem);
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-shadow: 4px 4px 0 var(--blood);
+}
+.tile h2 b { font-size: clamp(4rem, 7.6vw, 7.6rem); }
+.tile p {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.7vw, 1.75rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.photo button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
+  background: var(--night-2);
+  cursor: zoom-in;
+  transition: border-color 0.2s;
+}
+.photo button:hover { border-color: var(--haldi); }
+.photo img { object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.photo button > span {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 8px;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.photo button:hover > span,
+.photo button:focus-visible > span { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo button:hover img { transform: scale(1.04); }
+}
+@media (max-width: 700px) {
+  .feature button { aspect-ratio: 4 / 3; }
+}

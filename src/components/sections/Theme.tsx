@@ -1,14 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { fest } from "@/data/fest";
-import type { Stat } from "@/data/types";
+import type { Fest, Stat } from "@/data/types";
 import { cssToken, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import styles from "./Theme.module.css";
 
 const fmtStat = (v: number, s: Stat) => `${s.prefix ?? ""}${v.toFixed(s.decimals ?? 0)}${s.suffix ?? ""}`;
 
-export function Theme() {
+export function Theme({ fest }: { fest: Fest }) {
   const ref = useRef<HTMLElement>(null);
   const words = fest.theme.quote.split(/\s+/);
 
@@ -85,7 +84,7 @@ export function Theme() {
             </div>
           ))}
         </dl>
-        <p className={`mono ${styles.note}`}>{fest.notes.stats}</p>
+        {fest.statsNote && <p className={`mono ${styles.note}`}>{fest.statsNote}</p>}
       </div>
     </section>
   );

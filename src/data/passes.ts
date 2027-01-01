@@ -10,7 +10,7 @@ export const passes: Pass[] = [
     title: "Day Pass",
     price: 299,
     per: "/ day",
-    perks: ["One verse of your choice", "All events and that night's show", "Standing zone at the Pro Night"],
+    perks: ["Any one day you pick", "Every event and show that day", "Standing zone if you pick Social Night"],
     cta: "Get the Single",
   },
   {
@@ -20,8 +20,8 @@ export const passes: Pass[] = [
     rpm: "33⅓",
     title: "Fest Pass",
     price: 699,
-    per: "/ 3 days",
-    perks: ["All three verses", "Both Pro Nights", "Fast-lane entry at the gate"],
+    per: "/ 7 days",
+    perks: ["All seven days", "Social Night included", "Fast-lane entry at the gate"],
     cta: "Get the EP",
   },
   {
@@ -31,9 +31,11 @@ export const passes: Pass[] = [
     rpm: "33⅓",
     title: "Deluxe Pass",
     price: 1499,
-    per: "/ 3 days",
-    perks: ["All three verses", "Fan pit at both Pro Nights", "JECLAT tee and the mask"],
+    per: "/ 7 days",
+    perks: ["All seven days", "Fan pit on Social Night", "JECLAT tee and the mask"],
     cta: "Get the LP",
     badge: "Only 300 pressed",
   },
 ];
+
+export const passesNote = "JGEC students get in free with their college ID. You'll need a Deluxe Pass for the pit on Social Night.";

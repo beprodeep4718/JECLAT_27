@@ -1,15 +1,15 @@
-import { fest, IS_DEMO } from "@/data/fest";
-import { lineup } from "@/data/lineup";
-import { passes } from "@/data/passes";
-import { seo, SITE_URL } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { getSeo, SITE_URL } from "@/lib/site";
 
 /**
  * schema.org data so Google can show JECLAT as an event (date, venue, organiser)
- * in search results. Ticket prices and performers are left out while IS_DEMO is
- * true, so placeholder prices and artist names never reach search results.
+ * in search results. Performers are left out while isDemo is on, so placeholder
+ * names never reach search results. Ticket offers come back with the passes section.
  * Check it with https://search.google.com/test/rich-results after deploying.
  */
-export function JsonLd() {
+export async function JsonLd() {
+  const { fest, isDemo, socialNight } = await getContent();
+  const seo = getSeo(fest);
   const orgId = `${SITE_URL}/#organizer`;
   const address = {
     "@type": "PostalAddress",
@@ -18,7 +18,7 @@ export function JsonLd() {
     postalCode: fest.postal.postalCode,
     addressCountry: fest.postal.country,
   };
-  const sameAs = fest.socials.flatMap((s) => ("href" in s && s.href ? [s.href] : []));
+  const sameAs = fest.socials.flatMap((s) => (s.href ? [s.href] : []));
 
   const event: Record<string, unknown> = {
     "@type": "Festival",
@@ -37,16 +37,9 @@ export function JsonLd() {
     organizer: { "@id": orgId },
   };
 
-  if (!IS_DEMO) {
-    event.offers = passes.map((p) => ({
-      "@type": "Offer",
-      name: p.title,
-      price: p.price,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: p.buyUrl ?? `${SITE_URL}/#passes`,
-    }));
-    event.performer = lineup.map((a) => ({ "@type": "PerformingGroup", name: a.name }));
+  if (!isDemo) {
+    const acts = socialNight.acts.flatMap((a) => a.name ?? []);
+    if (acts.length) event.performer = acts.map((name) => ({ "@type": "PerformingGroup", name }));
   }
 
   const graph = {

@@ -1,0 +1,9 @@
+.mask { --crack: 0; --fall: 0; position: relative; display: block; aspect-ratio: 832 / 900; }
+.mask > span {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  transform:
+    translate(calc(var(--x) * var(--crack)), calc(var(--y) * var(--crack) + var(--g) * var(--fall)))
+    rotate(calc(var(--r) * var(--crack)));
+}

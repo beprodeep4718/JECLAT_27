@@ -148,3 +148,8 @@
   .word { margin-top: -0.18em; }
   .left { margin-top: 12px; }
 }
+
+/* the right column wraps taller here, so keep the wordmark off the countdown */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .word { margin-top: 0; }
+}
