@@ -2,26 +2,6 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { photo, stringList } from "./objects";
 
 const sectionHeading = (description?: string) => defineField({ name: "text", title: "Heading", description, type: "sectionText" });
-/** Something a sponsor can take, with its price: a gate or a partner category */
-const sponsorSpots = (name: string, title: string, description?: string) =>
-  defineField({
-    name,
-    title,
-    description,
-    type: "array",
-    of: [
-      defineArrayMember({
-        type: "object",
-        name: "sponsorSpot",
-        title: "Spot",
-        fields: [
-          defineField({ name: "title", title: "Name", type: "string", validation: (rule) => rule.required() }),
-          defineField({ name: "price", title: "Price in rupees", description: "Just the number, e.g. 25000. Leave it empty to show \"Ask us\".", type: "number", validation: (rule) => rule.positive() }),
-        ],
-        preview: { select: { title: "title", subtitle: "price" } },
-      }),
-    ],
-  });
 /** Singletons have no title field of their own, so the list shows this */
 const named = (title: string) => ({ prepare: () => ({ title }) });
 
@@ -330,59 +310,35 @@ export const rewind = defineType({
     defineField({
       name: "invite",
       title: "Sponsor invitation",
-      description: "The yellow flyer asking for sponsors. While a list here is empty, the site shows the one from the 2027 brochure saved in its code; anything added replaces that whole list.",
+      description: "The yellow flyer asking for sponsors.",
       type: "object",
       fields: [
         defineField({ name: "contact", title: "Where sponsors should write", description: "An email, a phone number or a link. While it's empty, the button opens the fest's Instagram.", type: "string" }),
-        sectionHeading(),
+        sectionHeading("The note is the small line under the intro."),
         defineField({
-          name: "figures",
-          title: "Reach figures",
+          name: "spots",
+          title: "Spots to sponsor",
+          description: "The tear-off tabs. While this is empty, the site shows the 2027 list saved in its code; anything added here replaces that whole list.",
           type: "array",
           of: [
             defineArrayMember({
               type: "object",
-              name: "figure",
-              title: "Figure",
-              fields: [defineField({ name: "value", title: "Number", description: "e.g. 20K+", type: "string" }), defineField({ name: "label", title: "What it counts", type: "string" })],
-              preview: { select: { title: "value", subtitle: "label" } },
-            }),
-          ],
-        }),
-        stringList("everyone", "What every sponsor gets"),
-        defineField({
-          name: "levels",
-          title: "Sponsor levels",
-          description: "Biggest first: the names get smaller down the list.",
-          type: "array",
-          of: [
-            defineArrayMember({
-              type: "object",
-              name: "sponsorLevel",
-              title: "Level",
+              name: "sponsorSpot",
+              title: "Spot",
               fields: [
                 defineField({ name: "title", title: "Name", description: "e.g. Title sponsor", type: "string", validation: (rule) => rule.required() }),
-                defineField({ name: "price", title: "Price in rupees", description: "Just the number, e.g. 500000. Leave it empty to show \"Ask us\".", type: "number", validation: (rule) => rule.positive() }),
-                sponsorSpots("options", "Separate spots", "Only for a level sold in parts, like the gates. Their prices replace the one above."),
-                stringList("perks", "What they get", "On top of what every sponsor gets."),
+                defineField({ name: "price", title: "Price", description: "Shown as you type it, e.g. ₹5,00,000 or from ₹25,000.", type: "string" }),
               ],
               preview: { select: { title: "title", subtitle: "price" } },
             }),
           ],
-        }),
-        defineField({
-          name: "categories",
-          title: "Partner categories",
-          description: "The tear-off strips at the bottom of the flyer.",
-          type: "object",
-          fields: [defineField({ name: "title", title: "Heading", type: "string" }), defineField({ name: "sub", title: "Line beside it", type: "string" }), sponsorSpots("items", "Categories")],
         }),
       ],
     }),
     defineField({
       name: "partners",
       title: "Partners",
-      description: "This year's sponsors, shown above the flyer once they have a name or logo. Use the same name as on the flyer (Title sponsor, Main gate, Food partner) and that spot leaves the flyer.",
+      description: "This year's sponsors, shown above the flyer once they have a name or logo. Use the same name as on the flyer (e.g. Title sponsor) and that tab comes off it.",
       type: "array",
       of: [
         defineArrayMember({
@@ -390,7 +346,7 @@ export const rewind = defineType({
           name: "partner",
           title: "Partner",
           fields: [
-            defineField({ name: "tier", title: "Kind of partner", description: "e.g. Title sponsor. For an event, name the event: Quiz sponsor.", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "tier", title: "Kind of partner", description: "e.g. Title sponsor", type: "string", validation: (rule) => rule.required() }),
             defineField({ name: "name", title: "Name", type: "string" }),
             defineField({ name: "logo", title: "Logo", description: "PNG with a see-through background, light enough for a dark page. Sanity doesn't take SVG files on this plan.", type: "image" }),
             defineField({ name: "href", title: "Website", type: "url" }),

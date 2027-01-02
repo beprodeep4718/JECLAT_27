@@ -33,7 +33,7 @@
 .logo img { object-fit: contain; object-position: left bottom; }
 
 /* ---------- the flyer: a sheet taped to the wall, tabs to tear off ---------- */
-.flyer { position: relative; color: var(--ink); transform: rotate(-0.5deg); }
+.flyer { position: relative; color: var(--ink); transform: rotate(-0.9deg); }
 .flyer::before,
 .flyer::after {
   content: "";
@@ -81,105 +81,27 @@
   transform: rotate(-3deg);
 }
 .sub { font-size: var(--t-lede); line-height: 1.45; }
+.reach { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 700; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* ---------- how many people it reaches ---------- */
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: clamp(8px, 1vw, 14px) clamp(20px, 4.5vw, 64px); background: var(--ink); color: var(--haldi); }
-.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-block: clamp(14px, 1.7vw, 24px); }
-.figures dt { font-size: var(--t-small); line-height: 1.3; color: var(--paper); }
-.figures dd { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: 0.85; }
-
-/* ---------- the rate card: billed like a gig poster, the bigger the price the bigger the name ---------- */
-.card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-  align-items: start;
-  gap: clamp(28px, 4vw, 64px);
-  padding: clamp(32px, 4vw, 60px) clamp(20px, 4.5vw, 64px);
-  background: var(--haldi);
-}
-.everyone { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: 18px; }
-.everyone h4,
-.categories h4 { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 0.92; text-transform: uppercase; }
-.note { padding-top: 16px; border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--t-small); line-height: 1.5; text-wrap: pretty; }
-
-.perks { display: grid; gap: 10px 32px; margin: 0; padding: 0; list-style: none; line-height: 1.4; }
-.perks li { position: relative; padding-left: 20px; text-wrap: pretty; }
-.perks li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 9px; height: 9px; background: var(--blood); transform: rotate(8deg); }
-
-.levels { border-top: 3px solid var(--ink); }
-.levels details { border-bottom: 2px solid var(--ink); }
-.levels summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 1em;
-  align-items: center;
-  gap: 4px clamp(14px, 2vw, 28px);
-  padding: 12px 0 10px;
-  list-style: none;
-  cursor: pointer;
-}
-.levels summary::-webkit-details-marker { display: none; }
-.levels summary::after { content: "+"; font-family: var(--f-mono); font-size: 1.5rem; font-weight: 500; line-height: 1; text-align: center; color: var(--blood-deep); transition: transform 0.25s; }
-.levels details[open] summary::after { transform: rotate(45deg); }
-.levels b {
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-size: calc(clamp(2.3rem, 5.4vw, 4.9rem) - var(--i) * clamp(0.1rem, 0.48vw, 0.42rem));
-  line-height: 0.9;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.levels summary:hover b { color: var(--blood-deep); }
-.levels summary span { font-family: var(--f-mono); font-weight: 700; font-size: clamp(0.95rem, 1.3vw, 1.2rem); white-space: nowrap; }
-.inside { display: grid; gap: 22px; padding: 10px 0 28px; }
-/* columns, not a grid: they stay in order reading down, with no holes where a neighbour is taller */
-.inside .perks { display: block; columns: 2 250px; column-gap: 32px; }
-.inside .perks li { break-inside: avoid; margin-bottom: 10px; }
-.options { display: grid; margin: 0; max-width: 440px; }
-.options div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-.options dt { font-weight: 600; }
-.options dd { margin: 0; font-family: var(--f-mono); font-weight: 700; }
-.take { justify-self: start; padding: 4px 0; font-weight: 700; color: var(--blood-deep); text-underline-offset: 4px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) {
-    .levels details { interpolate-size: allow-keywords; }
-    .levels details::details-content { height: 0; overflow: clip; transition: height 0.35s var(--ease-out), content-visibility 0.35s allow-discrete; }
-    .levels details[open]::details-content { height: auto; }
-  }
-}
-
-/* ---------- partner categories: narrow strips to tear off, the words running down them ---------- */
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  margin-top: -1px; /* covers the hairline the tilt leaves between the two */
-  padding: 1px clamp(20px, 4.5vw, 64px) clamp(24px, 3vw, 36px);
-  background: var(--haldi);
-}
 .tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .tab {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  width: 100%;
-  height: 184px;
-  padding: 14px 4px;
+  justify-content: space-between;
+  gap: 10px;
+  height: clamp(104px, 10vw, 142px);
+  padding: 16px 14px 14px;
   background: var(--haldi);
   border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent);
   color: var(--ink);
   text-decoration: none;
-  writing-mode: vertical-rl;
   transform-origin: 50% 0;
   animation: flutter 4.6s ease-in-out calc(var(--i) * -0.77s) infinite alternate;
   transition: background-color 0.2s;
 }
-.tab b { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.tab span { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700; color: var(--blood-deep); white-space: nowrap; }
+.tab b { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 0.95; text-transform: uppercase; }
+.tab span { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 700; color: var(--blood-deep); white-space: nowrap; }
 a.tab:hover,
 a.tab:focus-visible { background: var(--paper); animation: none; transform: perspective(520px) rotateX(-10deg) rotate(4deg); }
 @keyframes flutter {
@@ -187,22 +109,19 @@ a.tab:focus-visible { background: var(--paper); animation: none; transform: pers
   to { transform: perspective(520px) rotateX(-24deg); }
 }
 
-@media (max-width: 860px) {
-  /* this tall, even a slight tilt would push the edges off the screen */
-  .flyer { transform: none; }
-  .sheet { grid-template-columns: minmax(0, 1fr); background: var(--haldi); }
-  .pitch { padding: 0; background: none; }
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .figures div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .card { grid-template-columns: minmax(0, 1fr); }
-  .everyone { position: static; }
-  /* too many strips for one row: a sheet of coupons instead */
-  .tabs { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-  .tab { height: 84px; padding: 10px 6px; gap: 6px; writing-mode: horizontal-tb; animation: none; }
-  .tab b { font-size: 1.25rem; }
+/* rows of four; only the bottom one hangs loose */
+@media (max-width: 1200px) {
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tab { height: 98px; padding: 12px 6px 10px clamp(7px, 1.8vw, 14px); }
+  .tab b { font-size: clamp(0.95rem, 4.2vw, 1.6rem); }
+  .tab span { font-size: clamp(0.64rem, 2.75vw, 0.85rem); line-height: 1.15; white-space: normal; }
+  .tabs li:nth-last-child(n + 5) .tab { animation: none; }
 }
-@media (max-width: 520px) {
-  .levels summary { grid-template-columns: minmax(0, 1fr) 1em; }
-  .levels summary::after { grid-area: 1 / 2 / 3 / 3; }
-  .levels summary span { grid-row: 2; }
+@media (max-width: 350px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .pitch { padding: 0; background: none; }
+  .sheet { background: var(--haldi); }
 }

@@ -18,7 +18,7 @@ export const faqs: Faq[] = [
   { question: "Is there somewhere to stay?", answer: "Outstation teams can ask for hostel accommodation when they register. Space is limited, and requests close on 1 April." },
 ];
 
-/** 2027 sponsors who have signed up, each with a `name` or `logo` (a path in /public). What's on offer is in sponsorship.ts. */
+/** 2027 sponsors who have signed up, each with a `name` or `logo` (a path in /public). Open spots are in rewind.ts. */
 export const partners: Partner[] = [];
 
 /**

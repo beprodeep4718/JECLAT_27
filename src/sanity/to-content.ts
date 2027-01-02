@@ -36,14 +36,7 @@ type RawDocs = {
     film: Maybe<{ href: string; caption: string; poster: SanityImage }>;
     frames: RawPhoto[];
     strip: RawPhoto[];
-    invite: Maybe<{
-      text: Maybe<SectionText>;
-      contact: string;
-      figures: Keyed<{ value: string; label: string }>[];
-      everyone: string[];
-      levels: Keyed<{ title: string; price: number; perks: string[]; options: RawSpot[] }>[];
-      categories: Maybe<{ title: string; sub: string; items: RawSpot[] }>;
-    }>;
+    invite: Maybe<{ text: Maybe<SectionText>; contact: string; spots: Keyed<{ title: string; price: string }>[] }>;
     partners: Keyed<{ tier: string; name: string; logo: SanityImage; href: string }>[];
     pastSponsors: Keyed<{ name: string; logo: SanityImage }>[];
   }>;
@@ -51,7 +44,6 @@ type RawDocs = {
   committee: Maybe<{ page: RawPage; chiefs: RawPost; secretaries: RawPost; teamsText: Maybe<SectionText>; teams: RawPost[] }>;
   galleryPage: Maybe<{ page: RawPage }>;
 };
-type RawSpot = Keyed<{ title: string; price: number }>;
 type RawYear = Maybe<{ year: number; label: string; credit: string; groups: Maybe<{ day: number; label: string; photos: RawPhoto[] }>[] }>;
 
 /** What the query in lib/content.ts returns */
@@ -61,8 +53,6 @@ const text = (raw: Maybe<SectionText> | null | undefined, fallback: SectionText)
   raw
     ? { eyebrow: raw.eyebrow || fallback.eyebrow, title: raw.title || fallback.title, sub: raw.sub || undefined, note: raw.note || undefined }
     : fallback;
-
-const spot = (s: RawSpot) => ({ title: s.title ?? "", price: s.price ?? undefined });
 
 const page = (raw: RawPage | null | undefined, fallback: PageText): PageText =>
   raw
@@ -235,21 +225,11 @@ export function toContent({ docs, years }: RawContent): SiteContent {
           },
           frames: photos(rewind.frames),
           strip: photos(rewind.strip),
-          // the levels came after the first import, so whatever the document doesn't have yet comes from the defaults
           invite: {
             text: text(rewind.invite?.text, d.rewind.invite.text),
             contact: rewind.invite?.contact || undefined,
-            figures: rewind.invite?.figures?.map((f) => ({ value: f.value ?? "", label: f.label ?? "" })) ?? d.rewind.invite.figures,
-            everyone: rewind.invite?.everyone ?? d.rewind.invite.everyone,
-            levels:
-              rewind.invite?.levels?.map((l) => ({ ...spot(l), perks: l.perks ?? [], options: l.options?.length ? l.options.map(spot) : undefined })) ?? d.rewind.invite.levels,
-            categories: rewind.invite?.categories?.items
-              ? {
-                  title: rewind.invite.categories.title || d.rewind.invite.categories.title,
-                  sub: rewind.invite.categories.sub || undefined,
-                  items: rewind.invite.categories.items.map(spot),
-                }
-              : d.rewind.invite.categories,
+            // added after the first import, like pastSponsors
+            spots: rewind.invite?.spots?.map((s) => ({ title: s.title ?? "", price: s.price || undefined })) ?? d.rewind.invite.spots,
           },
           partners: (rewind.partners ?? []).map((p) => ({
             tier: p.tier ?? "",
