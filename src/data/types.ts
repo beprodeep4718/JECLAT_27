@@ -103,7 +103,24 @@ export type Pass = {
 
 export type Faq = { question: string; answer: string };
 
+/** `tier` is a level, gate or category from the sponsor flyer, e.g. "Title sponsor" */
 export type Partner = { tier: string; name?: string; logo?: string; href?: string };
+
+/** One thing a sponsor can take. `price` is in rupees; without one it says "Ask us" */
+export type SponsorSpot = { title: string; price?: number };
+
+export type SponsorInvite = {
+  /** `note` sits under the perks everyone gets */
+  text: SectionText;
+  /** An email, phone number or link; without one the flyer uses the fest's Instagram */
+  contact?: string;
+  figures: { value: string; label: string }[];
+  /** Perks that come with every level and category, so `perks` only lists what's on top */
+  everyone: string[];
+  /** Biggest first. With `options` (the gates), those carry the prices */
+  levels: (SponsorSpot & { perks: string[]; options?: SponsorSpot[] })[];
+  categories: { title: string; sub?: string; items: SponsorSpot[] };
+};
 
 export type PastSponsor = { name: string; logo: string };
 
@@ -209,9 +226,9 @@ export type SiteContent = {
     /** Two beside the film, then the strip below it */
     frames: Photo[];
     strip: Photo[];
-    /** The flyer asking for sponsors. `contact` is an email, phone number or link; without one it uses the fest's Instagram */
-    invite: { text: SectionText; contact?: string };
-    /** Without a name or logo, a partner is an open spot on the flyer */
+    /** The flyer asking for sponsors */
+    invite: SponsorInvite;
+    /** This year's sponsors. One without a name or logo isn't shown */
     partners: Partner[];
     pastSponsors: PastSponsor[];
   };

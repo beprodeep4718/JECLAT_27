@@ -18,15 +18,8 @@ export const faqs: Faq[] = [
   { question: "Is there somewhere to stay?", answer: "Outstation teams can ask for hostel accommodation when they register. Space is limited, and requests close on 1 April." },
 ];
 
-/** Sponsor spots, open until they get a `name` or `logo` (a path in /public). */
-export const partners: Partner[] = [
-  { tier: "Title sponsor" },
-  { tier: "Powered by" },
-  { tier: "Associate" },
-  { tier: "Media partner" },
-  { tier: "Food partner" },
-  { tier: "Merch partner" },
-];
+/** 2027 sponsors who have signed up, each with a `name` or `logo` (a path in /public). What's on offer is in sponsorship.ts. */
+export const partners: Partner[] = [];
 
 /**
  * Everyone listed as a sponsor on the earlier fest sites (fest.pastSites). None of them is a 2027 sponsor
