@@ -315,6 +315,7 @@ export const rewind = defineType({
       fields: [
         defineField({ name: "contact", title: "Where sponsors should write", description: "An email, a phone number or a link. While it's empty, the button opens the fest's Instagram.", type: "string" }),
         sectionHeading("The note is the small line under the intro."),
+        defineField({ name: "brochure", title: "Brochure", description: "PDF. It gets a \"View brochure\" button. Anyone can open it, so check it first for phone numbers you don't want public.", type: "file", options: { accept: "application/pdf" } }),
         defineField({
           name: "spots",
           title: "Spots to sponsor",

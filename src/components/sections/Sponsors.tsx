@@ -68,7 +68,12 @@ export function Sponsors({ invite, partners, instagram }: { invite: SiteContent[
                     {contact.label} <span className="arr">→</span>
                   </a>
                 )}
-                <SiteLink className="btn" href="/committee">
+                {invite.brochure && (
+                  <a className="btn" href={invite.brochure} target="_blank" rel="noopener noreferrer">
+                    View brochure
+                  </a>
+                )}
+                <SiteLink className={invite.brochure ? styles.heads : "btn"} href="/committee">
                   Meet the sponsor heads
                 </SiteLink>
               </div>

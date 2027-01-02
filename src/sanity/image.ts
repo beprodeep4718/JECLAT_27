@@ -37,4 +37,11 @@ export function croppedImage(image: SanityImage | undefined, w: number, h: numbe
 }
 
 /** As uploaded, for logos: SVGs stay SVGs. */
+/** An uploaded file, e.g. a PDF. The asset id is file-<hash>-<format>. */
+export type SanityFile = { asset?: { _ref: string } };
+export function fileUrl(file: SanityFile | undefined) {
+  const id = file?.asset?._ref.match(/^file-([a-zA-Z0-9]+)-([a-z0-9]+)$/);
+  return id ? `https://cdn.sanity.io/files/${projectId}/${dataset}/${id[1]}.${id[2]}` : undefined;
+}
+
 export const plainImage = (image: SanityImage | undefined) => (image?.asset ? builder.image(image).url() : undefined);

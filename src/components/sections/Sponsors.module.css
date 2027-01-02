@@ -83,6 +83,8 @@
 .sub { font-size: var(--t-lede); line-height: 1.45; }
 .reach { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 700; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+/* two buttons are enough: next to the brochure, this one is a plain link on its own line */
+.heads { flex-basis: 100%; width: fit-content; font-weight: 600; text-underline-offset: 4px; }
 
 .tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .tab {
@@ -91,7 +93,7 @@
   justify-content: space-between;
   gap: 10px;
   height: clamp(104px, 10vw, 142px);
-  padding: 16px 14px 14px;
+  padding: 16px 8px 14px 12px;
   background: var(--haldi);
   border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent);
   color: var(--ink);
@@ -110,7 +112,7 @@ a.tab:focus-visible { background: var(--paper); animation: none; transform: pers
 }
 
 /* rows of four; only the bottom one hangs loose */
-@media (max-width: 1200px) {
+@media (max-width: 1240px) {
   .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tab { height: 98px; padding: 12px 6px 10px clamp(7px, 1.8vw, 14px); }
   .tab b { font-size: clamp(0.95rem, 4.2vw, 1.6rem); }

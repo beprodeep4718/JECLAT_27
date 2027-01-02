@@ -214,7 +214,7 @@ export type SiteContent = {
     frames: Photo[];
     strip: Photo[];
     /** The flyer asking for sponsors. `contact` is an email, phone number or link; without one it uses the fest's Instagram */
-    invite: { text: SectionText; contact?: string; spots: SponsorSpot[] };
+    invite: { text: SectionText; contact?: string; /** PDF, as a path in /public or a link. No brochure, no button */ brochure?: string; spots: SponsorSpot[] };
     /** This year's sponsors. One without a name or logo isn't shown */
     partners: Partner[];
     pastSponsors: PastSponsor[];

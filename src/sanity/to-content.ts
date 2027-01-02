@@ -1,7 +1,7 @@
 import { defaultContent as d } from "@/data";
 import type { Fest, FestEvent, GalleryYear, PageText, PastAct, Photo, Post, SectionText, SiteContent, Stat, Verse } from "@/data/types";
 import type { SingletonType } from "./env";
-import { croppedImage, focusPoint, plainImage, wholeImage, type SanityImage } from "./image";
+import { croppedImage, fileUrl, focusPoint, plainImage, wholeImage, type SanityFile, type SanityImage } from "./image";
 
 /*
   Turns Sanity documents into the SiteContent the components use. Editors can leave any field empty,
@@ -36,7 +36,7 @@ type RawDocs = {
     film: Maybe<{ href: string; caption: string; poster: SanityImage }>;
     frames: RawPhoto[];
     strip: RawPhoto[];
-    invite: Maybe<{ text: Maybe<SectionText>; contact: string; spots: Keyed<{ title: string; price: string }>[] }>;
+    invite: Maybe<{ text: Maybe<SectionText>; contact: string; brochure: SanityFile; spots: Keyed<{ title: string; price: string }>[] }>;
     partners: Keyed<{ tier: string; name: string; logo: SanityImage; href: string }>[];
     pastSponsors: Keyed<{ name: string; logo: SanityImage }>[];
   }>;
@@ -228,7 +228,8 @@ export function toContent({ docs, years }: RawContent): SiteContent {
           invite: {
             text: text(rewind.invite?.text, d.rewind.invite.text),
             contact: rewind.invite?.contact || undefined,
-            // added after the first import, like pastSponsors
+            // both added after the first import, like pastSponsors
+            brochure: fileUrl(rewind.invite?.brochure ?? undefined) ?? d.rewind.invite.brochure,
             spots: rewind.invite?.spots?.map((s) => ({ title: s.title ?? "", price: s.price || undefined })) ?? d.rewind.invite.spots,
           },
           partners: (rewind.partners ?? []).map((p) => ({
