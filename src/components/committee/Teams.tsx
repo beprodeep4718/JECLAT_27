@@ -1,11 +1,8 @@
-"use client";
-
-import { useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import type { Post, SectionText } from "@/data/types";
 import { fill } from "@/lib/format";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { MemberCard } from "./MemberCard";
-import { useMaskFall } from "@/components/ui/useMaskFall";
 import styles from "./Teams.module.css";
 
 /** Cards across on a wide screen */
@@ -23,11 +20,8 @@ const inRows = (teams: Post[]) =>
 
 /** The rest of the committee, one group of cards per post. */
 export function Teams({ text, teams }: { text: SectionText; teams: Post[] }) {
-  const ref = useRef<HTMLElement>(null);
-  useMaskFall(ref);
-
   return (
-    <section className="band band-night" id="teams" ref={ref}>
+    <section className="band band-night" id="teams">
       <div className="wrap">
         <SectionHead {...text} sub={fill(text.sub, { posts: teams.length })} />
         <div className={styles.rows}>
@@ -38,7 +32,7 @@ export function Teams({ text, teams }: { text: SectionText; teams: Post[] }) {
                   <h3>{t.title}</h3>
                   <ul className={styles.cards}>
                     {t.people.map((p, i) => (
-                      <MemberCard key={`${i}-${p.name}`} person={p} index={i} sizes="(max-width: 900px) 46vw, 16vw" />
+                      <MemberCard key={`${i}-${p.name}`} person={p} sizes="(max-width: 900px) 46vw, 16vw" />
                     ))}
                   </ul>
                 </section>

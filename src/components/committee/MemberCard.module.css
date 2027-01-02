@@ -23,8 +23,6 @@
   color: var(--haldi);
   text-shadow: 0.03em 0.03em 0 var(--ink);
 }
-/* hidden until GSAP puts it on, so nobody stays masked without JS or with reduced motion */
-.mask { width: 88%; z-index: 1; visibility: hidden; }
 /* tabs in the photo's corner, so cards keep the same height however many there are */
 .links { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; gap: 1.5px; margin: 0; padding: 0; list-style: none; }
 .links a {

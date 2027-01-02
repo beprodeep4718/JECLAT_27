@@ -4,7 +4,7 @@ export const committeePage: PageText = {
   eyebrow: "The committee",
   lines: ["Behind", "the mask"],
   tag: "মুখোশের আড়ালে",
-  intro: "These are the people putting JECLAT 2027 together. Scroll down and their masks come off.",
+  intro: "These are the people putting JECLAT 2027 together.",
 };
 
 /** {posts} turns into the number of teams */

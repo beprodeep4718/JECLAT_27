@@ -3,6 +3,7 @@ import { Members } from "@/components/committee/Members";
 import { Teams } from "@/components/committee/Teams";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Ticker } from "@/components/sections/Ticker";
+import { MaskIntro } from "@/components/ui/MaskIntro";
 import { PageHead } from "@/components/ui/PageHead";
 import { getContent } from "@/lib/content";
 import { getOpenGraph, getSeo } from "@/lib/site";
@@ -32,6 +33,7 @@ export default async function CommitteePage() {
   const { committee: c, fest } = await getContent();
   return (
     <SiteShell>
+      <MaskIntro />
       <PageHead {...c.page} />
       <Ticker fest={fest} />
       <Members id="chiefs" tone="night" side="Side A" post={c.chiefs} first />

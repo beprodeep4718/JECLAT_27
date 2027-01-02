@@ -330,7 +330,7 @@ export const rewind = defineType({
           fields: [
             defineField({ name: "tier", title: "Kind of partner", description: "e.g. Title sponsor", type: "string", validation: (rule) => rule.required() }),
             defineField({ name: "name", title: "Name", type: "string" }),
-            defineField({ name: "logo", title: "Logo", description: "PNG or SVG with a see-through background, light enough for a dark page.", type: "image" }),
+            defineField({ name: "logo", title: "Logo", description: "PNG with a see-through background, light enough for a dark page. Sanity doesn't take SVG files on this plan.", type: "image" }),
             defineField({ name: "href", title: "Website", type: "url" }),
           ],
           preview: { select: { title: "name", subtitle: "tier", media: "logo" }, prepare: ({ title, subtitle, media }) => ({ title: title || "Open slot", subtitle, media }) },
@@ -349,7 +349,7 @@ export const rewind = defineType({
           title: "Past sponsor",
           fields: [
             defineField({ name: "name", title: "Name", type: "string", validation: (rule) => rule.required() }),
-            defineField({ name: "logo", title: "Logo", description: "PNG or SVG. It sits on a white tile.", type: "image", validation: (rule) => rule.required() }),
+            defineField({ name: "logo", title: "Logo", description: "PNG or JPG. It sits on a white tile. Sanity doesn't take SVG files on this plan.", type: "image", validation: (rule) => rule.required() }),
           ],
           preview: { select: { title: "name", media: "logo" } },
         }),

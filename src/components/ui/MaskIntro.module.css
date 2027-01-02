@@ -1,0 +1,94 @@
+/* over the nav (60) and the notch band (70) */
+.intro {
+  --run: 2.1s;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  animation: leave var(--run) step-end forwards;
+}
+.dark,
+.light,
+.door { position: absolute; inset: 0; }
+.dark { background: var(--night); animation: dark var(--run) linear forwards; }
+
+/* shines through the crack, growing out from the middle */
+.light {
+  left: 50%;
+  width: 70vmin;
+  margin-left: -35vmin;
+  background: linear-gradient(90deg, transparent, var(--haldi) 42%, #fff6d8 50%, var(--haldi) 58%, transparent);
+  animation: light var(--run) ease-out forwards;
+}
+
+/* both doors are the whole screen with the whole mask on it, cut along the same crack */
+.door {
+  --a: calc(50% + 3vmin);
+  --b: calc(50% - 4vmin);
+  --c: calc(50% + 5vmin);
+  --d: calc(50% - 2vmin);
+  --e: calc(50% + 4vmin);
+  --f: calc(50% - 3vmin);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--blood) 62%, transparent) 0, transparent 62vmin),
+    radial-gradient(var(--blood-deep) 1.3px, transparent 1.9px) 50% 50% / 10px 10px,
+    var(--night);
+  will-change: transform;
+}
+.left {
+  clip-path: polygon(0 0, var(--a) 0, var(--b) 22%, var(--c) 38%, var(--d) 52%, var(--e) 67%, var(--f) 82%, var(--a) 100%, 0 100%);
+  transform-origin: 0 100%;
+  animation: open-left var(--run) forwards;
+}
+.right {
+  clip-path: polygon(100% 0, var(--a) 0, var(--b) 22%, var(--c) 38%, var(--d) 52%, var(--e) 67%, var(--f) 82%, var(--a) 100%, 100% 100%);
+  transform-origin: 100% 100%;
+  animation: open-right var(--run) forwards;
+}
+.door img { width: min(80vmin, 832px); height: auto; animation: face var(--run) ease-out forwards; }
+
+/* 0-24% the mask lands, 24-50% it cracks in two knocks, 50-100% the doors swing */
+@keyframes face {
+  0% { transform: scale(0.9); }
+  22% { transform: scale(1); }
+  25% { transform: translate(0.7vmin, -0.5vmin) scale(1.015); }
+  28% { transform: translate(-0.6vmin, 0.4vmin) scale(1.01); }
+  32%, 38% { transform: none; }
+  40% { transform: translate(-0.8vmin, 0.5vmin) scale(1.02); }
+  43% { transform: translate(0.5vmin, -0.3vmin) scale(1.01); }
+  47%, 100% { transform: none; }
+}
+@keyframes open-left {
+  0%, 24% { transform: none; }
+  26%, 38% { transform: translateX(-0.35vmin); }
+  41% { transform: translateX(-1.3vmin) rotate(-0.25deg); }
+  50% { transform: translateX(-1.1vmin) rotate(-0.2deg); animation-timing-function: cubic-bezier(0.72, 0, 0.18, 1); }
+  100% { transform: translateX(-62vw) rotate(-11deg); }
+}
+@keyframes open-right {
+  0%, 24% { transform: none; }
+  26%, 38% { transform: translateX(0.35vmin); }
+  41% { transform: translateX(1.3vmin) rotate(0.25deg); }
+  50% { transform: translateX(1.1vmin) rotate(0.2deg); animation-timing-function: cubic-bezier(0.72, 0, 0.18, 1); }
+  100% { transform: translateX(62vw) rotate(11deg); }
+}
+@keyframes light {
+  0%, 24% { transform: scaleY(0); opacity: 1; }
+  30%, 38% { transform: scaleY(0.45); opacity: 1; }
+  44%, 54% { transform: scaleY(1); opacity: 1; }
+  76%, 100% { transform: scaleY(1); opacity: 0; }
+}
+@keyframes dark {
+  0%, 54% { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+@keyframes leave {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
