@@ -1,0 +1,156 @@
+.pressing { overflow: clip; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "head deck" "sides deck";
+  column-gap: clamp(28px, 4vw, 64px);
+}
+.head { grid-area: head; }
+.head > :global(.sec-head) { margin-bottom: clamp(28px, 3.4vw, 48px); }
+.sides { grid-area: sides; }
+
+/* ---------- the record ---------- */
+.deck { grid-area: deck; position: relative; align-self: center; margin-right: calc(var(--gutter) * -1.6); padding-top: 9%; }
+.platter { position: relative; aspect-ratio: 1; border-radius: 50%; box-shadow: 14px 14px 0 var(--blood); }
+.disc { position: absolute; inset: 0; will-change: transform; }
+.disc svg, .fixed { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.edge { fill: #0b0507; stroke: #3a2c31; stroke-width: 6; }
+.ring { cursor: pointer; }
+.ring circle { fill: none; stroke: var(--vinyl); transition: stroke 0.6s; }
+.ring path { fill: none; }
+.ring text {
+  fill: color-mix(in srgb, var(--smoke) 46%, var(--vinyl));
+  font-family: var(--f-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: fill 0.6s;
+}
+.ring:hover circle { stroke: var(--vinyl-2); }
+.ring[data-on="true"] circle { stroke: var(--blood-deep); }
+.ring[data-on="true"] text { fill: var(--haldi); }
+
+.label { fill: var(--blood); stroke: var(--haldi); stroke-width: 5; }
+.numeral, .mask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.numeral { font-family: var(--f-bangla); font-size: clamp(6rem, 11vw, 10rem); line-height: 1; color: var(--haldi); }
+.mask { width: 24%; }
+.mask > span { --crack: inherit; }
+.mask > span > span { transition: transform 0.9s var(--ease-out); }
+
+/* the light stays put while the record turns under it */
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 24deg, transparent 0 4%, rgba(238, 228, 222, 0.17) 9%, transparent 15% 50%, rgba(238, 228, 222, 0.12) 58%, transparent 65%);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 34%, black 34.5%);
+  mask-image: radial-gradient(circle closest-side, transparent 34%, black 34.5%);
+  pointer-events: none;
+}
+.fixed { pointer-events: none; }
+
+.tape path { fill: var(--paper); }
+.tape rect { fill: transparent; transition: fill 0.4s; }
+.tape text {
+  fill: var(--ink);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.tape [data-on="true"] rect { fill: var(--haldi); }
+
+.base { fill: var(--blood); stroke: var(--ink); stroke-width: 6; }
+.cap { fill: var(--haldi); stroke: var(--ink); stroke-width: 6; }
+.arm { transform: rotate(var(--swing)); transition: transform 1.25s cubic-bezier(0.5, 0, 0.15, 1.12); }
+.weight { fill: var(--ink); }
+.tubeEdge { fill: none; stroke: var(--ink); stroke-width: 24; }
+.tube { fill: none; stroke: var(--paper); stroke-width: 12; }
+.shell { fill: var(--haldi); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.lift { fill: none; stroke: var(--haldi); stroke-width: 7; stroke-linecap: round; }
+.tip { fill: var(--paper); }
+
+/* ---------- hype sticker with the unset clock ---------- */
+.sticker {
+  position: absolute;
+  left: 1%;
+  bottom: 3%;
+  display: grid;
+  gap: 8px;
+  padding: 18px 22px 16px;
+  background: var(--haldi);
+  color: var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: rotate(-6deg);
+}
+.clock {
+  font-family: var(--f-mono);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  animation: blink 1.2s steps(1) infinite;
+}
+.sticker b { font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+/* blinks like a clock that was never set */
+@keyframes blink { 60% { opacity: 0.25; } }
+
+/* ---------- verses ---------- */
+.tabs { display: grid; border: 2px solid var(--ink); }
+.tab {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.tab:last-child { border-bottom: 0; }
+.tab:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.tabNumeral { font-family: var(--f-bangla); font-size: 2.8rem; line-height: 0.9; color: var(--blood); }
+.tabName { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 0.95; text-transform: uppercase; }
+.tabSub { font-family: var(--f-mono); font-size: 0.64rem; letter-spacing: 0.06em; text-align: right; text-transform: uppercase; color: var(--smoke-ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.tab[aria-selected="true"] .tabNumeral { color: var(--haldi); }
+.tab[aria-selected="true"] .tabSub { color: var(--smoke); }
+
+.panels { display: grid; margin-top: 24px; }
+.panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transform: translateY(10px); }
+.panel[data-on="true"] { visibility: visible; opacity: 1; transform: none; transition: opacity 0.4s, transform 0.5s var(--ease-out); }
+.panel p { max-width: 50ch; }
+.panel ol { margin: 16px 0 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
+.panel li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--rule-ink);
+}
+.pos { font-family: var(--f-mono); font-size: 0.74rem; font-weight: 700; color: var(--blood); }
+.name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1; text-transform: uppercase; }
+.unset { font-family: var(--f-mono); font-size: 0.95rem; font-weight: 700; font-variant-ligatures: none; color: var(--smoke-ink); animation: blink 1.2s steps(1) infinite; }
+
+/* one column: the record slides off the right edge and sinks behind the verses */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "deck" "sides"; }
+  .deck { --d: clamp(560px, 158vw, 900px); align-self: auto; height: calc(var(--d) * 0.84); margin-right: 0; padding-top: calc(var(--d) * 0.1); clip-path: inset(-10% -100vw 0); }
+  .platter { width: var(--d); }
+  .numeral { font-size: calc(var(--d) * 0.19); }
+  .sticker { left: 0; bottom: 5%; padding: 14px 16px 12px; }
+  .sides { position: relative; background: var(--paper); }
+  .tabs { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .tab { grid-template-columns: minmax(0, 1fr); row-gap: 4px; align-content: start; padding: 14px 10px; border-right: 2px solid var(--ink); border-bottom: 0; }
+  .tab:last-child { border-right: 0; }
+  .tabNumeral { font-size: 2.3rem; }
+  .tabSub { font-size: 0.56rem; text-align: left; }
+}

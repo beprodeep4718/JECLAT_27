@@ -181,7 +181,7 @@ export const schedule = defineType({
                   title: "Row",
                   fields: [
                     defineField({ name: "title", title: "What", type: "string", validation: (rule) => rule.required() }),
-                    defineField({ name: "time", title: "Time", description: "24-hour, e.g. 18:30, or TBA", type: "string", initialValue: "TBA" }),
+                    defineField({ name: "time", title: "Time", description: "24-hour, e.g. 18:30, or TBA. The timetable shows once any row has a time; until then it's the record.", type: "string", initialValue: "TBA" }),
                     defineField({ name: "venue", title: "Where", type: "string" }),
                     defineField({ name: "category", title: "Type", description: "e.g. Ceremony, Night", type: "string" }),
                     defineField({ name: "highlight", title: "Night show", description: "Gives the row the crimson look.", type: "boolean" }),

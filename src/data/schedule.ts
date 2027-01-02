@@ -11,7 +11,8 @@ export const scheduleText: SectionText = {
  * The week in three "verses": the mask goes on, cracks, falls.
  * Only three things are fixed: the fest opens on 12 April, it runs to the 18th, and Social Night
  * is on the 18th. Times, venues and the order of everything else aren't, so replace the "TBA" rows
- * with real slots (see events.ts for the full list) and don't guess them.
+ * with real slots (see events.ts for the full list) and don't guess them. Until one row has a real
+ * time the site shows a spinning record instead of the timetable, with a ring for each day in `dateLabel`.
  */
 export const verses: Verse[] = [
   {

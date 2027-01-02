@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { SiteContent } from "@/data/types";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Pressing } from "./Pressing";
 import styles from "./Verses.module.css";
 
 const rowVariants = {
@@ -12,7 +13,13 @@ const rowVariants = {
   exit: { opacity: 0, y: -6, transition: { duration: 0.15 } },
 };
 
-export function Verses({ text, verses }: SiteContent["schedule"]) {
+/** The timetable, or the record that stands in for it until at least one row has a real time ("18:30", not "TBA") */
+export function Verses(props: SiteContent["schedule"]) {
+  const timed = props.verses.some((v) => v.tracks.some((t) => /\d/.test(t.time)));
+  return timed ? <Timetable {...props} /> : <Pressing {...props} />;
+}
+
+function Timetable({ text, verses }: SiteContent["schedule"]) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const verse = verses[active];
