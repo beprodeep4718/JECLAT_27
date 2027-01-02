@@ -54,7 +54,7 @@ export const fest: Fest = {
 
   socials: [
     { label: "Instagram", handle: "@jeclat.jgec", href: "https://www.instagram.com/jeclat.jgec/" },
-    { label: "YouTube", handle: "JECLAT Official" },
+    { label: "YouTube", handle: "Atelier JGEC", href: "https://www.youtube.com/@atelierjgec2585" },
     { label: "Facebook", handle: "JECLAT JGEC", href: "https://www.facebook.com/ItIsOnn/" },
   ],
 
