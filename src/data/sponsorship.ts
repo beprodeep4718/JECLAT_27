@@ -13,11 +13,15 @@ export const invite: SponsorInvite = {
   },
   contact: "contact@jeclat.in",
   figures: [
+    // the brochure's "8 days" is left out: 12–18 April is seven
     { value: "20K+", label: "people at a single fest" },
-    { value: "2K+", label: "participants" },
+    { value: "20+", label: "events" },
     { value: "10+", label: "partner colleges" },
+    { value: "2K+", label: "participants" },
+    { value: "₹50K+", label: "prize pool" },
     { value: "150K+", label: "Instagram reach" },
     { value: "100K+", label: "YouTube views" },
+    { value: "8K+", label: "website visitors" },
   ],
   everyone: [
     "Your logo, name and link on this homepage",
@@ -30,10 +34,10 @@ export const invite: SponsorInvite = {
       title: "Title sponsor",
       price: 500000,
       perks: [
-        "The fest carries your name: “[Your brand] JECLAT 2027”",
+        "The fest carries your name: “[Your brand] JECLAT 2027”, or the full line with the co-title and associate sponsors",
         "First place on the homepage and the longest time on the campus screen",
         "Top billing on every fest banner, with hoardings at all prime locations",
-        "Your logo on the front of the JECLAT T-shirt",
+        "Your logo on the front of the JECLAT T-shirt, right side of the chest",
         "Three stalls or exhibitions in the fest arena",
         "An event of your own if you want one, named how you like",
         "Your name in all our promotions",
@@ -47,7 +51,7 @@ export const invite: SponsorInvite = {
       title: "Co-title sponsor",
       price: 300000,
       perks: [
-        "Credited as “Co-titled by [your brand]”, right after the title sponsor",
+        "Credited as “Co-titled by [your brand]”, right after the title sponsor and at the second-largest size",
         "Second place on the homepage and the second-longest time on the campus screen",
         "Hoardings and banners at all prime locations",
         "Two stalls or exhibitions in the fest arena",
@@ -89,10 +93,16 @@ export const invite: SponsorInvite = {
     },
     {
       title: "Gate sponsor",
-      // the brochure gives two different prices for the other three gates (pages 10 and 15)
-      options: [{ title: "Main gate", price: 80000 }, { title: "Social ground gate" }, { title: "Auditorium gate" }, { title: "Middle gate" }],
+      // page 15 of the brochure, confirmed by the committee; page 10 wrongly has all four at ₹80,000
+      options: [
+        { title: "Main gate", price: 80000 },
+        { title: "Social ground gate", price: 50000 },
+        { title: "Auditorium gate", price: 35000 },
+        { title: "Middle gate", price: 25000 },
+      ],
       perks: [
         "Your ad on the gate you pick",
+        "Time on the campus screen to match your gate's level",
         "Hoardings and banners at the entrance, the auditorium and other prominent spots",
         "Your name in all our promotions",
         "Ads on the stage LED screen on the Grand Social Night",
