@@ -297,15 +297,15 @@ export const rewind = defineType({
     sectionHeading(),
     defineField({
       name: "film",
-      title: "Aftermovie",
+      title: "Big photo or aftermovie",
       type: "object",
       fields: [
-        defineField({ name: "href", title: "Video link", description: "YouTube link. Until it's filled in, the play button says the film isn't up yet.", type: "url" }),
-        defineField({ name: "caption", title: "Caption", type: "string" }),
-        photo("poster", "Cover photo", "Landscape."),
+        defineField({ name: "href", title: "Video link", description: "YouTube link. Leave it empty to show just the photo, with no play button.", type: "url" }),
+        defineField({ name: "caption", title: "Caption", description: "Only shown with a video link.", type: "string" }),
+        photo("poster", "Photo", "Landscape."),
       ],
     }),
-    defineField({ name: "frames", title: "Two photos beside the film", type: "array", of: [defineArrayMember({ type: "captionedPhoto" })], options: { layout: "grid" }, validation: (rule) => rule.max(2) }),
+    defineField({ name: "frames", title: "Two photos beside it", type: "array", of: [defineArrayMember({ type: "captionedPhoto" })], options: { layout: "grid" }, validation: (rule) => rule.max(2) }),
     defineField({ name: "strip", title: "Four photos below it", type: "array", of: [defineArrayMember({ type: "captionedPhoto" })], options: { layout: "grid" }, validation: (rule) => rule.max(4) }),
     defineField({
       name: "partners",
@@ -323,6 +323,24 @@ export const rewind = defineType({
             defineField({ name: "href", title: "Website", type: "url" }),
           ],
           preview: { select: { title: "name", subtitle: "tier", media: "logo" }, prepare: ({ title, subtitle, media }) => ({ title: title || "Open slot", subtitle, media }) },
+        }),
+      ],
+    }),
+    defineField({
+      name: "pastSponsors",
+      title: "Past sponsors",
+      description: "Logos of sponsors from earlier years. While this is empty, the site shows the list saved in its code; anything added here replaces that whole list.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "pastSponsor",
+          title: "Past sponsor",
+          fields: [
+            defineField({ name: "name", title: "Name", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "logo", title: "Logo", description: "PNG or SVG. It sits on a white tile.", type: "image", validation: (rule) => rule.required() }),
+          ],
+          preview: { select: { title: "name", media: "logo" } },
         }),
       ],
     }),

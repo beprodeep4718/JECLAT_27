@@ -36,6 +36,7 @@ To add an editable field, change all of these together: the type in `types.ts`, 
 - The dataset is public, and section props end up in the page source. Never pass on anything that is meant to be hidden, such as the photo of an act without a name.
 - `globals.css` is imported in `(site)/layout.tsx`, not in the root layout, to keep it out of the admin.
 
+- `pastSponsors` (`info.ts`, logos in `public/sponsors/`) is everyone the 2023 and 2024 fest sites listed as a sponsor, including their undated "previous sponsors". They aren't 2027 sponsors, so keep them out of `partners`.
 - `isDemo` (`IS_DEMO` in `fest.ts`) controls the "Demo" badges and also keeps placeholder performers out of the JSON-LD. Keep new placeholder content behind it.
 - `events.ts` is the committee's official list, so keep its names and spelling. Event counts on the page come from it. Events have no confirmed day, time or venue yet; don't invent them. There is no prize money, so don't add prize figures.
 - While no schedule row has a real time, `Verses` renders `Pressing.tsx`: a record with a ring per day, read from each verse's `dateLabel` ("13–17 Apr" is five rings). One row with digits in its time ("18:30") brings the timetable back.

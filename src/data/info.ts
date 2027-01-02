@@ -1,4 +1,4 @@
-import type { Faq, Partner, ReachItem, SectionText } from "./types";
+import type { Faq, Partner, PastSponsor, ReachItem, SectionText } from "./types";
 
 export const visitText: SectionText = { eyebrow: "Plan your visit", title: "Getting here" };
 
@@ -26,4 +26,45 @@ export const partners: Partner[] = [
   { tier: "Media partner" },
   { tier: "Food partner" },
   { tier: "Merch partner" },
+];
+
+/**
+ * Everyone listed as a sponsor on the earlier fest sites (fest.pastSites). None of them is a 2027 sponsor
+ * unless they're in `partners` too. The 2026 site never named its own.
+ */
+export const pastSponsors: PastSponsor[] = [
+  // 2024: Pepsi was the associate sponsor, the others brand sponsors
+  { name: "Pepsi", logo: "/sponsors/pepsi.png" },
+  { name: "Chaat Puchka", logo: "/sponsors/chaat-puchka.png" },
+  { name: "Globsyn", logo: "/sponsors/globsyn.png" },
+  { name: "SBI", logo: "/sponsors/sbi.svg" },
+  // 2023: Coca-Cola was the title sponsor
+  { name: "Coca-Cola", logo: "/sponsors/cocacola.svg" },
+  { name: "Hero", logo: "/sponsors/hero.svg" },
+  { name: "LIC", logo: "/sponsors/lic.svg" },
+  { name: "Domino's Pizza", logo: "/sponsors/dominos.svg" },
+  // listed as "previous sponsors" with no year
+  { name: "Dainik Jagran", logo: "/sponsors/jagran.svg" },
+  { name: "Wai Wai", logo: "/sponsors/waiwai.svg" },
+  { name: "Zebronics", logo: "/sponsors/zebronics.png" },
+  { name: "The Statesman", logo: "/sponsors/the-statesman.svg" },
+  { name: "Asian Paints", logo: "/sponsors/asian-paints.svg" },
+  { name: "Bajaj", logo: "/sponsors/bajaj.svg" },
+  { name: "Big Bazaar", logo: "/sponsors/big-bazaar.svg" },
+  { name: "DTDC", logo: "/sponsors/dtdc.svg" },
+  { name: "Hyundai", logo: "/sponsors/hyundai.svg" },
+  { name: "Indian Oil", logo: "/sponsors/indian-oil.svg" },
+  { name: "Internshala", logo: "/sponsors/internshala.svg" },
+  { name: "Kotak Mahindra Bank", logo: "/sponsors/kotak.svg" },
+  { name: "KTM", logo: "/sponsors/ktm.svg" },
+  { name: "Monster Energy", logo: "/sponsors/monster.svg" },
+  { name: "Pran", logo: "/sponsors/pran.svg" },
+  { name: "Radio Misti 94.3 FM", logo: "/sponsors/radio-misti.svg" },
+  { name: "Red Bull", logo: "/sponsors/red-bull.svg" },
+  { name: "Vi", logo: "/sponsors/vi.svg" },
+  { name: "SVF", logo: "/sponsors/svf.svg" },
+  { name: "City Life", logo: "/sponsors/city-life.png" },
+  { name: "Uttarbanga Sambad", logo: "/sponsors/uttarbanga-sambad.png" },
+  { name: "Volvo", logo: "/sponsors/volvo.png" },
+  { name: "Galaxy Music Group", logo: "/sponsors/galaxy-music.png" },
 ];

@@ -105,6 +105,8 @@ export type Faq = { question: string; answer: string };
 
 export type Partner = { tier: string; name?: string; logo?: string; href?: string };
 
+export type PastSponsor = { name: string; logo: string };
+
 export type ReachItem = { label: string; value: string };
 
 export type Social = { label: string; handle: string; href?: string };
@@ -208,6 +210,7 @@ export type SiteContent = {
     frames: Photo[];
     strip: Photo[];
     partners: Partner[];
+    pastSponsors: PastSponsor[];
   };
   visit: { text: SectionText; reach: ReachItem[]; faqs: Faq[]; note?: string };
   committee: { page: PageText; chiefs: Post; secretaries: Post; teamsText: SectionText; teams: Post[] };

@@ -81,6 +81,7 @@ export function fromContent(c: SiteContent, upload: Upload): Build[] {
       frames: await list(c.rewind.frames, "captionedPhoto", captioned),
       strip: await list(c.rewind.strip, "captionedPhoto", captioned),
       partners: await list(c.rewind.partners, "partner", async (p) => ({ ...p, logo: await image(p.logo) })),
+      pastSponsors: await list(c.rewind.pastSponsors, "pastSponsor", async (p) => ({ ...p, logo: await image(p.logo) })),
     })),
     one("visit", async () => ({
       ...c.visit,

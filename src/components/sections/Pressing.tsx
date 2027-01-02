@@ -117,7 +117,7 @@ export function Pressing({ text, verses }: SiteContent["schedule"]) {
                 {days.map((d, i) => {
                   const r = radius(i);
                   const base = Number((r - size * 0.36).toFixed(2)); // the capitals stand on this circle, which centres them in the ring
-                  const line = [d.label, d.chapter, "Times to come"].filter(Boolean).join(" / ");
+                  const line = [d.label, d.chapter, "Timings coming soon"].filter(Boolean).join(" / ");
                   const round = 2 * Math.PI * r;
                   const times = Math.max(1, Math.floor(round / (line.length * size * 0.47 + size * 1.6)));
                   return (

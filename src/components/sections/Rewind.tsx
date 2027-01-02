@@ -31,17 +31,12 @@ function PartnerMark({ partner: p }: { partner: Partner }) {
   );
 }
 
-export function Rewind({ text, film, frames, strip, partners, photoCount }: SiteContent["rewind"] & { photoCount: number }) {
-  const filmInner = (
-    <>
-      <Image className={styles.poster} src={film.poster} alt="" fill sizes="(max-width: 860px) 100vw, 66vw" />
-      <span className={styles.filmWord} aria-hidden="true">
-        Rewind
-      </span>
-      <span className={styles.filmCap}>{film.caption}</span>
-      <span className={styles.play} aria-hidden="true" />
-      <span className="sr-only">Play the {text.title} aftermovie</span>
-    </>
+export function Rewind({ text, film, frames, strip, partners, pastSponsors, photoCount }: SiteContent["rewind"] & { photoCount: number }) {
+  const sizes = "(max-width: 860px) 100vw, 66vw";
+  const word = (
+    <span className={styles.filmWord} aria-hidden="true">
+      Rewind
+    </span>
   );
 
   return (
@@ -51,12 +46,17 @@ export function Rewind({ text, film, frames, strip, partners, photoCount }: Site
         <div className={styles.grid}>
           {film.href ? (
             <a className={styles.film} href={film.href} target="_blank" rel="noopener noreferrer">
-              {filmInner}
+              <Image className={styles.poster} src={film.poster} alt="" fill sizes={sizes} />
+              {word}
+              {film.caption && <span className={styles.filmCap}>{film.caption}</span>}
+              <span className={styles.play} aria-hidden="true" />
+              <span className="sr-only">Play the {text.title} aftermovie</span>
             </a>
           ) : (
-            <button type="button" className={styles.film} data-toast={`The ${text.title} aftermovie isn't up yet.`}>
-              {filmInner}
-            </button>
+            <figure className={`${styles.frame} ${styles.still}`}>
+              <Image src={film.poster} alt={`Photo from ${text.title}`} fill sizes={sizes} />
+              {word}
+            </figure>
           )}
           <div className={styles.frames}>
             {frames.map((p) => (
@@ -84,6 +84,21 @@ export function Rewind({ text, film, frames, strip, partners, photoCount }: Site
                 <li key={i}>
                   <span>{p.tier}</span>
                   <PartnerMark partner={p} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {pastSponsors.length > 0 && (
+          <div className={styles.past}>
+            <p className="eyebrow">Sponsors from past years</p>
+            <ul className={styles.pastGrid}>
+              {pastSponsors.map((p) => (
+                <li key={p.logo}>
+                  <span>
+                    <Image src={p.logo} alt={p.name} fill sizes="160px" unoptimized />
+                  </span>
                 </li>
               ))}
             </ul>

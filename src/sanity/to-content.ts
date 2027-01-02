@@ -37,6 +37,7 @@ type RawDocs = {
     frames: RawPhoto[];
     strip: RawPhoto[];
     partners: Keyed<{ tier: string; name: string; logo: SanityImage; href: string }>[];
+    pastSponsors: Keyed<{ name: string; logo: SanityImage }>[];
   }>;
   visit: Maybe<{ text: Maybe<SectionText>; reach: Keyed<{ label: string; value: string }>[]; faqs: Keyed<{ question: string; answer: string }>[]; note: string }>;
   committee: Maybe<{ page: RawPage; chiefs: RawPost; secretaries: RawPost; teamsText: Maybe<SectionText>; teams: RawPost[] }>;
@@ -229,6 +230,13 @@ export function toContent({ docs, years }: RawContent): SiteContent {
             logo: plainImage(p.logo ?? undefined),
             href: p.href || undefined,
           })),
+          // added after the first import, so the document may not have the list yet
+          pastSponsors: rewind.pastSponsors
+            ? rewind.pastSponsors.flatMap((p) => {
+                const logo = plainImage(p.logo ?? undefined);
+                return logo ? [{ name: p.name ?? "", logo }] : [];
+              })
+            : d.rewind.pastSponsors,
         }
       : d.rewind,
     visit: visit
