@@ -28,6 +28,8 @@ A four-page marketing site for JECLAT 2027, the JGEC (Jalpaiguri) college fest, 
 
 `getContent()` (`src/lib/content.ts`) returns one `SiteContent` object (`src/data/types.ts`): from Sanity when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, otherwise `defaultContent` from `src/data/index.ts`. It is cached for a minute with `"use cache"`, so pages stay static. Pages call it and pass each section its part as props: **components never import content from `src/data/`** (pad sounds and passes are the exceptions). The same object feeds the SEO metadata (`getSeo` in `src/lib/site.ts`), JSON-LD, the manifest and the share image.
 
+For search engines: every inner page sets its own `generateMetadata` and renders a `Breadcrumb`, and a new route also needs a line in `sitemap.ts`. `JsonLd` gives the fest's dates without hours, because none are confirmed. The social accounts belong to the JECLAT `Organization` there, not to the college. The sitemap lists the gallery photos for Google Images, but not the committee's portraits.
+
 To add an editable field, change all of these together: the type in `types.ts`, the default in `src/data/`, the field in `src/sanity/schema/`, and both mappings, `to-content.ts` (reading) and `from-content.ts` (import).
 
 - In `to-content.ts`, a missing document falls back to the defaults, and so does must-have text. An emptied list stays empty on purpose.

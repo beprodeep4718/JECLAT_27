@@ -8,10 +8,13 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || defaults.siteUrl).r
 /** Titles and descriptions for search results and link previews */
 export function getSeo(fest: Fest) {
   const festName = `${fest.name} ${fest.year}`;
+  /** How students write it, e.g. "JECLAT 2K27" */
+  const shortName = `${fest.name} 2K${String(fest.year).slice(-2)}`;
   const themeName = `${fest.theme.title}: ${fest.theme.subtitle}`;
 
   return {
     name: festName,
+    shortName,
     /** <title>: ~55 characters so Google doesn't cut it */
     title: `${festName} – ${themeName} | ${fest.collegeShort} Jalpaiguri`,
     /** Shorter title for WhatsApp / Instagram / X cards */
@@ -19,10 +22,11 @@ export function getSeo(fest: Fest) {
     /** ~155 characters */
     description:
       fest.seoDescription ??
-      `${fest.tagline} at ${fest.college}. Band Blast, a fashion show, a treasure hunt and Social Night, ${fest.dateRange}.`,
+      `${festName} (${shortName}) is ${fest.tagline}, ${fest.dateRange} at ${fest.collegeShort}, Jalpaiguri. Band Blast, a treasure hunt and Social Night.`,
     keywords: [
       fest.name,
       festName,
+      shortName,
       `${fest.name} ${fest.collegeShort}`,
       `${fest.collegeShort} fest`,
       fest.college,
@@ -44,7 +48,7 @@ export function getOpenGraph(fest: Fest) {
   return {
     type: "website",
     url: "/",
-    siteName: seo.name,
+    siteName: fest.name,
     title: seo.socialTitle,
     description: seo.description,
     locale: "en_IN",

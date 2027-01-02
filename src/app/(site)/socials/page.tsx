@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Ticker } from "@/components/sections/Ticker";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Record } from "@/components/socials/Record";
 import { Socials } from "@/components/socials/Socials";
 import { PageHead } from "@/components/ui/PageHead";
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? `The ${names.length} artists and bands who have played Social Night at ${fest.name}, ${fest.collegeShort} Jalpaiguri, since ${socials.years.at(-1)?.year}, from ${names.at(-1)} to ${names[0]}.`
     : `The artists and bands who have played Social Night at ${fest.name}, ${fest.collegeShort} Jalpaiguri.`;
   return {
-    title: "Socials",
+    title: names.length ? `Social Night artists, ${socials.years.at(-1)?.year}–${socials.years[0].year}` : "Social Night artists",
     description,
     alternates: { canonical: "/socials" },
     openGraph: {
@@ -42,6 +43,7 @@ export default async function SocialsPage() {
   const [newest, oldest] = [years[0]?.year ?? fest.year, years.at(-1)?.year ?? fest.year];
   return (
     <SiteShell>
+      <Breadcrumb name="Socials" path="/socials" />
       <PageHead
         {...page}
         intro={fill(page.intro, { acts: names.length, since: oldest })}

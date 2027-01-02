@@ -76,7 +76,7 @@ export function Footer({ fest }: { fest: Fest }) {
         </p>
         <div className={`mono ${styles.fine}`}>
           <span>
-            © {fest.year} {fest.name} · {fest.college}
+            © {fest.name} {fest.year} (2K{String(fest.year).slice(-2)}) · {fest.college}
           </span>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { Members } from "@/components/committee/Members";
 import { Teams } from "@/components/committee/Teams";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Ticker } from "@/components/sections/Ticker";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { MaskIntro } from "@/components/ui/MaskIntro";
 import { PageHead } from "@/components/ui/PageHead";
 import { getContent } from "@/lib/content";
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = `The committee · ${seo.name}`;
   const description = `The student committee running ${seo.name} at ${fest.college}: chief coordinators, social secretaries and every team.`;
   return {
-    title: "Committee",
+    title: `Organising committee, ${fest.collegeShort}`,
     description,
     alternates: { canonical: "/committee" },
     openGraph: {
@@ -33,6 +34,7 @@ export default async function CommitteePage() {
   const { committee: c, fest } = await getContent();
   return (
     <SiteShell>
+      <Breadcrumb name="Committee" path="/committee" />
       <MaskIntro />
       <PageHead {...c.page} />
       <Ticker fest={fest} />
