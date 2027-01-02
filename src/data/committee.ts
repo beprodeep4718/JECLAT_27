@@ -3,7 +3,7 @@ import type { PageText, Post, SectionText } from "./types";
 export const committeePage: PageText = {
   eyebrow: "The committee",
   lines: ["Behind", "the mask"],
-  tag: "মুখোশের আড়ালে",
+  tag: "",
   intro: "These are the people putting JECLAT 2027 together.",
 };
 
@@ -134,6 +134,13 @@ export const teams: Post[] = [
     people: [
       { name: "Sampriti Ghoshal" },
       { name: "Debraj Das" },
+    ],
+  },
+  {
+    title: "Elementary",
+    people: [
+      { name: "Khandakar Parvez Ahamed" },
+      { name: "Adrija Roy" },
     ],
   },
 ];

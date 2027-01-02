@@ -18,6 +18,9 @@ const inRows = (teams: Post[]) =>
     return all;
   }, []);
 
+/** A team with a row to itself has its title beside the cards, unless it's so small or so big that it reads better above them. */
+const isSolo = (row: Post[]) => row.length === 1 && row[0].people.length > 2 && row[0].people.length < COLS - 1;
+
 /** The rest of the committee, one group of cards per post. */
 export function Teams({ text, teams }: { text: SectionText; teams: Post[] }) {
   return (
@@ -26,7 +29,7 @@ export function Teams({ text, teams }: { text: SectionText; teams: Post[] }) {
         <SectionHead {...text} sub={fill(text.sub, { posts: teams.length })} />
         <div className={styles.rows}>
           {inRows(teams).map((row) => (
-            <div key={row[0].title} className={styles.row} data-solo={row.length === 1 && row[0].people.length < COLS - 1}>
+            <div key={row[0].title} className={styles.row} data-solo={isSolo(row)}>
               {row.map((t) => (
                 <section key={t.title} className={styles.team} style={{ "--n": Math.min(COLS, t.people.length) } as CSSProperties}>
                   <h3>{t.title}</h3>
