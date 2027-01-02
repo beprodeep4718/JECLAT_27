@@ -28,6 +28,7 @@ export const rewind: SiteContent["rewind"] = {
       note: "20K+\u00a0people · 20+\u00a0events · 150K+\u00a0Instagram\u00a0reach",
     },
     contact: "contact@jeclat.in",
+    brochure: "/jeclat-2027-sponsorship-brochure.pdf",
     // the levels and the figures above are from the committee's 2027 sponsorship brochure
     spots: ["Title sponsor", "Co-title sponsor", "Associate sponsor", "T-shirt sponsor", "Gate sponsor", "Stage partner", "Sound partner", "Event sponsor"],
   },
