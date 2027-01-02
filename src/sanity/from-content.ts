@@ -80,7 +80,7 @@ export function fromContent(c: SiteContent, upload: Upload): Build[] {
       film: { ...c.rewind.film, poster: await image(c.rewind.film.poster) },
       frames: await list(c.rewind.frames, "captionedPhoto", captioned),
       strip: await list(c.rewind.strip, "captionedPhoto", captioned),
-      invite: { text: heading(c.rewind.invite.text), contact: c.rewind.invite.contact, spots: await list(c.rewind.invite.spots, "sponsorSpot", (s) => s) },
+      invite: { text: heading(c.rewind.invite.text), contact: c.rewind.invite.contact, spots: c.rewind.invite.spots },
       partners: await list(c.rewind.partners, "partner", async (p) => ({ ...p, logo: await image(p.logo) })),
       pastSponsors: await list(c.rewind.pastSponsors, "pastSponsor", async (p) => ({ ...p, logo: await image(p.logo) })),
     })),

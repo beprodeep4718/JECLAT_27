@@ -106,9 +106,6 @@ export type Faq = { question: string; answer: string };
 /** `tier` is the spot they took, named as on the flyer, e.g. "Title sponsor" */
 export type Partner = { tier: string; name?: string; logo?: string; href?: string };
 
-/** A tab on the sponsor flyer. `price` shows as typed, e.g. "₹5,00,000" or "from ₹25,000" */
-export type SponsorSpot = { title: string; price?: string };
-
 export type PastSponsor = { name: string; logo: string };
 
 export type ReachItem = { label: string; value: string };
@@ -214,7 +211,7 @@ export type SiteContent = {
     frames: Photo[];
     strip: Photo[];
     /** The flyer asking for sponsors. `contact` is an email, phone number or link; without one it uses the fest's Instagram */
-    invite: { text: SectionText; contact?: string; /** PDF, as a path in /public or a link. No brochure, no button */ brochure?: string; spots: SponsorSpot[] };
+    invite: { text: SectionText; contact?: string; /** PDF, as a path in /public or a link. No brochure, no button */ brochure?: string; spots: string[] };
     /** This year's sponsors. One without a name or logo isn't shown */
     partners: Partner[];
     pastSponsors: PastSponsor[];

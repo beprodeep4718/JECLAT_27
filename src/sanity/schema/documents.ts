@@ -316,24 +316,7 @@ export const rewind = defineType({
         defineField({ name: "contact", title: "Where sponsors should write", description: "An email, a phone number or a link. While it's empty, the button opens the fest's Instagram.", type: "string" }),
         sectionHeading("The note is the small line under the intro."),
         defineField({ name: "brochure", title: "Brochure", description: "PDF. It gets a \"View brochure\" button. Anyone can open it, so check it first for phone numbers you don't want public.", type: "file", options: { accept: "application/pdf" } }),
-        defineField({
-          name: "spots",
-          title: "Spots to sponsor",
-          description: "The tear-off tabs. While this is empty, the site shows the 2027 list saved in its code; anything added here replaces that whole list.",
-          type: "array",
-          of: [
-            defineArrayMember({
-              type: "object",
-              name: "sponsorSpot",
-              title: "Spot",
-              fields: [
-                defineField({ name: "title", title: "Name", description: "e.g. Title sponsor", type: "string", validation: (rule) => rule.required() }),
-                defineField({ name: "price", title: "Price", description: "Shown as you type it, e.g. ₹5,00,000 or from ₹25,000.", type: "string" }),
-              ],
-              preview: { select: { title: "title", subtitle: "price" } },
-            }),
-          ],
-        }),
+        stringList("spots", "Spots to sponsor", "The tear-off tabs, e.g. Title sponsor. While this is empty, the site shows the 2027 list saved in its code; anything added here replaces that whole list."),
       ],
     }),
     defineField({

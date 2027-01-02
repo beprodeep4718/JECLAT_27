@@ -28,17 +28,8 @@ export const rewind: SiteContent["rewind"] = {
       note: "20K+\u00a0people · 20+\u00a0events · 150K+\u00a0Instagram\u00a0reach",
     },
     contact: "contact@jeclat.in",
-    // levels, prices and the figures above are from the committee's 2027 sponsorship brochure
-    spots: [
-      { title: "Title sponsor", price: "₹5,00,000" },
-      { title: "Co-title sponsor", price: "₹3,00,000" },
-      { title: "Associate sponsor", price: "₹2,00,000" },
-      { title: "T-shirt sponsor", price: "₹2,00,000" },
-      { title: "Gate sponsor", price: "from ₹25,000" },
-      { title: "Stage partner", price: "₹75,000" },
-      { title: "Sound partner", price: "₹50,000" },
-      { title: "Event sponsor", price: "₹25,000" },
-    ],
+    // the levels and the figures above are from the committee's 2027 sponsorship brochure
+    spots: ["Title sponsor", "Co-title sponsor", "Associate sponsor", "T-shirt sponsor", "Gate sponsor", "Stage partner", "Sound partner", "Event sponsor"],
   },
   partners,
   pastSponsors,

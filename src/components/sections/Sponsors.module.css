@@ -103,7 +103,7 @@
   transition: background-color 0.2s;
 }
 .tab b { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 0.95; text-transform: uppercase; }
-.tab span { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 700; color: var(--blood-deep); white-space: nowrap; }
+.tab span { font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blood-deep); }
 a.tab:hover,
 a.tab:focus-visible { background: var(--paper); animation: none; transform: perspective(520px) rotateX(-10deg) rotate(4deg); }
 @keyframes flutter {
@@ -112,11 +112,10 @@ a.tab:focus-visible { background: var(--paper); animation: none; transform: pers
 }
 
 /* rows of four; only the bottom one hangs loose */
-@media (max-width: 1240px) {
+@media (max-width: 960px) {
   .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tab { height: 98px; padding: 12px 6px 10px clamp(7px, 1.8vw, 14px); }
+  .tab { height: clamp(88px, 15vw, 108px); padding: 12px 6px 10px clamp(7px, 1.8vw, 14px); }
   .tab b { font-size: clamp(0.95rem, 4.2vw, 1.6rem); }
-  .tab span { font-size: clamp(0.64rem, 2.75vw, 0.85rem); line-height: 1.15; white-space: normal; }
   .tabs li:nth-last-child(n + 5) .tab { animation: none; }
 }
 @media (max-width: 350px) {

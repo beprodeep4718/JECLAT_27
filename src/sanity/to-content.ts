@@ -36,7 +36,7 @@ type RawDocs = {
     film: Maybe<{ href: string; caption: string; poster: SanityImage }>;
     frames: RawPhoto[];
     strip: RawPhoto[];
-    invite: Maybe<{ text: Maybe<SectionText>; contact: string; brochure: SanityFile; spots: Keyed<{ title: string; price: string }>[] }>;
+    invite: Maybe<{ text: Maybe<SectionText>; contact: string; brochure: SanityFile; spots: string[] }>;
     partners: Keyed<{ tier: string; name: string; logo: SanityImage; href: string }>[];
     pastSponsors: Keyed<{ name: string; logo: SanityImage }>[];
   }>;
@@ -230,7 +230,7 @@ export function toContent({ docs, years }: RawContent): SiteContent {
             contact: rewind.invite?.contact || undefined,
             // both added after the first import, like pastSponsors
             brochure: fileUrl(rewind.invite?.brochure ?? undefined) ?? d.rewind.invite.brochure,
-            spots: rewind.invite?.spots?.map((s) => ({ title: s.title ?? "", price: s.price || undefined })) ?? d.rewind.invite.spots,
+            spots: rewind.invite?.spots ?? d.rewind.invite.spots,
           },
           partners: (rewind.partners ?? []).map((p) => ({
             tier: p.tier ?? "",

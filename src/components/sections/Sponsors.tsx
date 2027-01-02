@@ -24,13 +24,13 @@ function Mark({ partner: p }: { partner: Partner }) {
 }
 
 /**
- * This year's sponsors, then a flyer asking for more, with a tear-off tab and price for every spot. Once a sponsor's
+ * This year's sponsors, then a flyer asking for more, with a tear-off tab for every spot. Once a sponsor's
  * `tier` names a spot, its tab comes off, and with none left the flyer goes.
  */
 export function Sponsors({ invite, partners, instagram }: { invite: SiteContent["rewind"]["invite"]; partners: Partner[]; instagram?: string }) {
   const signed = partners.filter((p) => p.name || p.logo);
   const taken = new Set(signed.map((p) => p.tier.trim().toLowerCase()));
-  const open = invite.spots.filter((s) => !taken.has(s.title.trim().toLowerCase()));
+  const open = invite.spots.filter((s) => !taken.has(s.trim().toLowerCase()));
   const contact: ContactLink | undefined = contactLink(invite.contact) ?? (instagram ? { href: instagram, label: "Message us on Instagram", external: true } : undefined);
   const newTab = contact?.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const { text } = invite;
@@ -83,10 +83,10 @@ export function Sponsors({ invite, partners, instagram }: { invite: SiteContent[
             {open.map((s, i) => {
               const tab = (
                 <>
-                  <b>{s.title}</b> <span>{s.price ?? "Ask us"}</span>
+                  <b>{s}</b> <span>Open</span>
                 </>
               );
-              const subject = contact?.href.startsWith("mailto:") ? `?subject=${encodeURIComponent(`${text.title}: ${s.title}`)}` : "";
+              const subject = contact?.href.startsWith("mailto:") ? `?subject=${encodeURIComponent(`${text.title}: ${s}`)}` : "";
               return (
                 <li key={i} style={{ "--i": i } as CSSProperties}>
                   {contact ? (
