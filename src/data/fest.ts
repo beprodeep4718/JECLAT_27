@@ -2,7 +2,7 @@ import { onDateEvents, preEvents } from "./events";
 import type { Fest } from "./types";
 
 /**
- * While true, the site says "Demo" in the FAQ and the footer, and announced artists stay out of the
+ * While true, the site says "Demo" in the FAQ, and announced artists stay out of the
  * search-engine data. Flip to false once the official data is in.
  */
 export const IS_DEMO = true;
@@ -66,5 +66,5 @@ export const fest: Fest = {
     { year: 2023, href: "https://jeclat2k23.vercel.app/" },
   ],
 
-  contacts: ["Contacts to be added", "Sponsorship enquiries to be added"],
+  contacts: ["contact@jeclat.in"],
 };

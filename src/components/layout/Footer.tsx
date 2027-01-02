@@ -2,11 +2,12 @@ import Image from "next/image";
 import logo from "@/assets/jeclat-mask.webp";
 import type { Fest } from "@/data/types";
 import { SiteIcon } from "@/components/ui/SiteIcon";
+import { contactLink } from "@/lib/contact";
 import { NAV_LINKS } from "./nav-links";
 import { SiteLink } from "./SiteLink";
 import styles from "./Footer.module.css";
 
-export function Footer({ fest, isDemo }: { fest: Fest; isDemo: boolean }) {
+export function Footer({ fest }: { fest: Fest }) {
   return (
     <footer className={`band band-blood ${styles.footer}`}>
       <div className="wrap">
@@ -62,9 +63,10 @@ export function Footer({ fest, isDemo }: { fest: Fest; isDemo: boolean }) {
           <div>
             <h4>Fest desk</h4>
             <ul>
-              {fest.contacts.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
+              {fest.contacts.map((c) => {
+                const link = contactLink(c);
+                return <li key={c}>{link ? <a href={link.href}>{c}</a> : c}</li>;
+              })}
             </ul>
           </div>
         </div>
@@ -76,7 +78,6 @@ export function Footer({ fest, isDemo }: { fest: Fest; isDemo: boolean }) {
           <span>
             © {fest.year} {fest.name} · {fest.college}
           </span>
-          {isDemo && <span>Demo content</span>}
         </div>
       </div>
     </footer>

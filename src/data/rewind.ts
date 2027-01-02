@@ -26,6 +26,7 @@ export const rewind: SiteContent["rewind"] = {
       title: "Sponsor JECLAT ’27",
       sub: "We're looking for sponsors for this year's fest, 12–18 April. If you'd like your brand to be part of it, message us and tell us which spot you want.",
     },
+    contact: "contact@jeclat.in",
   },
   partners,
   pastSponsors,

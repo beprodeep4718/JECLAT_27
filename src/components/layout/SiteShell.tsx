@@ -6,12 +6,12 @@ import { Nav } from "./Nav";
 
 /** Nav, page, footer. ScrollEffects stays last: it refreshes ScrollTrigger once every section exists. */
 export async function SiteShell({ children }: { children: ReactNode }) {
-  const { fest, isDemo } = await getContent();
+  const { fest } = await getContent();
   return (
     <>
       <Nav fest={{ name: fest.name, year: fest.year, shortYear: fest.shortYear }} />
       <main>{children}</main>
-      <Footer fest={fest} isDemo={isDemo} />
+      <Footer fest={fest} />
       <ScrollEffects />
     </>
   );

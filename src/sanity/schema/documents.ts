@@ -44,7 +44,7 @@ export const fest = defineType({
     defineField({
       name: "isDemo",
       title: "Some content is still a placeholder",
-      description: "While this is on, the FAQ and footer say Demo, and artist names stay out of Google. Turn it off when everything is real.",
+      description: "While this is on, the FAQ says Demo, and artist names stay out of Google. Turn it off when everything is real.",
       type: "boolean",
       group: "basics",
     }),
