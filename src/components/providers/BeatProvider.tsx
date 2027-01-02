@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { SONG } from "@/data/pads";
+import { SONG, SONG_VOLUME } from "@/data/pads";
 import { BeatEngine, type PadId } from "@/lib/beat-engine";
 import { gsap } from "@/lib/gsap";
 
@@ -43,14 +43,14 @@ export function BeatProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggle = useCallback(() => {
-    engineRef.current ??= new BeatEngine(SONG);
+    engineRef.current ??= new BeatEngine(SONG, SONG_VOLUME);
     const on = engineRef.current.toggle();
     setIsOn(on);
     return on;
   }, []);
 
   const strike = useCallback((pad: PadId) => {
-    engineRef.current ??= new BeatEngine(SONG);
+    engineRef.current ??= new BeatEngine(SONG, SONG_VOLUME);
     hitRef.current = Math.max(hitRef.current, engineRef.current.strike(pad));
   }, []);
 

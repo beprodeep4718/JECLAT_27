@@ -2,7 +2,10 @@ import type { PadId } from "@/lib/beat-engine";
 import type { SectionText } from "./types";
 
 /** What "Drop the beat" plays, on a loop. A file in public/, or null for the built-in boom-bap loop. */
-export const SONG: string | null = "/audio/fest-song.m4a";
+export const SONG: string | null = "/audio/warzone.m4a";
+
+/** How loud SONG plays (0..1). Mastered tracks are hot: turn this down until the pads are still heard over it. */
+export const SONG_VOLUME = 0.34;
 
 /** {hits} turns into HITS_TO_BREAK */
 export const padsText: SectionText = {

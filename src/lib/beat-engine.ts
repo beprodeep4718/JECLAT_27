@@ -44,7 +44,7 @@ export class BeatEngine {
   private pause: ReturnType<typeof setTimeout> | undefined;
   on = false;
 
-  constructor(private song: string | null = null) {}
+  constructor(private song: string | null = null, private volume = 0.8) {}
 
   start() {
     const ctx = this.wake();
@@ -74,7 +74,7 @@ export class BeatEngine {
     clearTimeout(this.pause);
     this.bassAvg = this.bassPeak = 0;
     this.songGain.gain.cancelScheduledValues(ctx.currentTime);
-    this.songGain.gain.setValueAtTime(0.8, ctx.currentTime);
+    this.songGain.gain.setValueAtTime(this.volume, ctx.currentTime);
     this.audio.currentTime = 0;
     this.audio.play().catch((error: DOMException) => {
       if (error.name === "AbortError") return; // stopped again before it began
