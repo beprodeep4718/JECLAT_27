@@ -328,8 +328,8 @@ export const rewind = defineType({
     }),
     defineField({
       name: "pastSponsors",
-      title: "Past sponsors",
-      description: "Logos of sponsors from earlier years. While this is empty, the site shows the list saved in its code; anything added here replaces that whole list.",
+      title: "Legacy (past sponsors)",
+      description: "Logos of sponsors from earlier years, in the two sliding rows. While this is empty, the site shows the list saved in its code; anything added here replaces that whole list.",
       type: "array",
       of: [
         defineArrayMember({

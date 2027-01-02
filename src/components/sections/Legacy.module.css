@@ -1,0 +1,46 @@
+.legacy { margin-top: clamp(64px, 8vw, 112px); }
+.title {
+  margin-top: 14px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+/* edge to edge, outside .wrap */
+.stage {
+  display: grid;
+  gap: clamp(10px, 1.2vw, 18px);
+  margin-top: clamp(20px, 3vw, 40px);
+  padding-block: 10px;
+  overflow-x: clip;
+}
+.track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+/* white, because most of the logos have dark lettering */
+.track li {
+  flex: none;
+  width: clamp(124px, 14vw, 260px);
+  margin-right: clamp(8px, 1vw, 16px);
+  padding: clamp(12px, 1.5vw, 24px);
+  background: #fff;
+  transition: box-shadow 0.25s var(--ease-out);
+}
+.track li:hover { box-shadow: 6px 6px 0 var(--haldi); }
+.track span { position: relative; display: block; aspect-ratio: 2 / 1; }
+.track img { object-fit: contain; }
+
+/* nothing slides: every logo once, wrapped like a wall */
+@media (prefers-reduced-motion: reduce) {
+  .stage { padding-inline: var(--gutter); }
+  .track { flex-wrap: wrap; justify-content: center; width: auto; gap: clamp(8px, 1vw, 16px); }
+  .track li { margin-right: 0; }
+  .track li[aria-hidden] { display: none; }
+}

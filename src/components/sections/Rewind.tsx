@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SiteLink } from "@/components/layout/SiteLink";
 import { SectionHead } from "@/components/ui/SectionHead";
 import type { Partner, Photo, SiteContent } from "@/data/types";
+import { Legacy } from "./Legacy";
 import styles from "./Rewind.module.css";
 
 function Frame({ photo, sizes }: { photo: Photo; sizes: string }) {
@@ -89,22 +90,8 @@ export function Rewind({ text, film, frames, strip, partners, pastSponsors, phot
             </ul>
           </div>
         )}
-
-        {pastSponsors.length > 0 && (
-          <div className={styles.past}>
-            <p className="eyebrow">Sponsors from past years</p>
-            <ul className={styles.pastGrid}>
-              {pastSponsors.map((p) => (
-                <li key={p.logo}>
-                  <span>
-                    <Image src={p.logo} alt={p.name} fill sizes="160px" unoptimized />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
+      {pastSponsors.length > 0 && <Legacy sponsors={pastSponsors} />}
     </section>
   );
 }
