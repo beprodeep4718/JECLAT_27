@@ -65,7 +65,7 @@ Use `SiteLink` with `/#section` or `/page` hrefs for anything in the nav or foot
 
 ### Hero mask
 
-`Hero` paints a static `<Image>` first. `MaskCanvas` (client-only dynamic import, keeping Three.js in its own chunk) then draws over it on a full-viewport canvas portalled to `<body>`, tracking the hero's slot element; scroll position drives the shatter from 0 to 1. The shader and geometry are in `src/lib/mask-scene.ts`. The static image remains the fallback when WebGL is unavailable or reduced motion is on. Elsewhere, `ShardMask` is the CSS version: eight clipped pieces driven by `--crack` and `--fall`, or by GSAP through `data-shard`. `MaskIntro`, on `/committee`, is a mask that fills the screen and swings open as the page loads; it is CSS only, so it can't leave the page covered.
+`Hero` paints a static `<Image>` first. `MaskCanvas` (client-only dynamic import, keeping Three.js in its own chunk) then draws over it on a full-viewport canvas portalled to `<body>`, tracking the hero's slot element; scroll position drives the shatter from 0 to 1. The shader and geometry are in `src/lib/mask-scene.ts`. The static image remains the fallback when WebGL is unavailable or reduced motion is on. Elsewhere, `ShardMask` is the CSS version: eight clipped pieces driven by `--crack` and `--fall`, or by GSAP through `data-shard`. `MaskIntro`, on `/committee`, is a street poster of the mask that covers the screen and is torn off in strips as the page loads; it is CSS only, so it can't leave the page covered. Its artwork (`src/assets/mask-poster-*.webp`) has "Moshpit" and "The Final Verse" printed in it.
 
 ### Reduced motion
 

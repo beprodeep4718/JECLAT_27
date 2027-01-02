@@ -1,94 +1,140 @@
 /* over the nav (60) and the notch band (70) */
 .intro {
-  --run: 2.1s;
+  --poster: var(--tall);
+  --shape: 0.5556; /* the artwork's width / height */
   position: fixed;
   inset: 0;
   z-index: 80;
   overflow: hidden;
   pointer-events: none;
-  animation: leave var(--run) step-end forwards;
+  animation: leave 2.5s step-end forwards;
 }
-.dark,
-.light,
-.door { position: absolute; inset: 0; }
-.dark { background: var(--night); animation: dark var(--run) linear forwards; }
 
-/* shines through the crack, growing out from the middle */
-.light {
+/* pasted on slightly crooked, so it's bigger than the screen on every side */
+.sheet {
+  --w: calc(100vw + 16vmax);
+  --h: calc(100vh + 16vmax);
+  --pad: 12vmin; /* PAD in the component */
+  --art: max(var(--w), calc(var(--h) * var(--shape)));
+  position: absolute;
+  top: 50%;
   left: 50%;
-  width: 70vmin;
-  margin-left: -35vmin;
-  background: linear-gradient(90deg, transparent, var(--haldi) 42%, #fff6d8 50%, var(--haldi) 58%, transparent);
-  animation: light var(--run) ease-out forwards;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: rotate(-4deg);
+  animation: slap 0.26s step-end;
+}
+@supports (height: 100lvh) {
+  .sheet { --h: calc(100lvh + 16vmax); }
 }
 
-/* both doors are the whole screen with the whole mask on it, cut along the same crack */
-.door {
-  --a: calc(50% + 3vmin);
-  --b: calc(50% - 4vmin);
-  --c: calc(50% + 5vmin);
-  --d: calc(50% - 2vmin);
-  --e: calc(50% + 4vmin);
-  --f: calc(50% - 3vmin);
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--blood) 62%, transparent) 0, transparent 62vmin),
-    radial-gradient(var(--blood-deep) 1.3px, transparent 1.9px) 50% 50% / 10px 10px,
-    var(--night);
-  will-change: transform;
+/*
+  Peeling a strip, all with transforms. The fold line travels down the sheet: .strip is a window that starts at the
+  fold, .front slides back inside it so the print stands still, and .back is the peeled half mirrored over the fold.
+  --s is the whole trip, and every keyframe below is a share of it, so the five have to keep the same stops.
+*/
+.strip {
+  --left: calc(var(--w) * var(--from) - var(--pad));
+  --s: calc(var(--h) * var(--dir));
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: calc(var(--w) * (var(--to) - var(--from)) + var(--pad) * 2);
+  height: 100%;
+  overflow: hidden;
+  animation: window var(--lasts) var(--at) both;
 }
-.left {
-  clip-path: polygon(0 0, var(--a) 0, var(--b) 22%, var(--c) 38%, var(--d) 52%, var(--e) 67%, var(--f) 82%, var(--a) 100%, 0 100%);
-  transform-origin: 0 100%;
-  animation: open-left var(--run) forwards;
-}
-.right {
-  clip-path: polygon(100% 0, var(--a) 0, var(--b) 22%, var(--c) 38%, var(--d) 52%, var(--e) 67%, var(--f) 82%, var(--a) 100%, 100% 100%);
-  transform-origin: 100% 100%;
-  animation: open-right var(--run) forwards;
-}
-.door img { width: min(80vmin, 832px); height: auto; animation: face var(--run) ease-out forwards; }
+.front,
+.back,
+.print { position: absolute; inset: 0; }
+.front,
+.back { clip-path: var(--white); background-color: #eadfd0; }
+.front { animation: stay var(--lasts) var(--at) both; }
+.back { animation: peel var(--lasts) var(--at) both; }
 
-/* 0-24% the mask lands, 24-50% it cracks in two knocks, 50-100% the doors swing */
-@keyframes face {
-  0% { transform: scale(0.9); }
-  22% { transform: scale(1); }
-  25% { transform: translate(0.7vmin, -0.5vmin) scale(1.015); }
-  28% { transform: translate(-0.6vmin, 0.4vmin) scale(1.01); }
-  32%, 38% { transform: none; }
-  40% { transform: translate(-0.8vmin, 0.5vmin) scale(1.02); }
-  43% { transform: translate(0.5vmin, -0.3vmin) scale(1.01); }
-  47%, 100% { transform: none; }
+.print { clip-path: var(--print); background-color: var(--haldi); }
+.print,
+.back {
+  background-image: var(--poster);
+  background-size: var(--art) auto;
+  background-position: calc((var(--w) - var(--art)) / 2 - var(--left)) 50%;
 }
-@keyframes open-left {
-  0%, 24% { transform: none; }
-  26%, 38% { transform: translateX(-0.35vmin); }
-  41% { transform: translateX(-1.3vmin) rotate(-0.25deg); }
-  50% { transform: translateX(-1.1vmin) rotate(-0.2deg); animation-timing-function: cubic-bezier(0.72, 0, 0.18, 1); }
-  100% { transform: translateX(-62vw) rotate(-11deg); }
+/* the ink shows through the paper a little */
+.back::before { content: ""; position: absolute; inset: 0; background: rgb(236 226 211 / 0.84); }
+
+.fold,
+.shadow { position: absolute; left: 0; right: 0; }
+.fold {
+  bottom: 100%;
+  height: 26vmin;
+  background: linear-gradient(0deg, rgb(70 38 30 / 0.5), rgb(92 58 44 / 0.2) 16%, rgb(255 250 240 / 0.55) 32%, rgb(92 58 44 / 0.1) 60%, transparent);
+  animation: fold var(--lasts) var(--at) both;
 }
-@keyframes open-right {
-  0%, 24% { transform: none; }
-  26%, 38% { transform: translateX(0.35vmin); }
-  41% { transform: translateX(1.3vmin) rotate(0.25deg); }
-  50% { transform: translateX(1.1vmin) rotate(0.2deg); animation-timing-function: cubic-bezier(0.72, 0, 0.18, 1); }
-  100% { transform: translateX(62vw) rotate(11deg); }
+/* starts under the ragged end, so no light gets between the two */
+.shadow {
+  top: -4vmin;
+  height: 18vmin;
+  background: linear-gradient(180deg, rgb(27 10 15 / 0.5), transparent);
+  animation: shadow var(--lasts) var(--at) both;
 }
-@keyframes light {
-  0%, 24% { transform: scaleY(0); opacity: 1; }
-  30%, 38% { transform: scaleY(0.45); opacity: 1; }
-  44%, 54% { transform: scaleY(1); opacity: 1; }
-  76%, 100% { transform: scaleY(1); opacity: 0; }
+.up .fold { top: 100%; bottom: auto; background: linear-gradient(180deg, rgb(70 38 30 / 0.5), rgb(92 58 44 / 0.2) 16%, rgb(255 250 240 / 0.55) 32%, rgb(92 58 44 / 0.1) 60%, transparent); }
+.up .shadow { top: auto; bottom: -4vmin; background: linear-gradient(0deg, rgb(27 10 15 / 0.5), transparent); }
+
+/* a corner gets picked at, it rips, it catches, it goes */
+@keyframes window {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  14% { transform: translateY(calc(var(--s) * 0.11)); animation-timing-function: linear; }
+  28% { transform: translateY(calc(var(--s) * 0.12)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  54% { transform: translateY(calc(var(--s) * 0.38)); animation-timing-function: linear; }
+  60% { transform: translateY(calc(var(--s) * 0.39)); animation-timing-function: cubic-bezier(0.55, 0, 0.5, 1); }
+  100% { transform: translateY(var(--s)); }
 }
-@keyframes dark {
-  0%, 54% { opacity: 1; }
-  70%, 100% { opacity: 0; }
+@keyframes stay {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  14% { transform: translateY(calc(var(--s) * -0.11)); animation-timing-function: linear; }
+  28% { transform: translateY(calc(var(--s) * -0.12)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  54% { transform: translateY(calc(var(--s) * -0.38)); animation-timing-function: linear; }
+  60% { transform: translateY(calc(var(--s) * -0.39)); animation-timing-function: cubic-bezier(0.55, 0, 0.5, 1); }
+  100% { transform: translateY(calc(var(--s) * -1)); }
+}
+@keyframes peel {
+  0% { transform: translateY(calc(var(--s) * -1)) scaleY(-1); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  14% { transform: translateY(calc(var(--s) * -0.89)) scaleY(-1); animation-timing-function: linear; }
+  28% { transform: translateY(calc(var(--s) * -0.88)) scaleY(-1); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  54% { transform: translateY(calc(var(--s) * -0.62)) scaleY(-1); animation-timing-function: linear; }
+  60% { transform: translateY(calc(var(--s) * -0.61)) scaleY(-1); animation-timing-function: cubic-bezier(0.55, 0, 0.5, 1); }
+  100% { transform: translateY(0) scaleY(-1); }
+}
+@keyframes fold {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  14% { transform: translateY(calc(var(--s) * 0.11)); animation-timing-function: linear; }
+  28% { transform: translateY(calc(var(--s) * 0.12)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  54% { transform: translateY(calc(var(--s) * 0.38)); animation-timing-function: linear; }
+  60% { transform: translateY(calc(var(--s) * 0.39)); animation-timing-function: cubic-bezier(0.55, 0, 0.5, 1); }
+  100% { transform: translateY(var(--s)); }
+}
+@keyframes shadow {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  14% { transform: translateY(calc(var(--s) * 0.22)); animation-timing-function: linear; }
+  28% { transform: translateY(calc(var(--s) * 0.24)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  54% { transform: translateY(calc(var(--s) * 0.76)); animation-timing-function: linear; }
+  60% { transform: translateY(calc(var(--s) * 0.78)); animation-timing-function: cubic-bezier(0.55, 0, 0.5, 1); }
+  100% { transform: translateY(calc(var(--s) * 2)); }
+}
+/* three hard frames, like a hand smoothing it onto the wall */
+@keyframes slap {
+  0% { transform: rotate(-1deg) scale(1.07); }
+  34% { transform: rotate(-5.5deg) scale(1.03); }
+  67% { transform: rotate(-3.2deg) scale(1.01); }
 }
 @keyframes leave {
   to { visibility: hidden; }
 }
 
+@media (min-aspect-ratio: 4/5) {
+  .intro { --poster: var(--wide); --shape: 1.6; }
+}
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }
 }
