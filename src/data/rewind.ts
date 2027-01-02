@@ -20,6 +20,13 @@ export const rewind: SiteContent["rewind"] = {
     { src: "/photos/2026/duet.jpg", caption: "Day 6 · On the mic", alt: "Two singers silhouetted against orange stage lights" },
     { src: "/photos/2026/cast.jpg", caption: "Day 1 · The cast", alt: "The full cast of the day one show posing together in costume" },
   ],
+  invite: {
+    text: {
+      eyebrow: "Partners",
+      title: "Sponsor JECLAT ’27",
+      sub: "We're looking for sponsors for this year's fest, 12–18 April. If you'd like your brand to be part of it, message us and tell us which spot you want.",
+    },
+  },
   partners,
   pastSponsors,
 };

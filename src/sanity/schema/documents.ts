@@ -308,8 +308,19 @@ export const rewind = defineType({
     defineField({ name: "frames", title: "Two photos beside it", type: "array", of: [defineArrayMember({ type: "captionedPhoto" })], options: { layout: "grid" }, validation: (rule) => rule.max(2) }),
     defineField({ name: "strip", title: "Four photos below it", type: "array", of: [defineArrayMember({ type: "captionedPhoto" })], options: { layout: "grid" }, validation: (rule) => rule.max(4) }),
     defineField({
+      name: "invite",
+      title: "Sponsor invitation",
+      description: "The yellow flyer asking for sponsors. It shows while any partner below is an open slot.",
+      type: "object",
+      fields: [
+        defineField({ name: "contact", title: "Where sponsors should write", description: "An email, a phone number or a link. While it's empty, the button opens the fest's Instagram.", type: "string" }),
+        sectionHeading(),
+      ],
+    }),
+    defineField({
       name: "partners",
       title: "Partners",
+      description: "This year's sponsors. One without a name or logo is an open slot, shown as a tab on the flyer.",
       type: "array",
       of: [
         defineArrayMember({

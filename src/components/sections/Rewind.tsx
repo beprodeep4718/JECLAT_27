@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { SiteLink } from "@/components/layout/SiteLink";
 import { SectionHead } from "@/components/ui/SectionHead";
-import type { Partner, Photo, SiteContent } from "@/data/types";
+import type { Photo, SiteContent } from "@/data/types";
 import { Legacy } from "./Legacy";
+import { Sponsors } from "./Sponsors";
 import styles from "./Rewind.module.css";
 
 function Frame({ photo, sizes }: { photo: Photo; sizes: string }) {
@@ -14,25 +15,7 @@ function Frame({ photo, sizes }: { photo: Photo; sizes: string }) {
   );
 }
 
-function PartnerMark({ partner: p }: { partner: Partner }) {
-  const mark = p.logo ? (
-    <span className={styles.logo}>
-      {/* as uploaded: the optimizer doesn't take SVG logos */}
-      <Image src={p.logo} alt={p.name ?? p.tier} fill sizes="200px" unoptimized />
-    </span>
-  ) : (
-    <b>{p.name ?? "Your logo"}</b>
-  );
-  return p.href ? (
-    <a href={p.href} target="_blank" rel="noopener noreferrer">
-      {mark}
-    </a>
-  ) : (
-    mark
-  );
-}
-
-export function Rewind({ text, film, frames, strip, partners, pastSponsors, photoCount }: SiteContent["rewind"] & { photoCount: number }) {
+export function Rewind({ text, film, frames, strip, invite, partners, pastSponsors, photoCount, instagram }: SiteContent["rewind"] & { photoCount: number; instagram?: string }) {
   const sizes = "(max-width: 860px) 100vw, 66vw";
   const word = (
     <span className={styles.filmWord} aria-hidden="true">
@@ -77,19 +60,7 @@ export function Rewind({ text, film, frames, strip, partners, pastSponsors, phot
           </SiteLink>
         </p>
 
-        {partners.length > 0 && (
-          <div className={styles.partners}>
-            <p className="eyebrow">Partners</p>
-            <ul className={styles.partnerGrid}>
-              {partners.map((p, i) => (
-                <li key={i}>
-                  <span>{p.tier}</span>
-                  <PartnerMark partner={p} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <Sponsors invite={invite} partners={partners} instagram={instagram} />
       </div>
       {pastSponsors.length > 0 && <Legacy sponsors={pastSponsors} />}
     </section>

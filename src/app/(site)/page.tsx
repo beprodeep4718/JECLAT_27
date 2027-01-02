@@ -22,7 +22,7 @@ export default async function Home() {
       <Verses {...c.schedule} />
       <Events {...c.events} dateRange={c.fest.dateRange} />
       <BeatPad {...c.beatPad} quote={c.fest.theme.quote} />
-      <Rewind {...c.rewind} photoCount={countPhotos(...c.gallery.years)} />
+      <Rewind {...c.rewind} photoCount={countPhotos(...c.gallery.years)} instagram={c.fest.socials.find((s) => s.label === "Instagram")?.href} />
       <Visit {...c.visit} address={c.fest.address} isDemo={c.isDemo} />
     </SiteShell>
   );

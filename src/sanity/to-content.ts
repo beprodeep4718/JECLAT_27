@@ -36,6 +36,7 @@ type RawDocs = {
     film: Maybe<{ href: string; caption: string; poster: SanityImage }>;
     frames: RawPhoto[];
     strip: RawPhoto[];
+    invite: Maybe<{ text: Maybe<SectionText>; contact: string }>;
     partners: Keyed<{ tier: string; name: string; logo: SanityImage; href: string }>[];
     pastSponsors: Keyed<{ name: string; logo: SanityImage }>[];
   }>;
@@ -224,6 +225,7 @@ export function toContent({ docs, years }: RawContent): SiteContent {
           },
           frames: photos(rewind.frames),
           strip: photos(rewind.strip),
+          invite: { text: text(rewind.invite?.text, d.rewind.invite.text), contact: rewind.invite?.contact || undefined },
           partners: (rewind.partners ?? []).map((p) => ({
             tier: p.tier ?? "",
             name: p.name || undefined,

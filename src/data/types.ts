@@ -209,6 +209,9 @@ export type SiteContent = {
     /** Two beside the film, then the strip below it */
     frames: Photo[];
     strip: Photo[];
+    /** The flyer asking for sponsors. `contact` is an email, phone number or link; without one it uses the fest's Instagram */
+    invite: { text: SectionText; contact?: string };
+    /** Without a name or logo, a partner is an open spot on the flyer */
     partners: Partner[];
     pastSponsors: PastSponsor[];
   };

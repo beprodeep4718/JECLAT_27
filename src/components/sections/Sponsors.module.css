@@ -1,0 +1,119 @@
+.sponsors { display: grid; gap: clamp(40px, 6vw, 80px); margin-top: clamp(72px, 9vw, 128px); scroll-margin-top: calc(var(--nav-h) + 32px); }
+
+/* ---------- who has signed up ---------- */
+.signed { display: grid; gap: 24px; }
+.signedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 45%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.signedGrid li {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  min-height: 140px;
+  padding: 22px 18px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.signedGrid li > span {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.signedGrid b { font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+.signedGrid a { text-decoration: none; }
+.logo { position: relative; display: block; height: 64px; }
+.logo img { object-fit: contain; object-position: left bottom; }
+
+/* ---------- the flyer: a sheet taped to the wall, tabs to tear off ---------- */
+.flyer { position: relative; color: var(--ink); transform: rotate(-0.9deg); }
+.flyer::before,
+.flyer::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -15px;
+  width: clamp(84px, 11vw, 150px);
+  height: 30px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+.flyer::before { left: 5%; transform: rotate(-5deg); }
+.flyer::after { right: 6%; transform: rotate(4deg); }
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 4.5vw, 64px) clamp(32px, 4vw, 56px);
+  background:
+    linear-gradient(100deg, var(--haldi) 38%, transparent 90%),
+    radial-gradient(color-mix(in srgb, var(--blood) 46%, var(--haldi)) 1.3px, transparent 1.9px) 0 0 / 9px 9px,
+    var(--haldi);
+}
+.eyebrow { color: var(--ink); }
+.title {
+  margin-top: 18px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(3.9rem, 10vw, 9.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.pitch { display: grid; justify-items: start; gap: 20px; padding: clamp(18px, 2vw, 28px); background: var(--haldi); }
+.stamp {
+  padding: 7px 12px 6px;
+  border: 2.5px solid var(--blood);
+  color: var(--blood-deep);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.sub { font-size: var(--t-lede); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: clamp(104px, 10vw, 142px);
+  padding: 16px 14px 14px;
+  background: var(--haldi);
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  transform-origin: 50% 0;
+  animation: flutter 4.6s ease-in-out calc(var(--i) * -0.77s) infinite alternate;
+  transition: background-color 0.2s;
+}
+.tab b { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.15rem, 1.9vw, 1.9rem); line-height: 0.95; text-transform: uppercase; }
+.tab span { font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blood-deep); }
+a.tab:hover,
+a.tab:focus-visible { background: var(--paper); animation: none; transform: perspective(520px) rotateX(-10deg) rotate(4deg); }
+@keyframes flutter {
+  from { transform: perspective(520px) rotateX(0deg); }
+  to { transform: perspective(520px) rotateX(-24deg); }
+}
+
+@media (max-width: 860px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .pitch { padding: 0; background: none; }
+  .sheet { background: var(--haldi); }
+  /* narrow strips with the words running down them, like a real tear-off flyer */
+  .tab { align-items: center; height: 158px; padding: 14px 4px; }
+  .tab b { writing-mode: vertical-rl; font-size: 1.3rem; line-height: 1; white-space: nowrap; }
+  .tab span { display: none; }
+}
